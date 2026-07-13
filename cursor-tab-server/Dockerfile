@@ -19,6 +19,6 @@ COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certifica
 COPY --from=build /out/cursor-tab-server /app/cursor-tab-server
 COPY config.yaml /app/config.yaml
 
-EXPOSE 8041
+EXPOSE 18041
 
 ENTRYPOINT ["/app/cursor-tab-server"]

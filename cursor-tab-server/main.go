@@ -21,7 +21,7 @@ import (
 
 const (
 	defaultConfigPath = "./config.yaml"
-	defaultListenAddr = ":8041"
+	defaultListenAddr = ":18041"
 )
 
 var hopByHopHeaders = map[string]struct{}{

@@ -9,7 +9,7 @@ const router = createRouter({
     {
       path: "/",
       component: Home,
-      meta: { showIcon: true, title: "Cursor助手｜永久免费｜自定义API", directlyClose: false },
+      meta: { showIcon: true, title: "本地cursor服务器", directlyClose: false },
     },
     {
       path: "/model-config",

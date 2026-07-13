@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -12,8 +13,8 @@ import (
 )
 
 const (
-	DefaultBackendListenAddr                = "127.0.0.1:18090"
-	DefaultProxyListenAddr                  = "127.0.0.1:18080"
+	DefaultBackendListenAddr                = "127.0.0.1:28090"
+	DefaultProxyListenAddr                  = "127.0.0.1:28080"
 	DefaultFrontendBaseURL                  = "http://127.0.0.1"
 	DefaultRoutingMode                      = "local"
 	DefaultProviderStreamIdleTimeoutSeconds = 240
@@ -60,6 +61,8 @@ type Config struct {
 	Routing                   RoutingConfig        `json:"routing" yaml:"routing"`
 	HomeMetrics               HomeMetricsConfig    `json:"homeMetrics" yaml:"homeMetrics"`
 	LastAgentModelHash        string               `json:"lastAgentModelHash" yaml:"lastAgentModelHash"`
+	TabServerBaseURL          string               `json:"tabServerBaseURL" yaml:"tabServerBaseURL"`
+	TabServerToken            string               `json:"tabServerToken" yaml:"tabServerToken"`
 }
 
 func DefaultConfig() Config {
@@ -95,12 +98,33 @@ func NormalizeConfig(input Config) (Config, error) {
 	if output.Routing.Mode == "" {
 		output.Routing.Mode = DefaultRoutingMode
 	}
+	output.TabServerBaseURL = normalizeTabServerURL(input.TabServerBaseURL)
+	output.TabServerToken = strings.TrimSpace(input.TabServerToken)
 	adapters, err := NormalizeModelAdapterConfigs(input.ModelAdapters)
 	if err != nil {
 		return Config{}, err
 	}
 	output.ModelAdapters = adapters
 	return output, nil
+}
+
+func normalizeTabServerURL(value string) string {
+	text := strings.TrimSpace(value)
+	if text == "" {
+		return ""
+	}
+	parsed, err := url.Parse(text)
+	if err != nil {
+		return ""
+	}
+	if parsed.Scheme != "http" && parsed.Scheme != "https" {
+		return ""
+	}
+	parsed.Path = strings.TrimRight(parsed.Path, "/")
+	if parsed.Path == "" {
+		parsed.Path = "/"
+	}
+	return parsed.String()
 }
 
 func NormalizeModelAdapterConfigs(input []ModelAdapterConfig) ([]ModelAdapterConfig, error) {

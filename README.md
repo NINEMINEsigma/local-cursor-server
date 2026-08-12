@@ -53,6 +53,7 @@
 | **桌面 GUI** | Wails v3 桌面应用，系统托盘常驻 + 配置界面 |
 | **无广告/无更新** | 移除原版广告与自动更新机制 |
 | **网络代理感知** | 自动检测系统/环境变量代理并适配出站连接 |
+| **Cursor 控制面账号** | 支持独立控制面账号登录，用于插件、Skills 和 MCP |
 
 ## 技术栈
 
@@ -114,9 +115,10 @@ tabServerToken: ""                    # 可选 Tab 补全服务 Token
 在 GUI 界面中可管理多个模型渠道。每个渠道包含：
 - `type`: 仅支持 `openai` 或 `anthropic`
 - `baseURL` + `apiKey` + `modelID`: 模型 API 端点与凭证
-- `reasoningEffort`: OpenAI 推理强度（`low`/`medium`/`high`/`xhigh`）
-- `openAIEndpoint`: OpenAI 端点类型
+- `reasoningEffort`: OpenAI 推理强度（`low`/`medium`/`high`/`xhigh`/`max`，可选不设置）
+- `openAIEndpoint`: OpenAI 端点类型（`/v1/responses`、`/v1/chat/completions` 或自定义路径）
 - `anthropicThinkingEffort`: Anthropic 思考预算（`low`/`medium`/`high`/`xhigh`/`max`）
+- `thinkingBudgetTokens`: 思考预算 Token
 - 自定义请求头、额外参数
 
 渠道唯一 ID 由 `baseURL + modelID + apiKey + displayName + endpoint` 的 SHA-256 hash 决定。

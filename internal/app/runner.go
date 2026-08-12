@@ -6,7 +6,10 @@ import (
 	"encoding/hex"
 	"encoding/pem"
 	"io/fs"
+	"net"
+	"os"
 	goruntime "runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -27,6 +30,8 @@ import (
 
 const (
 	appName = "本地cursor服务器"
+	// disableWebViewSandboxEnv allows affected VDI users to opt out of the WebView2 sandbox.
+	disableWebViewSandboxEnv = "CURSOR_BYOK_DISABLE_WEBVIEW_SANDBOX"
 )
 
 // EmbeddedResources 定义了当前模块中的 EmbeddedResources 类型。
@@ -79,6 +84,9 @@ func Run(resources EmbeddedResources) error {
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(resources.Assets),
 		},
+		Windows: application.WindowsOptions{
+			AdditionalBrowserArgs: windowsAdditionalBrowserArgs(),
+		},
 		Mac: application.MacOptions{
 			ActivationPolicy: application.ActivationPolicyAccessory,
 			ApplicationShouldTerminateAfterLastWindowClosed: false,
@@ -100,16 +108,16 @@ func Run(resources EmbeddedResources) error {
 	mainWindow := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:               appName,
 		Width:               700,
-		Height:              520,
-		MinWidth:            640,
-		MinHeight:           480,
+		Height:              530,
+		MinWidth:            700,
+		MinHeight:           530,
 		DisableResize:       false,
 		Frameless:           goruntime.GOOS == "windows",
 		URL:                 "/",
 		Hidden:              false,
 		HideOnEscape:        false,
 		MinimiseButtonState: application.ButtonEnabled,
-		MaximiseButtonState: application.ButtonHidden,
+		MaximiseButtonState: application.ButtonEnabled,
 		CloseButtonState:    application.ButtonEnabled,
 		BackgroundColour:    application.RGBA{Red: 25, Green: 25, Blue: 25, Alpha: 255},
 		Mac: application.MacWindow{
@@ -158,30 +166,89 @@ func Run(resources EmbeddedResources) error {
 	startItem := menu.Add("启动服务")
 	stopItem := menu.Add("停止服务")
 	menu.AddSeparator()
-	menu.Add("显示窗口").OnClick(func(ctx *application.Context) {
+	showItem := menu.Add("显示窗口").OnClick(func(ctx *application.Context) {
 		showMainWindow()
 	})
-	menu.Add("隐藏窗口").OnClick(func(ctx *application.Context) {
+	hideItem := menu.Add("隐藏窗口").OnClick(func(ctx *application.Context) {
 		window.Hide()
 	})
 	menu.AddSeparator()
-	menu.Add("退出").OnClick(func(ctx *application.Context) {
+	quitItem := menu.Add("退出").OnClick(func(ctx *application.Context) {
 		proxyService.ShutdownForQuit()
 		app.Quit()
 	})
 
+	var currentLocale = "zh-CN"
+
+	updateTrayLabels := func(locale string) {
+		currentLocale = locale
+		state := proxyService.GetState()
+		if state.Running {
+			if locale == "en-US" {
+				statusItem.SetLabel("Status: Running")
+			} else if locale == "ja-JP" {
+				statusItem.SetLabel("状態：実行中")
+			} else if locale == "ru-RU" {
+				statusItem.SetLabel("Статус: запущено")
+			} else {
+				statusItem.SetLabel("状态：运行中")
+			}
+		} else {
+			if locale == "en-US" {
+				statusItem.SetLabel("Status: Not Started")
+			} else if locale == "ja-JP" {
+				statusItem.SetLabel("状態：未起動")
+			} else if locale == "ru-RU" {
+				statusItem.SetLabel("Статус: не запущено")
+			} else {
+				statusItem.SetLabel("状态：未启动")
+			}
+		}
+
+		if locale == "en-US" {
+			startItem.SetLabel("Start Service")
+			stopItem.SetLabel("Stop Service")
+			showItem.SetLabel("Show Window")
+			hideItem.SetLabel("Hide Window")
+			quitItem.SetLabel("Exit")
+		} else if locale == "ja-JP" {
+			startItem.SetLabel("サービス起動")
+			stopItem.SetLabel("サービス停止")
+			showItem.SetLabel("ウィンドウを表示")
+			hideItem.SetLabel("ウィンドウを非表示")
+			quitItem.SetLabel("終了")
+		} else if locale == "ru-RU" {
+			startItem.SetLabel("Запустить сервис")
+			stopItem.SetLabel("Остановить сервис")
+			showItem.SetLabel("Показать окно")
+			hideItem.SetLabel("Скрыть окно")
+			quitItem.SetLabel("Выход")
+		} else {
+			startItem.SetLabel("启动服务")
+			stopItem.SetLabel("停止服务")
+			showItem.SetLabel("显示窗口")
+			hideItem.SetLabel("隐藏窗口")
+			quitItem.SetLabel("退出")
+		}
+	}
+
 	refreshTray := func() {
 		state := proxyService.GetState()
 		if state.Running {
-			statusItem.SetLabel("状态：运行中")
 			startItem.SetEnabled(false)
 			stopItem.SetEnabled(true)
 		} else {
-			statusItem.SetLabel("状态：未启动")
 			startItem.SetEnabled(true)
 			stopItem.SetEnabled(false)
 		}
+		updateTrayLabels(currentLocale)
 	}
+
+	app.Event.On("locale:changed", func(e *application.CustomEvent) {
+		if locale, ok := e.Data.(string); ok {
+			updateTrayLabels(locale)
+		}
+	})
 	app.Event.On("proxy:state", func(event *application.CustomEvent) {
 		refreshTray()
 	})
@@ -226,6 +293,26 @@ func Run(resources EmbeddedResources) error {
 	refreshTray()
 
 	return app.Run()
+}
+
+func windowsAdditionalBrowserArgs() []string {
+	disableSandbox, err := strconv.ParseBool(strings.TrimSpace(os.Getenv(disableWebViewSandboxEnv)))
+	if err != nil || !disableSandbox {
+		return nil
+	}
+	return []string{"--no-sandbox"}
+}
+
+func browserReachableLoopbackBaseURL(listenAddr string) string {
+	host, port, err := net.SplitHostPort(strings.TrimSpace(listenAddr))
+	if err != nil || strings.TrimSpace(port) == "" {
+		return "http://" + serverconfig.DefaultBackendListenAddr
+	}
+	host = strings.TrimSpace(host)
+	if host == "" || host == "0.0.0.0" || host == "::" || host == "[::]" {
+		host = "127.0.0.1"
+	}
+	return "http://" + net.JoinHostPort(host, port)
 }
 
 // logEmbeddedCAInfo 用于处理与 logEmbeddedCAInfo 相关的逻辑。

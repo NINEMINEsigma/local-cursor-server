@@ -29,7 +29,7 @@ type openAIRequestBody struct {
 	Tools           []json.RawMessage `json:"tools,omitempty"`
 	Messages        []map[string]any  `json:"messages"`
 	Stream          bool              `json:"stream"`
-	MaxTokens       int               `json:"max_tokens"`
+	MaxTokens       int               `json:"max_tokens,omitempty"`
 	StreamOptions   map[string]any    `json:"stream_options"`
 	ReasoningEffort string            `json:"reasoning_effort,omitempty"`
 	PromptCacheKey  string            `json:"prompt_cache_key,omitempty"`
@@ -41,7 +41,7 @@ type openAIResponsesRequestBody struct {
 	Input           []map[string]any          `json:"input"`
 	Tools           []map[string]any          `json:"tools,omitempty"`
 	Stream          bool                      `json:"stream"`
-	MaxOutputTokens int                       `json:"max_output_tokens"`
+	MaxOutputTokens int                       `json:"max_output_tokens,omitempty"`
 	Reasoning       *openAIResponsesReasoning `json:"reasoning,omitempty"`
 	Include         []string                  `json:"include,omitempty"`
 	PromptCacheKey  string                    `json:"prompt_cache_key,omitempty"`
@@ -49,7 +49,8 @@ type openAIResponsesRequestBody struct {
 }
 
 type openAIResponsesReasoning struct {
-	Effort string `json:"effort,omitempty"`
+	Effort  string `json:"effort,omitempty"`
+	Summary string `json:"summary,omitempty"`
 }
 
 type openAIToolAccumulator struct {
@@ -304,13 +305,65 @@ func OpenAIEndpointURL(baseURL string, endpoint string) string {
 	if !strings.HasPrefix(normalizedEndpoint, "/") {
 		normalizedEndpoint = "/" + normalizedEndpoint
 	}
+	// 规则0：自定义路径模式
+	// - baseURL 已含 endpoint 后缀（/chat/completions 或 /responses）→ 直接用 base
+	// - 否则追加 /chat/completions（默认协议形态，覆盖 Z.AI /v4 等场景）
+	if normalizedEndpoint == modelchannel.OpenAIEndpointCustom {
+		if OpenAIEndpointFromBaseURL(base) != "" {
+			return base
+		}
+		return base + "/chat/completions"
+	}
+	// 规则1：baseURL 已含 endpoint 后缀 → 直接用 base
 	if OpenAIEndpointFromBaseURL(base) != "" {
 		return base
 	}
-	if strings.HasSuffix(base, "/v1") && strings.HasPrefix(normalizedEndpoint, "/v1/") {
-		return base + strings.TrimPrefix(normalizedEndpoint, "/v1")
+	// 规则2：baseURL 以 /vN 结尾时，剥离 endpoint 的版本前缀（/v1/、/v2/ 等）
+	// 这样 base=.../v4 + endpoint=/v1/chat/completions → .../v4/chat/completions
+	if _, ok := trailingVersionSegment(base); ok {
+		if rest, stripped := stripEndpointVersionPrefix(normalizedEndpoint); stripped {
+			return base + rest
+		}
 	}
+	// 规则3：兜底原样拼接
 	return base + normalizedEndpoint
+}
+
+// trailingVersionSegment 检测 URL 末尾是否以 /vN 形式结尾（N 为数字），
+// 返回版本段（如 "v4"）和是否匹配。用于通用版本段去重。
+func trailingVersionSegment(base string) (string, bool) {
+	idx := strings.LastIndex(base, "/")
+	if idx < 0 {
+		return "", false
+	}
+	seg := base[idx+1:]
+	if len(seg) < 2 || seg[0] != 'v' {
+		return "", false
+	}
+	for i := 1; i < len(seg); i++ {
+		if seg[i] < '0' || seg[i] > '9' {
+			return "", false
+		}
+	}
+	return seg, true
+}
+
+// stripEndpointVersionPrefix 剥离 endpoint 路径开头的版本段前缀（/vN/），
+// 返回剩余路径和是否成功剥离。
+// /v1/chat/completions → ("/chat/completions", true)
+// /chat/completions    → ("", false)
+func stripEndpointVersionPrefix(endpoint string) (string, bool) {
+	if len(endpoint) < 4 || endpoint[0] != '/' || endpoint[1] != 'v' {
+		return "", false
+	}
+	i := 2
+	for i < len(endpoint) && endpoint[i] >= '0' && endpoint[i] <= '9' {
+		i++
+	}
+	if i == 2 || i >= len(endpoint) || endpoint[i] != '/' {
+		return "", false
+	}
+	return endpoint[i:], true
 }
 
 func ResolveOpenAIEndpoint(baseURL string, endpoint string) string {
@@ -377,11 +430,11 @@ func (adapter *OpenAIAdapter) Stream(ctx context.Context, req StreamRequest, sin
 	req.OpenAIEndpoint = endpoint
 	if req.RequestKnobs != nil {
 		req.RequestKnobs["openai_endpoint"] = endpoint
-		if endpoint == modelchannel.OpenAIEndpointResponses {
+		if modelchannel.OpenAIEndpointShape(endpoint) == "responses" {
 			req.RequestKnobs["max_output_tokens"] = req.MaxTokens
 		}
 	}
-	if endpoint == modelchannel.OpenAIEndpointResponses {
+	if modelchannel.OpenAIEndpointShape(endpoint) == "responses" {
 		return adapter.streamResponses(ctx, req, baseURL, apiKey, modelID, sink)
 	}
 	return adapter.streamChatCompletions(ctx, req, baseURL, apiKey, modelID, sink)
@@ -403,8 +456,10 @@ func (adapter *OpenAIAdapter) streamChatCompletions(ctx context.Context, req Str
 			Model:         modelID,
 			Messages:      normalizedMessages,
 			Stream:        true,
-			MaxTokens:     req.MaxTokens,
 			StreamOptions: map[string]any{"include_usage": true},
+		}
+		if shouldSendOpenAIMaxOutputTokens(modelID) {
+			requestBody.MaxTokens = req.MaxTokens
 		}
 		if key := openAIPromptCacheKey(req, modelID); key != "" {
 			requestBody.PromptCacheKey = key
@@ -425,14 +480,14 @@ func (adapter *OpenAIAdapter) streamChatCompletions(ctx context.Context, req Str
 		recordLLMSummaryArtifact(req, buildLLMSummaryPayload(req, "openai", modelID, startedAt, time.Time{}, finishedAt, "", 0, 0, 0, 0, err))
 		return err
 	}
-	applyOpenAIThinkingDisable(bodyMap, req, baseURL, modelID, modelchannel.OpenAIEndpointChatCompletions)
+	applyOpenAIThinkingDisable(bodyMap, req, baseURL, modelID, req.OpenAIEndpoint)
 	if err := ApplyOpenAIExtraParams(bodyMap, req.OpenAIExtraParamsEnabled, req.OpenAIExtraParamsJSON); err != nil {
 		finishedAt = time.Now().UTC()
 		recordLLMSummaryArtifact(req, buildLLMSummaryPayload(req, "openai", modelID, startedAt, time.Time{}, finishedAt, "", 0, 0, 0, 0, err))
 		return err
 	}
 	body = bodyMap
-	requestURL := OpenAIEndpointURL(baseURL, modelchannel.OpenAIEndpointChatCompletions)
+	requestURL := OpenAIEndpointURL(baseURL, req.OpenAIEndpoint)
 	recordLLMRequestArtifact(req, "openai", modelID, "POST", requestURL, body)
 
 	payload, err := json.Marshal(body)
@@ -785,7 +840,7 @@ func (adapter *OpenAIAdapter) streamChatCompletions(ctx context.Context, req Str
 			}
 		}
 
-		if choice.FinishReason != nil {
+		if choice.FinishReason != nil && strings.TrimSpace(*choice.FinishReason) != "" {
 			if err := flushTaggedContentTail(); err != nil {
 				return fail(err)
 			}
@@ -862,12 +917,14 @@ func (adapter *OpenAIAdapter) streamResponses(ctx context.Context, req StreamReq
 			return err
 		}
 		requestBody := openAIResponsesRequestBody{
-			Model:           modelID,
-			Instructions:    instructions,
-			Input:           input,
-			Stream:          true,
-			MaxOutputTokens: req.MaxTokens,
-			Store:           false,
+			Model:        modelID,
+			Instructions: instructions,
+			Input:        input,
+			Stream:       true,
+			Store:        false,
+		}
+		if shouldSendOpenAIMaxOutputTokens(modelID) {
+			requestBody.MaxOutputTokens = req.MaxTokens
 		}
 		if key := openAIPromptCacheKey(req, modelID); key != "" {
 			requestBody.PromptCacheKey = key
@@ -888,7 +945,7 @@ func (adapter *OpenAIAdapter) streamResponses(ctx context.Context, req StreamReq
 			requestBody.Tools = tools
 		}
 		if effort := strings.TrimSpace(req.ReasoningEffort); effort != "" {
-			requestBody.Reasoning = &openAIResponsesReasoning{Effort: effort}
+			requestBody.Reasoning = &openAIResponsesReasoning{Effort: effort, Summary: "auto"}
 			requestBody.Include = []string{"reasoning.encrypted_content"}
 		}
 		body = requestBody
@@ -901,7 +958,7 @@ func (adapter *OpenAIAdapter) streamResponses(ctx context.Context, req StreamReq
 		recordLLMSummaryArtifact(req, buildLLMSummaryPayload(req, "openai", modelID, startedAt, time.Time{}, finishedAt, "", 0, 0, 0, 0, err))
 		return err
 	}
-	applyOpenAIThinkingDisable(bodyMap, req, baseURL, modelID, modelchannel.OpenAIEndpointResponses)
+	applyOpenAIThinkingDisable(bodyMap, req, baseURL, modelID, req.OpenAIEndpoint)
 	if err := ApplyOpenAIExtraParams(bodyMap, req.OpenAIExtraParamsEnabled, req.OpenAIExtraParamsJSON); err != nil {
 		finishedAt = time.Now().UTC()
 		recordLLMSummaryArtifact(req, buildLLMSummaryPayload(req, "openai", modelID, startedAt, time.Time{}, finishedAt, "", 0, 0, 0, 0, err))
@@ -909,7 +966,7 @@ func (adapter *OpenAIAdapter) streamResponses(ctx context.Context, req StreamReq
 	}
 	body = bodyMap
 
-	requestURL := OpenAIEndpointURL(baseURL, modelchannel.OpenAIEndpointResponses)
+	requestURL := OpenAIEndpointURL(baseURL, req.OpenAIEndpoint)
 	recordLLMRequestArtifact(req, "openai", modelID, "POST", requestURL, body)
 
 	payload, err := json.Marshal(body)
@@ -1792,6 +1849,10 @@ func normalizeOpenAIProviderMessages(messages []Message, thinkingEnabled bool) (
 	return items, nil
 }
 
+func shouldSendOpenAIMaxOutputTokens(modelID string) bool {
+	return !strings.Contains(strings.ToLower(strings.TrimSpace(modelID)), "gpt")
+}
+
 func shouldIncludeOpenAIReasoningContent(message Message, thinkingEnabled bool) bool {
 	if strings.TrimSpace(message.ReasoningContent) != "" {
 		return true
@@ -1819,7 +1880,7 @@ func applyOpenAIThinkingDisable(body map[string]any, req StreamRequest, baseURL 
 		delete(body, "reasoning_effort")
 		setRequestKnob(req, "thinking_disabled_provider_param", "enable_thinking")
 	case "reasoning_none":
-		if endpoint == modelchannel.OpenAIEndpointResponses {
+		if modelchannel.OpenAIEndpointShape(endpoint) == "responses" {
 			body["reasoning"] = map[string]any{"effort": "none"}
 		} else {
 			body["reasoning_effort"] = "none"
@@ -1841,10 +1902,15 @@ func openAIThinkingDisableKind(baseURL string, modelID string, endpoint string) 
 		strings.Contains(base, "bigmodel") ||
 		strings.Contains(base, "z.ai") ||
 		strings.Contains(base, "zhipu") ||
+		strings.Contains(base, "xiaomimimo") ||
+		strings.Contains(base, "mimo") ||
+		strings.Contains(base, "minimax") ||
 		strings.Contains(model, "deepseek") ||
 		strings.Contains(model, "glm") ||
 		strings.Contains(model, "zai") ||
-		strings.Contains(model, "zhipu"):
+		strings.Contains(model, "zhipu") ||
+		strings.Contains(model, "mimo") ||
+		strings.Contains(model, "minimax"):
 		return "thinking_type"
 	case openAIModelSupportsReasoningNone(model):
 		return "reasoning_none"
@@ -1902,10 +1968,18 @@ func normalizeOpenAIResponsesInput(messages []Message) (string, []map[string]any
 		}
 		if role == "tool" && strings.TrimSpace(message.ToolCallID) != "" {
 			callID := openAIResponsesToolMessageCallID(message, responsesCallIDs)
+			var output any = openAIResponsesMessageText(message)
+			if hasImageContentParts(message.ContentParts) {
+				content, err := openAIResponsesMessageContent(message, false)
+				if err != nil {
+					return "", nil, err
+				}
+				output = content
+			}
 			items = append(items, map[string]any{
 				"type":    "function_call_output",
 				"call_id": callID,
-				"output":  openAIResponsesMessageText(message),
+				"output":  output,
 			})
 			activeAssistantReasoningKey = ""
 			continue

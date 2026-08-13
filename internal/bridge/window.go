@@ -3,7 +3,6 @@ package bridge
 import (
 	"cursor/internal/buildinfo"
 	"cursor/internal/client"
-	"fmt"
 	"os"
 	"os/exec"
 	goruntime "runtime"

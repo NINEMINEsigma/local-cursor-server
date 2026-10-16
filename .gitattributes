@@ -1,0 +1,6 @@
+* text=auto
+
+# Prompt bytes must remain identical on Windows, macOS and Linux.
+/server/prompt/** text eol=lf
+/server/migrations/*.sql text eol=lf
+*.sh text eol=lf

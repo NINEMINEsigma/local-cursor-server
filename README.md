@@ -1,255 +1,141 @@
 # 本地 Cursor 服务器
 
-本地运行的 Cursor IDE 代理工具。通过 MITM 代理劫持 Cursor 的 AI 请求，转发到自定义模型 API（OpenAI / Anthropic 兼容），支持本地助手模式与直连上游模式。
+这是 [cursor-byok](https://github.com/leookun/cursor-byok) 的去广告 fork，用于在本机将 Cursor 的模型请求接入自己配置的模型 API。
 
-## 架构概览
+本仓库同步上游正式功能与补丁，同时移除广告、私人推广以及连接原版发布渠道的软件更新机制。上游来源、MIT 许可证和必要版权署名予以保留。本项目不是 Cursor 官方产品，模型服务费用由所配置的服务商收取。
 
-```
-┌──────────────────────────────────────────────────┐
-│                  Cursor IDE                       │
-│      (settings.json 注入 http.proxy)              │
-└────────────┬─────────────────────────────────────┘
-             │ HTTPS CONNECT
-             ▼
-┌──────────────────────┐     白名单域名(.cursor.sh)
-│   MITM Proxy Server  │ ────────────────► ┌──────────────────┐
-│   (127.0.0.1:28080)  │                   │  Backend Server  │
-│                      │ ◄──────────────── │  (127.0.0.1:28090)│
-│  非白名单域名直连回源  │     转发+路由      └────────┬─────────┘
-└──────────────────────┘                            │
-                                           ┌────────┴────────┐
-                                           │    Forwarder    │
-                                           │  BidiAppend/SSE │
-                                           │  Prompt 编译     │
-                                           │  Provider 调用   │
-                                           └────────┬────────┘
-                                                    │
-                                           ┌────────┴────────┐
-                                           │   Custom API    │
-                                           │ (OpenAI/Anthropic)│
-                                           └─────────────────┘
-```
+## 当前同步基线
 
-### 请求流程
+- 上游仓库：`https://github.com/leookun/cursor-byok.git`
+- 上游分支：`main`
+- 本次同步提交：`31e9f5c`
+- 上游桌面版本：`1.0.1`，并包含该版本之后新增的本地应用外部 API。
+- 技术栈已从 Go / Wails / Vue 升级为 Rust / Tauri 2 / React / TypeScript。
 
-1. Cursor IDE 通过注入的 `http.proxy` 设置将请求发往本地 MITM 代理（`:28080`）
-2. MITM 代理对 `.cursor.sh` 白名单域名进行 MITM 解密，转发到本地后端（`:28090`）
-3. 后端 `PolicyMiddleware` 根据 `routing.mode` 选择本地处理或上游转发
-4. `BidiAppend` / `RunSSE` 进入 `forwarder`，编译 prompt 并调用配置的模型 provider
-5. provider 流式响应经 forwarder 广播回 Cursor IDE
+合并策略与后续维护步骤见 [FORK-MAINTENANCE.md](./FORK-MAINTENANCE.md)。
 
 ## 功能
 
-| 功能 | 说明 |
-|------|------|
-| **请求劫持与转发** | MITM 代理劫持 Cursor AI 请求，转发到自定义 API |
-| **多模型渠道** | 支持 OpenAI / Anthropic 兼容 API 同时配置多个渠道 |
-| **本地助手模式** | `BidiAppend` / `RunSSE` 协议兼容，支持 agent 模式 |
-| **Tab 补全** | 可配置上游 Tab 补全服务地址（可选 Docker 部署） |
-| **模型测速** | 内置模型渠道延迟/吞吐量基准测试 |
-| **CA 证书管理** | 自动注入 CA 证书到系统信任链，支持多平台 |
-| **Cursor 设置注入** | 自动写入 Cursor `settings.json`（代理、HTTP/2、证书） |
-| **会话历史** | 本地持久化会话状态与使用量统计 |
-| **桌面 GUI** | Wails v3 桌面应用，系统托盘常驻 + 配置界面 |
-| **无广告/无更新** | 移除原版广告与自动更新机制 |
-| **网络代理感知** | 自动检测系统/环境变量代理并适配出站连接 |
-| **Cursor 控制面账号** | 支持独立控制面账号登录，用于插件、Skills 和 MCP |
+- 自定义 OpenAI Chat Completions、OpenAI Responses、Anthropic 兼容模型 API。
+- 模型添加、复制、排序、分组、测试与导入导出。
+- 自定义请求地址、API Key、请求头、推理强度、上下文窗口和额外参数。
+- Cursor Agent 协议适配、工具调用、Skills、MCP、插件及多轮会话处理。
+- 本地调用记录、Token 使用量、缓存命中率和统计数据。
+- TAB 补全直连或自定义服务，不预置作者的公共服务。
+- 本地应用外部 API，可在设置中启用并配置访问密钥。
+- Tauri 桌面界面、托盘、开机启动、静默启动与独立 Rust 服务。
 
-## 技术栈
+应用不拉取或展示广告，不包含广告反馈接口，也不会从上游下载并安装覆盖本 fork 的更新。
 
-| 层级 | 技术 |
-|------|------|
-| 后端语言 | Go 1.25 |
-| 桌面框架 | [Wails v3](https://wails.io/) |
-| 前端框架 | Vue 3 + Vite + Tailwind CSS |
-| 前端图表 | Chart.js + vue-chartjs |
-| MITM 代理 | [goproxy](https://github.com/elazarl/goproxy) |
-| RPC 协议 | connectrpc + protobuf |
-| 本地存储 | SQLite (modernc.org/sqlite) |
-| UI 图标 | Iconify |
-| 构建工具 | Taskfile.yml |
+## 工作原理
 
-## 默认端口
-
-| 服务 | 地址 | 说明 |
-|------|------|------|
-| Backend Server | `127.0.0.1:28090` | 嵌入式 HTTP 后端 |
-| MITM Proxy | `127.0.0.1:28080` | Cursor 流量劫持代理 |
-| Tab 补全 | `18041`（可选） | Docker 部署的 Tab 补全服务 |
-
-## 配置
-
-### 配置文件
-
-首次启动后自动生成于 `~/.cursor-local-assistant-v2/config.yaml`：
-
-```yaml
-log: false
-providerStreamIdleTimeout: 240
-backendListenAddr: "127.0.0.1:28090"
-proxyListenAddr: "127.0.0.1:28080"
-modelAdapters:
-  - displayName: "My Model"
-    type: "openai"                    # openai | anthropic
-    baseURL: "https://api.example.com"
-    apiKey: "sk-xxx"
-    modelID: "gpt-4"
-    reasoningEffort: "medium"         # low | medium | high | xhigh
-    openAIEndpoint: "/v1/chat/completions"  # /v1/chat/completions | /v1/responses
-    contextWindowTokens: 131072
-    maxCompletionTokens: 65536
-    customHeadersEnabled: false
-    customHeadersJSON: ""
-    openAIExtraParamsEnabled: false
-    openAIExtraParamsJSON: ""
-routing:
-  mode: "local"                       # local | upstream
-homeMetrics:
-  includeCacheWriteInHitRate: false
-tabServerBaseURL: ""                  # 可选 Tab 补全服务地址
-tabServerToken: ""                    # 可选 Tab 补全服务 Token
+```text
+Cursor 客户端
+    │ Agent 请求与工具结果
+    ▼
+本地代理与 Cursor 协议适配
+    │ 规范化请求与工具调用
+    ▼
+本地 Agent 执行与模型适配
+    │ OpenAI / Anthropic 兼容协议
+    ▼
+你配置的模型 API
 ```
 
-### 模型渠道配置
+模型密钥和配置保存在本机，实际模型请求仍会发送到你选择的服务商。本地服务包含证书和 Cursor 集成功能，请在了解影响后通过应用界面启用。
 
-在 GUI 界面中可管理多个模型渠道。每个渠道包含：
-- `type`: 仅支持 `openai` 或 `anthropic`
-- `baseURL` + `apiKey` + `modelID`: 模型 API 端点与凭证
-- `reasoningEffort`: OpenAI 推理强度（`low`/`medium`/`high`/`xhigh`/`max`，可选不设置）
-- `openAIEndpoint`: OpenAI 端点类型（`/v1/responses`、`/v1/chat/completions` 或自定义路径）
-- `anthropicThinkingEffort`: Anthropic 思考预算（`low`/`medium`/`high`/`xhigh`/`max`）
-- `thinkingBudgetTokens`: 思考预算 Token
-- 自定义请求头、额外参数
+## 构建环境
 
-渠道唯一 ID 由 `baseURL + modelID + apiKey + displayName + endpoint` 的 SHA-256 hash 决定。
+- 当前 Rust stable 工具链，Windows 使用 `x86_64-pc-windows-msvc`。
+- Node.js 22.12+ 或受支持的较新 LTS 版本，以及 npm。
+- Windows：Visual Studio C++ 桌面开发组件、Windows SDK 和 WebView2。
+- Rust 原生依赖编译所需的 CMake / Ninja。
+- macOS / Linux：对应平台的 Tauri 2 构建依赖。
 
-### Tab 补全服务
+### Windows 构建
 
-可选启用 Tab 补全功能，需自行部署：
-```bash
-# 构建 Docker 镜像
-task cursor-tab-server:docker:amd64
+仓库根目录提供 PowerShell 构建入口，工作目录自动切换到仓库根目录，任何子命令失败都会中止：
 
-# 或参考 cursor-tab-server/ 目录手动部署
+```powershell
+# 默认构建 Windows NSIS 安装包
+.\build.ps1
+
+# 仅构建调试版可执行文件，不打包安装器
+.\build.ps1 -Debug -NoBundle
+
+# 分别验证前端、构建服务、执行完整检查
+.\build.ps1 -Target Frontend
+.\build.ps1 -Target Server
+.\build.ps1 -Target Check
 ```
 
-## 数据目录
+脚本会通过 `npm ci` 使用锁定依赖，不需要原来的 Go / Wails / Task 构建工具，也不需要原版更新签名密钥。
 
-所有数据存储在 `~/.cursor-local-assistant-v2/`：
+可以通过 `CARGO_HOME`、`RUSTUP_HOME` 把工具链与依赖缓存放到非系统盘。脚本在设置了 `CARGO_HOME` 且未指定 `CARGO_TARGET_DIR` 时，将构建产物放到 `$CARGO_HOME/target/local-cursor-server`；也可以自行指定 `CARGO_TARGET_DIR`。
 
-```
-~/.cursor-local-assistant-v2/
-├── config.yaml          # 用户配置
-├── data/
-│   ├── ca.crt           # 注入 CA 证书
-│   ├── codebase-index/  # 代码库索引
-│   └── docs-index/      # 文档索引
-├── history/
-│   ├── usage.json       # 使用量聚合统计
-│   └── <conversation_id>/
-│       ├── state.json   # Loop 状态
-│       ├── context.json # 语义事件
-│       └── conversation.lock
-├── logs/                # 运行日志
-└── rules/               # 用户规则
-```
-
-会话状态语义：
-- `idle`: 无活跃 loop
-- `running`: 等待/发起模型调用
-- `waiting_tool`: 等待工具执行结果
-- `completed`: 正常完成
-- `canceled`: 已取消
-- `provider_error`: LLM 调用失败
-- `failed`: 本地内部错误
-
-## 目录结构
-
-```
-├── main.go                    # 应用入口（Wails）
-├── internal/
-│   ├── app/                   # 桌面应用 (窗口、托盘、Wails 服务注册)
-│   ├── appdata/               # 数据目录路径管理
-│   ├── backend/
-│   │   ├── host.go            # 后端唯一组装点
-│   │   ├── server/            # HTTP/Connect 路由层
-│   │   │   ├── config/        # 配置管理 (Store/Manager/Types)
-│   │   │   └── upstream/      # 上游转发与 Mock 动作
-│   │   ├── forwarder/         # 本地转发内核 (56 文件)
-│   │   │   ├── compiler.go    # Prompt 编译
-│   │   │   ├── provider.go    # LLM provider 调用
-│   │   │   ├── broker.go      # SSE 广播
-│   │   │   ├── tool_catalog.go# 工具注册表
-│   │   │   └── ...
-│   │   └── agent/             # 本地 Agent 模式
-│   │       ├── model/         # OpenAI/Anthropic 适配器
-│   │       └── prompt/        # Prompt 引擎
-│   ├── bridge/                # Wails 桌面桥接服务
-│   ├── buildinfo/             # 构建版本
-│   ├── certs/                 # CA 证书管理
-│   ├── client/                # 客户端运行时 (生命周期/配置/许可证)
-│   ├── cursor/                # Cursor IDE 集成 (设置注入/设备 ID)
-│   ├── historymetrics/        # 使用量指标
-│   ├── logger/                # 日志
-│   ├── mitm/                  # MITM 代理服务
-│   ├── modelchannel/          # 模型渠道身份/解析
-│   ├── netproxy/              # 出站网络代理检测
-│   └── runtime/               # 运行时配置快照
-├── frontend/                  # Vue 3 桌面 UI
-│   └── src/                   # 首页、模型配置、编辑器等页面
-├── prompt/                    # LLM Prompt 模板
-│   ├── agent/                 # Agent 模式 prompt
-│   ├── plan/                  # Plan 模式 prompt
-│   ├── commit/                # 提交信息 prompt
-│   ├── ask/                   # 问答模式 prompt
-│   └── ...
-├── proto/                     # Protobuf 定义
-├── cursor-tab-server/         # Tab 补全服务 (可选 Docker)
-├── build/                     # 构建配置与平台脚本
-└── scripts/                   # 发布/版本工具
-```
-
-## 构建与开发
-
-### 前置依赖
-
-- Go 1.25+
-- Node.js 20+
-- [Wails v3 CLI](https://wails.io/)
-
-### 开发模式
+### 跨平台开发与检查
 
 ```bash
-# 启动前端 Dev Server + Wails 开发模式
-task dev
+npm --prefix apps/desktop ci
+npm --prefix apps/desktop run check
+cargo fmt --all -- --check
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace --all-targets
 ```
 
-### 构建
-
 ```bash
-# 构建当前平台分发包
-task build
+# 桌面开发（会启动本地服务）
+npm --prefix apps/desktop run tauri:dev
 
-# 构建所有平台 (仅 macOS)
-task build:all
+# 服务端构建
+cargo build --locked --release --package cursor-server --bin cursor-server
 
-# 构建具体平台
-task build:darwin:arm64
-task build:darwin:amd64
-task build:windows:amd64
-task build:linux:amd64
+# 桌面构建，不生成安装包
+npm --prefix apps/desktop run tauri:build -- --no-bundle
 ```
 
-### 发布
+也可以使用 `Makefile` 中的 `check`、`dev-web`、`dev-server`、`dev-desktop`、`build-web`、`build-server`、`build-desktop`、`build-docker`。
 
-```bash
-# 生成发布资产 (需要 gh CLI 和 wails3 CLI)
-task release:prepare
+## 使用与数据
 
-# 发布到 GitHub Releases
-task release:github
+1. 自行构建本 fork 并启动桌面应用。上游发布的安装包不包含本仓库的删减改动。
+2. 在模型配置界面填写模型服务地址、协议、模型标识和密钥，先执行测试。
+3. 通过 Cursor 集成界面启用本地服务，并在 Cursor 中选择自己配置的模型。
+4. 需要 TAB 补全时，选择官方直连或填写自己信任的 TAB 服务地址。
+5. 需要让其他本地应用使用模型时，在设置中启用外部 API 并配置密钥。
+
+新版默认数据目录为 `~/.cursor-byok-v3/`，使用 SQLite 保存模型、设置和调用数据。旧版目录为 `~/.cursor-local-assistant-v2/`，新版保留从其中的 `config.yaml` 预览并导入模型配置的能力。
+
+**模型配置导入不等于完整数据迁移。** 升级前请备份旧目录；旧版调用历史、证书和代理设置不能假定会自动迁移。导入和接管 Cursor 应由用户在界面中明确操作。
+
+服务模式可以使用 `CURSOR_LISTEN_ADDR`、`CURSOR_DATABASE_URL`、`CURSOR_CONSOLE_DIR` 等上游配置项。桌面端的服务和代理端口由持久化设置管理，端口为 `0` 时动态分配。遇到端口冲突应检查占用来源，不应直接结束未知进程。
+
+## 项目结构
+
+```text
+apps/desktop/
+├── src/features/       # 模型、调用记录、插件及设置界面
+├── src/shell/          # 窗口框架和页面导航
+├── src/shared/         # UI、API、状态和平台能力
+├── src/i18n/           # 本地化目录与运行时
+└── src-tauri/          # Tauri 桌面生命周期和托盘
+server/
+├── src/cursor/         # Cursor 协议适配
+├── src/run/            # Agent 执行与工具调用
+├── src/provider/       # 模型服务协议适配
+├── src/control/        # 本地管理 API
+├── src/api/byok/       # 供本地应用调用的外部 API
+├── src/store/          # SQLite 存储
+├── src/plugin/         # 插件运行时
+└── src/search/         # 搜索接入
+crates/semble-core/     # 本地代码索引和搜索
+protocols/cursor/       # Cursor 协议定义
+support/                # 协议提取、抓取及基准测试工具
+build.ps1               # Windows 构建入口
+Makefile                # 跨平台开发和检查入口
+FORK-MAINTENANCE.md     # fork 定制与持续同步流程
 ```
 
 ## 许可证
 
-MIT
+采用 [MIT License](./LICENSE)。保留上游及第三方组件的必要版权和许可证声明。移除私人推广不意味着移除开源来源或法律要求的署名。

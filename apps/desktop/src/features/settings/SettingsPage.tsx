@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, type ProxySettings, type ProxySettingsInput, type StatisticsStorage, type StatisticsStorageScope, type TabSettings } from "../../shared/api";
+import { api, type ProxySettings, type ProxySettingsInput, type TabSettings } from "../../shared/api";
 import { PageContent } from "../../shell/layout/PageContent";
 import { LegacyModelImport } from "../models/LegacyModelImport";
 import { AppLifecycleSettingsCard } from "./AppLifecycleSettingsCard";
@@ -7,10 +7,10 @@ import { CommitSettingsCard } from "./CommitSettingsCard";
 import { ExternalApiSettingsCard } from "./ExternalApiSettingsCard";
 import { PricingSettingsCard } from "./PricingSettingsCard";
 import { ProxySettingsCard } from "./ProxySettingsCard";
+import { StorageSettingsCard } from "./StorageSettingsCard";
 import { TabSettingsCard } from "./TabSettingsCard";
 import { Button } from "../../shared/ui/Button";
 import { Checkbox } from "../../shared/ui/Checkbox";
-import { ConfirmDialog } from "../../shared/ui/ConfirmDialog";
 import { FormField, TextInput } from "../../shared/ui/FormControls";
 import { Select } from "../../shared/ui/Select";
 import { TitledCard } from "../../shared/ui/TitledCard";
@@ -28,10 +28,6 @@ export function SettingsPage() {
   const [servicePort, setServicePort] = useState(String(ports.service_port));
   const [editingPorts, setEditingPorts] = useState(false);
   const [savingPorts, setSavingPorts] = useState(false);
-  const [storage, setStorage] = useState<StatisticsStorage | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
-  const [clearScope, setClearScope] = useState<StatisticsStorageScope>("details");
-  const [clearing, setClearing] = useState(false);
   const [outboundProxy, setOutboundProxy] = useState<ProxySettings | null>(null);
   const [proxyDraft, setProxyDraft] = useState<ProxySettingsInput>({ mode: "default", address: "", auth_enabled: false, username: "", password: "" });
   const [editingProxy, setEditingProxy] = useState(false);
@@ -42,7 +38,6 @@ export function SettingsPage() {
   const [savingTab, setSavingTab] = useState(false);
   useEffect(() => {
     const report = (cause: unknown) => message(cause instanceof Error ? cause.message : String(cause));
-    void api.statisticsStorage().then(setStorage).catch(report);
     void api.proxySettings().then((next) => {
       setOutboundProxy(next);
       setProxyDraft({ mode: next.mode, address: next.address, auth_enabled: next.auth_enabled, username: next.username, password: "" });
@@ -90,19 +85,6 @@ export function SettingsPage() {
     setProxyPort(String(ports.proxy_port));
     setServicePort(String(ports.service_port));
     setEditingPorts(false);
-  };
-  const clearStorage = async () => {
-    try {
-      setClearing(true);
-      setStorage(await api.clearStatisticsStorage(clearScope));
-      setConfirmClear(false);
-      await appStore.refresh();
-      message(clearScope === "all" ? t("全部统计数据已清理") : t("详细记录已清理"));
-    } catch (cause) {
-      message(cause instanceof Error ? cause.message : String(cause));
-    } finally {
-      setClearing(false);
-    }
   };
   const editProxy = () => {
     if (!outboundProxy) return;
@@ -153,10 +135,6 @@ export function SettingsPage() {
       setSavingTab(false);
     }
   };
-  const clearTitle = clearScope === "all" ? t("确定要清理全部统计数据吗？") : t("确定要清理详细记录吗？");
-  const clearDescription = clearScope === "all"
-    ? t("所有调用汇总、详细内容和追踪记录都会被删除。模型配置、CA 和应用设置不会受到影响，此操作无法撤销。")
-    : t("仅删除请求、响应和追踪附件等详细内容，保留调用汇总、统计指标和配置。");
   const content = (
     <div className={styles.page}>
       <TitledCard title={t("调用观测")}>
@@ -276,43 +254,7 @@ export function SettingsPage() {
           ))}
         </div>
       </TitledCard>
-      <TitledCard title={t("存储管理")}>
-        <div className={styles.storageRow}>
-          <div>
-            <strong>{t("统计数据")}</strong>
-            <small>{storage ? t("调用记录 {calls} 条 · 追踪记录 {traces} 条", { calls: storage.call_count, traces: storage.trace_count }) : t("计算中…")}</small>
-          </div>
-          <button
-            type="button"
-            className={styles.textButton}
-            onClick={() => { setClearScope("details"); setConfirmClear(true); }}
-          >
-            {t("清理存储空间")}
-          </button>
-        </div>
-      </TitledCard>
-      <ConfirmDialog
-        open={confirmClear}
-        title={clearTitle}
-        busy={clearing}
-        cancelLabel={t("取消")}
-        confirmLabel={t("确认清理")}
-        onCancel={() => setConfirmClear(false)}
-        onConfirm={() => void clearStorage()}
-      >
-        <div className={styles.confirmContent}>
-          <Select
-            value={clearScope}
-            ariaLabel={t("清理范围")}
-            options={[
-              { value: "details", label: t("仅清理详细记录") },
-              { value: "all", label: t("清理全部统计数据") },
-            ]}
-            onChange={(value) => setClearScope(value as StatisticsStorageScope)}
-          />
-          <small>{clearDescription}</small>
-        </div>
-      </ConfirmDialog>
+      <StorageSettingsCard />
     </div>
   );
   return <PageContent title={t("设置")} sections={[{ key: "settings", estimatedHeight: 1200, content }]} />;

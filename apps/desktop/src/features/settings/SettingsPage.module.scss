@@ -23,24 +23,6 @@
   }
 }
 
-.storageRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px;
-
-  > div {
-    display: grid;
-    gap: 5px;
-  }
-
-  small {
-    color: var(--vscode-descriptionForeground);
-    font-size: type.$font-size-xs;
-  }
-}
-
 .textButton {
   padding: 4px;
   color: var(--vscode-textLink-foreground);
@@ -61,17 +43,6 @@
     display: grid;
     gap: 5px;
   }
-
-  small {
-    color: var(--vscode-descriptionForeground);
-    font-size: type.$font-size-xs;
-  }
-}
-
-.confirmContent {
-  display: grid;
-  gap: 8px;
-
 
   small {
     color: var(--vscode-descriptionForeground);

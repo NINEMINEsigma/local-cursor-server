@@ -52,6 +52,18 @@
         }
       ]
     },
+    "023930a23a65166f": {
+      "source": "保存后请彻底退出托盘中的应用，把整个源目录复制到目标目录，再重新启动。若未复制就启动，应用会在新目录创建空白配置，看起来像数据丢失。确认新目录数据正常前，请保留旧目录。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 296,
+          "column": 17
+        }
+      ]
+    },
     "028a4de61bff743d": {
       "source": "普通输入：{tokens} × ${price}/1M = {cost}",
       "kind": "template",
@@ -131,8 +143,13 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 183,
+          "line": 161,
           "column": 82
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 149,
+          "column": 127
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
@@ -371,8 +388,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 100,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 65,
           "column": 38
         }
       ]
@@ -400,9 +417,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 279,
-          "column": 26
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 153,
+          "column": 24
         }
       ]
     },
@@ -590,6 +607,18 @@
         }
       ]
     },
+    "14f8733596af70f0": {
+      "source": "当前环境不支持原生目录选择，可手动输入绝对路径。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 238,
+          "column": 12
+        }
+      ]
+    },
     "15730c19fd7eef51": {
       "source": "请求协议",
       "kind": "text",
@@ -689,6 +718,18 @@
         }
       ]
     },
+    "1a29e1d478d2f0f5": {
+      "source": "确定要回收数据库空间吗？",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 266,
+          "column": 14
+        }
+      ]
+    },
     "1a3f0617d6de8e52": {
       "source": "用户名",
       "kind": "text",
@@ -768,9 +809,14 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 283,
-          "column": 131
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 161,
+          "column": 19
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 183,
+          "column": 19
         }
       ]
     },
@@ -795,17 +841,17 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 70,
+          "line": 65,
           "column": 42
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 188,
+          "line": 166,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 215,
+          "line": 193,
           "column": 58
         }
       ]
@@ -843,6 +889,11 @@
           "file": "features/models/LegacyModelImport.tsx",
           "line": 65,
           "column": 20
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 207,
+          "column": 20
         }
       ]
     },
@@ -858,6 +909,18 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 156,
           "column": 21
+        }
+      ]
+    },
+    "20172abb8355aa63": {
+      "source": "数据根目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 222,
+          "column": 25
         }
       ]
     },
@@ -904,7 +967,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 256,
+          "line": 234,
           "column": 43
         }
       ]
@@ -928,7 +991,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 125,
+          "line": 107,
           "column": 15
         }
       ]
@@ -951,9 +1014,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 306,
-          "column": 24
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 254,
+          "column": 22
         }
       ]
     },
@@ -1100,13 +1163,28 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 179,
+          "line": 157,
           "column": 81
         },
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 298,
-          "column": 22
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 145,
+          "column": 74
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 246,
+          "column": 20
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 268,
+          "column": 20
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 281,
+          "column": 20
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
@@ -1201,7 +1279,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 149,
+          "line": 131,
           "column": 15
         }
       ]
@@ -1298,6 +1376,18 @@
         }
       ]
     },
+    "309d746e8b7fbb3a": {
+      "source": "数据库文件",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 175,
+          "column": 22
+        }
+      ]
+    },
     "3260348163d03b8e": {
       "source": "留空保持不变",
       "kind": "text",
@@ -1339,7 +1429,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 241,
+          "line": 219,
           "column": 27
         }
       ]
@@ -1406,9 +1496,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 308,
-          "column": 42
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 256,
+          "column": 40
         }
       ]
     },
@@ -1471,8 +1561,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 290,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 170,
           "column": 14
         }
       ]
@@ -1501,7 +1591,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 241,
+          "line": 219,
           "column": 39
         }
       ]
@@ -1568,12 +1658,12 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 248,
+          "line": 226,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 254,
+          "line": 232,
           "column": 26
         }
       ]
@@ -1642,8 +1732,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 156,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 139,
           "column": 66
         }
       ]
@@ -1655,8 +1745,24 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 274,
+          "line": 252,
           "column": 52
+        }
+      ]
+    },
+    "414e65b6a219d176": {
+      "source": "数据库 {database} · WAL {wal} · 空闲页 {reclaimable}",
+      "kind": "template",
+      "placeholders": [
+        "database",
+        "wal",
+        "reclaimable"
+      ],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 178,
+          "column": 19
         }
       ]
     },
@@ -1824,6 +1930,26 @@
           "column": 135
         },
         {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 200,
+          "column": 43
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 204,
+          "column": 40
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 208,
+          "column": 45
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 212,
+          "column": 48
+        },
+        {
           "file": "features/settings/TabSettingsCard.tsx",
           "line": 79,
           "column": 81
@@ -1891,6 +2017,18 @@
         }
       ]
     },
+    "4a1edb18155e988e": {
+      "source": "确认保存",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 282,
+          "column": 21
+        }
+      ]
+    },
     "4a861200ad513a3c": {
       "source": "初始化插件运行时",
       "kind": "text",
@@ -1936,6 +2074,18 @@
           "file": "features/models/CursorModelEditor.tsx",
           "line": 154,
           "column": 145
+        }
+      ]
+    },
+    "4c459a2af76573c9": {
+      "source": "数据库位置由 CURSOR_DATABASE_URL 单独指定，不会随数据根目录一起变更。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 235,
+          "column": 12
         }
       ]
     },
@@ -2074,7 +2224,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 177,
+          "line": 155,
           "column": 26
         }
       ]
@@ -2185,7 +2335,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 234,
+          "line": 212,
           "column": 78
         }
       ]
@@ -2231,7 +2381,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 238,
+          "line": 216,
           "column": 21
         }
       ]
@@ -2309,6 +2459,18 @@
           "file": "shell/AppHeader.tsx",
           "line": 34,
           "column": 18
+        }
+      ]
+    },
+    "5e74f0c1cdab4d31": {
+      "source": "数据根目录由环境变量 CURSOR_DATA_DIR 指定，无法在此修改。请清除该环境变量后再使用此项设置。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 232,
+          "column": 12
         }
       ]
     },
@@ -2515,7 +2677,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 521,
+          "line": 535,
           "column": 43
         }
       ]
@@ -2629,8 +2791,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 100,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 65,
           "column": 55
         }
       ]
@@ -2693,6 +2855,30 @@
         }
       ]
     },
+    "6adaff1cf49a60ab": {
+      "source": "已保存的下次启动目录与当前目录不同，需重启应用后才会使用新目录。把下次启动目录改回当前目录并保存即可取消此次更改。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 215,
+          "column": 12
+        }
+      ]
+    },
+    "6adcf31a796b8fdc": {
+      "source": "确定保存数据目录更改吗？",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 279,
+          "column": 14
+        }
+      ]
+    },
     "6ae80538c2b2572d": {
       "source": "最小化窗口",
       "kind": "text",
@@ -2707,6 +2893,18 @@
           "file": "shell/WindowControls.tsx",
           "line": 45,
           "column": 14
+        }
+      ]
+    },
+    "6b7b1732af20cf61": {
+      "source": "搜索缓存目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 211,
+          "column": 20
         }
       ]
     },
@@ -2782,7 +2980,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 167,
+          "line": 145,
           "column": 16
         }
       ]
@@ -2806,7 +3004,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 266,
+          "line": 244,
           "column": 26
         }
       ]
@@ -2823,6 +3021,23 @@
         }
       ]
     },
+    "79d9f781bc08d7e8": {
+      "source": "下次启动目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 203,
+          "column": 20
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 292,
+          "column": 20
+        }
+      ]
+    },
     "7a2229f6a6d330a5": {
       "source": "请在桌面应用中打开终端安装 CA",
       "kind": "text",
@@ -2830,7 +3045,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 516,
+          "line": 530,
           "column": 43
         }
       ]
@@ -2853,9 +3068,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 299,
-          "column": 23
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 247,
+          "column": 21
         }
       ]
     },
@@ -2900,6 +3115,18 @@
         }
       ]
     },
+    "7d78f48efe67269b": {
+      "source": "数据库空间已回收",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 79,
+          "column": 15
+        }
+      ]
+    },
     "7e0891860c9e6374": {
       "source": "TAB 服务地址不能为空",
       "kind": "text",
@@ -2907,7 +3134,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 143,
+          "line": 125,
           "column": 83
         }
       ]
@@ -2948,6 +3175,18 @@
         }
       ]
     },
+    "7f425c6e3537f42d": {
+      "source": "保存只记录下次启动使用的数据目录，不会在线复制、搬移或删除任何数据。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 229,
+          "column": 12
+        }
+      ]
+    },
     "802b0faf0ceb513e": {
       "source": "{label} 剩余 {percent}%",
       "kind": "template",
@@ -2982,7 +3221,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 460,
+          "line": 474,
           "column": 21
         }
       ]
@@ -3251,7 +3490,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 237,
+          "line": 215,
           "column": 22
         }
       ]
@@ -3365,8 +3604,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 159,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 142,
           "column": 7
         }
       ]
@@ -3505,6 +3744,18 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 120,
           "column": 44
+        }
+      ]
+    },
+    "9944d2eb7e734315": {
+      "source": "回收数据库空间",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 192,
+          "column": 14
         }
       ]
     },
@@ -3688,7 +3939,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 245,
+          "line": 223,
           "column": 26
         }
       ]
@@ -3702,6 +3953,18 @@
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
           "line": 37,
           "column": 29
+        }
+      ]
+    },
+    "9fdc876ad4ab68a3": {
+      "source": "已保存下次启动使用的数据目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 116,
+          "column": 15
         }
       ]
     },
@@ -3724,7 +3987,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 63,
+          "line": 58,
           "column": 34
         }
       ]
@@ -3838,8 +4101,13 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 180,
+          "line": 158,
           "column": 133
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 146,
+          "column": 93
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
@@ -4030,6 +4298,18 @@
           "file": "features/models/CursorModelEditor.tsx",
           "line": 160,
           "column": 25
+        }
+      ]
+    },
+    "aa5ab19e32a5ee2f": {
+      "source": "数据目录不能为空",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 101,
+          "column": 15
         }
       ]
     },
@@ -4252,6 +4532,23 @@
         }
       ]
     },
+    "b45645e642c51e14": {
+      "source": "当前数据目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 199,
+          "column": 20
+        },
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 288,
+          "column": 20
+        }
+      ]
+    },
     "b4c9e08870d41aa2": {
       "source": "需要先初始化插件运行时",
       "kind": "text",
@@ -4323,8 +4620,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 156,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 139,
           "column": 45
         }
       ]
@@ -4349,8 +4646,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 282,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 157,
           "column": 22
         }
       ]
@@ -4495,9 +4792,9 @@
       ],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 283,
-          "column": 31
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 160,
+          "column": 19
         }
       ]
     },
@@ -4508,7 +4805,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 274,
+          "line": 252,
           "column": 40
         }
       ]
@@ -4782,12 +5079,12 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 165,
+          "line": 143,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 171,
+          "line": 149,
           "column": 20
         }
       ]
@@ -4799,7 +5096,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 202,
+          "line": 180,
           "column": 21
         }
       ]
@@ -4834,8 +5131,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 158,
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 141,
           "column": 7
         }
       ]
@@ -5119,6 +5416,18 @@
         }
       ]
     },
+    "dbf3db53ddaafea9": {
+      "source": "删除记录后文件可能不会缩小；可使用回收数据库空间归还空闲页。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 196,
+          "column": 12
+        }
+      ]
+    },
     "ddde16f8839da3ce": {
       "source": "总请求",
       "kind": "text",
@@ -5191,7 +5500,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 318,
+          "line": 260,
           "column": 30
         },
         {
@@ -5443,7 +5752,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 76,
+          "line": 71,
           "column": 17
         }
       ]
@@ -5457,6 +5766,30 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 268,
           "column": 43
+        }
+      ]
+    },
+    "e5fe24ca742f83d9": {
+      "source": "选择目录",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 226,
+          "column": 99
+        }
+      ]
+    },
+    "e6aa668f37c02beb": {
+      "source": "回收不会删除记录。请先停止模型请求；操作可能耗时较长，并需要额外的临时磁盘空间。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 274,
+          "column": 17
         }
       ]
     },
@@ -5537,7 +5870,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 162,
+          "line": 140,
           "column": 26
         }
       ]
@@ -5652,7 +5985,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 221,
+          "line": 199,
           "column": 16
         }
       ]
@@ -5763,6 +6096,18 @@
         }
       ]
     },
+    "f5b8c16f181fa4e7": {
+      "source": "确认回收",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 269,
+          "column": 21
+        }
+      ]
+    },
     "f69273dbbebfb3a1": {
       "source": "格式化",
       "kind": "text",
@@ -5813,7 +6158,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 249,
+          "line": 227,
           "column": 21
         }
       ]
@@ -5899,7 +6244,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 189,
+          "line": 167,
           "column": 21
         }
       ]
@@ -6049,6 +6394,18 @@
         }
       ]
     },
+    "fe47e5ee4afb5908": {
+      "source": "这里只记录下次启动使用的数据目录，不会在线复制、搬移或删除任何数据。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 295,
+          "column": 17
+        }
+      ]
+    },
     "fe6ec799e02ed9a7": {
       "source": "Token 定价",
       "kind": "text",
@@ -6079,9 +6436,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 309,
-          "column": 38
+          "file": "features/settings/StorageSettingsCard.tsx",
+          "line": 257,
+          "column": 36
         }
       ]
     },
@@ -6112,7 +6469,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 180,
+          "line": 158,
           "column": 121
         },
         {
@@ -6141,17 +6498,17 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 71,
+          "line": 66,
           "column": 46
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 201,
+          "line": 179,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 216,
+          "line": 194,
           "column": 58
         }
       ]

@@ -118,6 +118,64 @@ async fn management_settings_enable_the_external_route_without_restart() {
     );
 }
 
+#[tokio::test]
+async fn storage_management_reports_paths_and_compacts_without_removing_models() {
+    let (router, _provider, store, _directory) = setup().await;
+    let (status, body) = send(
+        router.clone(),
+        "GET",
+        "/__byok-api__/api/settings/storage/location",
+        None,
+        json!({}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let location: Value = serde_json::from_str(&body).unwrap();
+    assert!(std::path::Path::new(location["current_dir"].as_str().unwrap()).is_absolute());
+    assert!(location["settings_file"]
+        .as_str()
+        .unwrap()
+        .ends_with("storage.json"));
+
+    let (status, _) = send(
+        router.clone(),
+        "PUT",
+        "/__byok-api__/api/settings/storage/location",
+        None,
+        json!({"path":"relative-path"}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let response = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/__byok-api__/api/settings/storage/compact")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
+
+    let (status, body) = send(
+        router,
+        "POST",
+        "/__byok-api__/api/settings/storage/compact",
+        None,
+        json!({}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let storage: Value = serde_json::from_str(&body).unwrap();
+    assert!(storage["database_bytes"].as_u64().unwrap() > 0);
+    assert!(storage["wal_bytes"].is_number());
+    assert!(storage["reclaimable_bytes"].is_number());
+    assert_eq!(store.models().await.unwrap().len(), 1);
+}
+
 async fn send(
     router: axum::Router,
     method: &str,

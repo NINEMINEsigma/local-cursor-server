@@ -644,6 +644,10 @@ impl ControlService {
         self.store.statistics_storage().await
     }
 
+    pub async fn compact_statistics_storage(&self) -> Result<StatisticsStorage> {
+        self.store.compact_statistics_storage().await
+    }
+
     pub async fn clear_statistics_storage(&self) -> Result<StatisticsStorage> {
         self.store.clear_statistics_storage().await
     }

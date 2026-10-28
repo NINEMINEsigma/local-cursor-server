@@ -6,6 +6,7 @@ mod overview;
 mod plugins;
 mod service;
 mod settings;
+mod storage;
 
 use axum::{
     body::{to_bytes, Body},
@@ -189,6 +190,14 @@ pub fn api_router(service: ControlService) -> Router {
         .route(
             "/__byok-api__/api/settings/external-api",
             get(settings::get_external_api).put(settings::update_external_api),
+        )
+        .route(
+            "/__byok-api__/api/settings/storage/location",
+            get(storage::get_location).put(storage::set_location),
+        )
+        .route(
+            "/__byok-api__/api/settings/storage/compact",
+            post(settings::compact_storage),
         )
         .route(
             "/__byok-api__/api/settings/storage/statistics",

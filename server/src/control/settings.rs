@@ -54,6 +54,17 @@ pub async fn get_storage(State(service): State<ControlService>) -> Result<Json<S
     Ok(Json(service.statistics_storage().await?))
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CompactStorageInput {}
+
+pub async fn compact_storage(
+    State(service): State<ControlService>,
+    Json(_input): Json<CompactStorageInput>,
+) -> Result<Json<StatisticsStorage>> {
+    Ok(Json(service.compact_statistics_storage().await?))
+}
+
 pub async fn clear_storage(
     State(service): State<ControlService>,
     input: Option<Json<ClearStorageInput>>,

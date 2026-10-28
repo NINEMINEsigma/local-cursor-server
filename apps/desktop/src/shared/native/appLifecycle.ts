@@ -1,11 +1,15 @@
 import { getVersion, setDockVisibility } from "@tauri-apps/api/app";
-import { isTauri } from "@tauri-apps/api/core";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { api, type DesktopSettings } from "../api";
 import { desktopPlatform } from "./platform";
 
 export function hasNativeAppLifecycle(): boolean {
   return isTauri();
+}
+
+export async function chooseDataDirectory(): Promise<string | null> {
+  return hasNativeAppLifecycle() ? invoke<string | null>("choose_data_directory") : null;
 }
 
 export function hasDockVisibilitySetting(): boolean {

@@ -18,6 +18,7 @@
     "core:window:allow-close",
     "core:app:allow-set-dock-visibility",
     "allow-open-terminal-with-command",
+    "allow-choose-data-directory",
     "clipboard-manager:allow-write-text",
     "autostart:default"
   ]

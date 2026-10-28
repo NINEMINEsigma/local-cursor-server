@@ -8,6 +8,7 @@ import type {
   OverviewTokenUsageBucket,
   ProxySettings,
   StatisticsStorage,
+  StorageLocation,
   TabSettings,
 } from "../shared/api";
 
@@ -96,7 +97,23 @@ let proxySettings: ProxySettings = {
   has_password: false,
 };
 let tabSettings: TabSettings = { mode: "direct", address: "" };
-let storage: StatisticsStorage = { call_count: calls.length, trace_count: calls.length };
+let storage: StatisticsStorage = {
+  call_count: calls.length,
+  trace_count: calls.length,
+  database_bytes: 1024 * 1024 * 512,
+  logical_database_bytes: 1024 * 1024 * 512,
+  wal_bytes: 1024 * 1024 * 32,
+  reclaimable_bytes: 1024 * 1024 * 128,
+};
+let storageLocation: StorageLocation = {
+  current_dir: "C:\\Users\\Demo\\.cursor-byok-v3",
+  next_dir: "C:\\Users\\Demo\\.cursor-byok-v3",
+  source: "default",
+  settings_file: "C:\\Users\\Demo\\.local-cursor-server\\storage.json",
+  restart_required: false,
+  database_overridden: false,
+  search_cache_dir: "C:\\Users\\Demo\\.cursor-byok-v3\\cache\\semble",
+};
 
 export function installDemoApi() {
   const nativeFetch = window.fetch.bind(window);
@@ -154,10 +171,21 @@ export function installDemoApi() {
       externalApiSettings = body as ExternalApiSettings;
       return json(externalApiSettings);
     }
+    if (path === "/settings/storage/location" && method === "GET") return json(storageLocation);
+    if (path === "/settings/storage/location" && method === "PUT") {
+      const next = (body as { path?: string } | null)?.path ?? "";
+      if (!/^(?:[A-Za-z]:[\\\\/]|\/)/.test(next)) return json({ message: "Use an absolute directory path." }, 400);
+      storageLocation = { ...storageLocation, next_dir: next, restart_required: next !== storageLocation.current_dir };
+      return json(storageLocation);
+    }
+    if (path === "/settings/storage/compact" && method === "POST") {
+      storage = { ...storage, database_bytes: storage.database_bytes - storage.reclaimable_bytes, logical_database_bytes: storage.logical_database_bytes - storage.reclaimable_bytes, reclaimable_bytes: 0, wal_bytes: 0 };
+      return json(storage);
+    }
     if (path === "/settings/storage/statistics" && method === "GET") return json(storage);
     if (path === "/settings/storage/statistics") {
       const scope = (body as { scope?: string } | null)?.scope ?? "details";
-      storage = scope === "all" ? { call_count: 0, trace_count: 0 } : storage;
+      storage = scope === "all" ? { ...storage, call_count: 0, trace_count: 0 } : storage;
       return json(storage);
     }
     if (path === "/settings/proxy" && method === "GET") return json(proxySettings);

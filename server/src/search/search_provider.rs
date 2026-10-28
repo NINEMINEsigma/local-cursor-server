@@ -100,9 +100,12 @@ async fn engine(store: Option<Store>) -> Result<Arc<SearchEngine>> {
             };
             tokio::task::spawn_blocking(move || {
                 let client = builder.build()?;
-                SearchEngine::load_default_with_client(SembleConfig::default(), &client)
-                    .map(Arc::new)
-                    .map_err(|error| Error::Config(format!("load Semble search engine: {error}")))
+                SearchEngine::load_default_with_client(
+                    SembleConfig::new(crate::config::storage::search_cache_dir()?),
+                    &client,
+                )
+                .map(Arc::new)
+                .map_err(|error| Error::Config(format!("load Semble search engine: {error}")))
             })
             .await
             .map_err(|error| Error::Config(format!("load Semble search engine: {error}")))?

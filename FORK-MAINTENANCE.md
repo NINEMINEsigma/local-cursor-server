@@ -100,7 +100,37 @@ npm --prefix apps/desktop run tauri:build -- --debug --no-bundle
 - 模拟数据界面：导航、默认 TAB 直连及自定义选项验证通过，无广告和软件更新入口。
 - 调试版程序：`E:\Development\Rust\cargo\target\local-cursor-server\debug\cursor-byok-desktop.exe`。
 
-前端分包体积及动态导入提示、Cargo 的 Windows PDB 文件名冲突提示为非阻塞告警。尚未验证正式安装包、macOS / Linux 构建及真实 Cursor 接管；未启动桌面程序修改实际配置或证书。
+前端分包体积及动态导入提示、Cargo 的 Windows PDB 文件名冲突提示为非阻塞告警。Windows Release 安装包的构建记录见下节；macOS / Linux 构建及真实安装流程尚未验证。构建和测试没有启动或安装新的桌面程序，也没有修改用户实际配置或证书。
+
+## Windows Release 本地打包（2026-10-28）
+
+- 桌面版本：`1.0.1`，本次只构建本地 Release 包，不创建标签、不推送或远程发布。
+- 构建命令：`build.ps1`，执行优化编译并生成 x64 NSIS 安装包。
+- 正式版程序：`E:\Development\Rust\cargo\target\local-cursor-server\release\cursor-byok-desktop.exe`。
+- 安装包：`E:\Development\Rust\cargo\target\local-cursor-server\release\bundle\nsis\本地cursor服务器_1.0.1_x64-setup.exe`。
+- 产物包含可配置数据目录、数据库空间统计与显式回收功能，以及已合入的去广告和禁用原版更新改动。
+- 打包前修复新增的 Vite / follow-redirects 漏洞：锁文件更新到兼容的 `vite 8.3.5`、`follow-redirects 1.16.2` 及对应构建依赖，不使用强制主版本升级。
+- 本次在 E 盘隔离数据目录重新通过 Rust 全工作区测试、格式检查和 Clippy；最终安装包使用的前端已通过类型检查及生产构建，依赖审计为 0 项漏洞，6 项 fork 规则检查全部通过。
+- 安装包大小：20,442,961 字节（约 19.50 MiB）；正式版可执行文件大小：65,722,880 字节。
+- 安装包 SHA-256：`5538D566626D6675EE05268188EAA214FE3859B34E8B4A58B98643C82145F4A5`。
+- 安装包未做 Windows Authenticode 代码签名，首次运行可能出现 Windows 未知发布者提示；安装前请通过托盘退出旧版本，并备份数据。
+
+
+## 可配置存储与空间回收
+
+本 fork 增加统一数据根目录解析，优先级为 `CURSOR_DATA_DIR` → `~/.local-cursor-server/storage.json` → `~/.cursor-byok-v3/`。设置文件仅保存下一次启动位置，运行期间根目录固定，日志、数据库、CA、插件、规则与缓存不会被热切换到不同位置。目录无效或配置损坏时应报错，禁止静默回到默认目录。
+
+维护时需要保证：
+
+- 桌面端和服务端的数据库都跟随根目录，除非显式设置 `CURSOR_DATABASE_URL`。
+- 代码搜索服务显式使用数据根目录下的 `cache/semble`，保留 `SEMBLE_CACHE_LOCATION` 单独覆盖。
+- Windows / Linux 桌面 WebView 数据跟随根目录，不继续使用系统盘默认 WebView 目录。
+- 保存目录设置只更新很小的启动配置，不能在线复制 SQLite、搬移证书或删除源目录；整目录复制必须在完全退出应用和服务之后，由用户明确完成。
+- 存储统计中的数据库文件大小、WAL 大小和可复用空闲页含义不同；清理记录和显式 `VACUUM` 空间回收保持分离。
+- 压缩失败或 WAL 检查点被占用时返回明确错误；保留模型、设置、会话和其他仍引用的内容。
+- 所有路径和存储测试使用临时目录；运行全工作区测试时通过 `CURSOR_DATA_DIR` 指向隔离目录，避免修改用户实际数据。
+
+本次实现已通过路径优先级和非法路径测试、中文及百分号数据库路径测试、实际文件大小统计测试、WAL busy 错误测试、压缩后模型/定价/会话/checkpoint 保留测试、管理 API 测试、全工作区测试和 Clippy。前端模拟验证了保存 E 盘目标后当前目录保持不变，以及回收后记录数不变而体积刷新；Windows 调试版已重新生成。实际用户数据未迁移、未压缩、未删除。
 
 ## Windows 本机工具布局
 

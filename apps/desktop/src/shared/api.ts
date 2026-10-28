@@ -120,6 +120,20 @@ export interface ExternalApiSettings {
 export interface StatisticsStorage {
   call_count: number;
   trace_count: number;
+  database_bytes: number;
+  logical_database_bytes: number;
+  wal_bytes: number;
+  reclaimable_bytes: number;
+}
+
+export interface StorageLocation {
+  current_dir: string;
+  next_dir: string;
+  source: "default" | "environment" | "settings";
+  settings_file: string;
+  restart_required: boolean;
+  database_overridden: boolean;
+  search_cache_dir: string;
 }
 
 export type StatisticsStorageScope = "details" | "all";
@@ -537,6 +551,9 @@ export const api = {
   setPorts: (settings: PortSettings) => request<PortSettings>("/settings/ports", { method: "PUT", body: JSON.stringify(settings) }),
   externalApiSettings: () => request<ExternalApiSettings>("/settings/external-api"),
   setExternalApiSettings: (settings: ExternalApiSettings) => request<ExternalApiSettings>("/settings/external-api", { method: "PUT", body: JSON.stringify(settings) }),
+  storageLocation: () => request<StorageLocation>("/settings/storage/location"),
+  setStorageLocation: (path: string) => request<StorageLocation>("/settings/storage/location", { method: "PUT", body: JSON.stringify({ path }) }),
+  compactStatisticsStorage: () => request<StatisticsStorage>("/settings/storage/compact", { method: "POST", body: JSON.stringify({}) }),
   statisticsStorage: () => request<StatisticsStorage>("/settings/storage/statistics"),
   clearStatisticsStorage: (scope: StatisticsStorageScope) => request<StatisticsStorage>("/settings/storage/statistics", { method: "DELETE", body: JSON.stringify({ scope }) }),
   proxySettings: () => request<ProxySettings>("/settings/proxy"),

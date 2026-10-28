@@ -1,27 +1,16 @@
 //! Loads and validates process-level server configuration.
-use std::{env, fs, net::SocketAddr, path::PathBuf, time::Duration};
+use std::{env, net::SocketAddr, path::PathBuf, time::Duration};
 
-#[cfg(unix)]
-use std::os::unix::fs::PermissionsExt;
+pub mod storage;
+pub use storage::managed_data_dir;
 
 use crate::{Error, Result};
 
-const DATA_DIR_NAME: &str = ".cursor-byok-v3";
 const DATABASE_FILE_NAME: &str = "cursor-byok.db";
 const V0049_DATA_DIR_NAME: &str = ".cursor-local-assistant-v2";
 const V0049_CONFIG_FILE_NAME: &str = "config.yaml";
 const DEFAULT_PROVIDER_REQUEST_TIMEOUT: Duration = Duration::from_secs(60 * 60);
 const DEFAULT_PROVIDER_STREAM_IDLE_TIMEOUT: Duration = Duration::from_secs(30 * 60);
-
-pub fn managed_data_dir() -> Result<PathBuf> {
-    let home_dir = dirs::home_dir()
-        .ok_or_else(|| Error::Config("cannot resolve user home directory".into()))?;
-    let data_dir = home_dir.join(DATA_DIR_NAME);
-    fs::create_dir_all(&data_dir)?;
-    #[cfg(unix)]
-    fs::set_permissions(&data_dir, fs::Permissions::from_mode(0o700))?;
-    Ok(data_dir)
-}
 
 pub fn v0049_config_path() -> Result<PathBuf> {
     let home_dir = dirs::home_dir()
@@ -119,7 +108,7 @@ impl Config {
             listen_addr: "127.0.0.1:0"
                 .parse()
                 .expect("desktop listen address is static"),
-            database_url: default_database_url()?,
+            database_url: database_url_from_env()?,
             provider_request_timeout: DEFAULT_PROVIDER_REQUEST_TIMEOUT,
             provider_stream_idle_timeout: DEFAULT_PROVIDER_STREAM_IDLE_TIMEOUT,
             console: None,
@@ -149,12 +138,41 @@ fn database_url_for_dir(data_dir: &std::path::Path) -> Result<String> {
     let database_path = database_path
         .to_str()
         .ok_or_else(|| Error::Config("database path is not valid UTF-8".into()))?;
-    Ok(format!("sqlite://{database_path}"))
+    // SQLx parses `?` as query options and percent-decodes the filename.
+    let encoded = database_path
+        .replace('%', "%25")
+        .replace('?', "%3F")
+        .replace('#', "%23");
+    Ok(format!("sqlite://{encoded}"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn database_url_preserves_special_characters_in_custom_directories() {
+        use std::str::FromStr;
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("数据库 % # ?");
+        let url = database_url_for_dir(&path).unwrap();
+        let options = sqlx::sqlite::SqliteConnectOptions::from_str(&url).unwrap();
+        assert_eq!(options.get_filename(), &path.join(DATABASE_FILE_NAME));
+    }
+
+    #[tokio::test]
+    async fn database_opens_in_a_custom_directory_with_unicode_and_percent_signs() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("数据库 % # data");
+        std::fs::create_dir(&path).unwrap();
+        let store = crate::store::Store::connect(&database_url_for_dir(&path).unwrap())
+            .await
+            .unwrap();
+        store.set_detailed_logging(true).await.unwrap();
+        assert!(store.detailed_logging().await.unwrap());
+        assert!(path.join(DATABASE_FILE_NAME).is_file());
+        store.pool().close().await;
+    }
 
     #[test]
     fn provider_timeout_defaults_match_runtime_boundaries() {

@@ -82,6 +82,25 @@ fn open_terminal_with_command(command: String) -> tauri::Result<()> {
     }
 }
 
+#[tauri::command]
+async fn choose_data_directory() -> std::result::Result<Option<String>, String> {
+    let mut dialog = rfd::AsyncFileDialog::new();
+    if let Ok(path) = cursor_server::config::managed_data_dir() {
+        dialog = dialog.set_directory(path);
+    }
+    dialog
+        .pick_folder()
+        .await
+        .map(|selected| {
+            selected
+                .path()
+                .to_str()
+                .map(str::to_owned)
+                .ok_or_else(|| "the selected directory is not valid UTF-8".to_owned())
+        })
+        .transpose()
+}
+
 #[derive(serde::Deserialize)]
 struct OpenExternalUrlRequest {
     url: String,
@@ -133,6 +152,13 @@ fn create_main_window(
         .shadow(true)
         .resizable(true)
         .visible(false);
+
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
+    let builder = builder.data_directory(
+        cursor_server::config::managed_data_dir()
+            .map_err(|error| tauri::Error::Io(std::io::Error::other(error.to_string())))?
+            .join("webview"),
+    );
 
     #[cfg(target_os = "macos")]
     let builder = builder
@@ -193,7 +219,10 @@ pub fn run() -> ExitCode {
     let started_by_autostart = std::env::args_os().any(|arg| arg == AUTOSTART_ARG);
 
     let app = tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![open_terminal_with_command])
+        .invoke_handler(tauri::generate_handler![
+            open_terminal_with_command,
+            choose_data_directory,
+        ])
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
             if !args.iter().any(|arg| arg == AUTOSTART_ARG) {
                 let _ = open_main_window(app);

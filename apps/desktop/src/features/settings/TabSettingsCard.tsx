@@ -1,9 +1,9 @@
 import cursorIconUrl from "../../shared/assets/icons/cursor.svg";
-import type { TabMode, TabSettings } from "../../shared/api";
+import type { TabSettings } from "../../shared/api";
 import { Button } from "../../shared/ui/Button";
 import { TextInput } from "../../shared/ui/FormControls";
 import { Icon } from "../../shared/ui/Icon";
-import { Select } from "../../shared/ui/Select";
+import { ModelSelect, type ModelSelectOption } from "../../shared/ui/ModelSelect";
 import { TitledCard } from "../../shared/ui/TitledCard";
 import styles from "./TabSettingsCard.module.scss";
 
@@ -12,6 +12,7 @@ export function TabSettingsCard({
   draft,
   editing,
   saving,
+  options,
   onDraftChange,
   onEdit,
   onCancel,
@@ -21,14 +22,16 @@ export function TabSettingsCard({
   draft: TabSettings;
   editing: boolean;
   saving: boolean;
+  options: ModelSelectOption[];
   onDraftChange: (settings: TabSettings) => void;
   onEdit: () => void;
   onCancel: () => void;
   onSave: () => void;
 }) {
-  const modeLabel = (mode: TabMode) => {
-    if (mode === "direct") return t("直连");
-    return t("自定义");
+  const selectedValue = (value: TabSettings) => value.mode === "builtin" ? value.model_id ?? "" : value.mode;
+  const selectedLabel = (value: TabSettings) => {
+    const label = options.find((option) => option.value === selectedValue(value))?.label ?? value.model_id ?? t("模型不可用");
+    return value.mode === "builtin" ? t("内置 · {model}", { model: label }) : label;
   };
   const action = editing ? (
     <div className={styles.actionGroup}>
@@ -48,16 +51,17 @@ export function TabSettingsCard({
         <div className={styles.row}>
           <div className={styles.description}>
             <strong>{t("TAB 选择")}</strong>
-            <small>{t("控制 Cursor TAB 相关接口的连接方式。")}</small>
+            <small>{t("选择已配置模型即可使用内置 TAB；建议使用响应快的代码模型。")}</small>
           </div>
-          <div className={styles.control}><Select
-            value={draft.mode}
-            ariaLabel={t("TAB 选择")}
-            options={[
-              { value: "direct", label: t("直连") },
-              { value: "custom", label: t("自定义") },
-            ]}
-            onChange={(mode) => onDraftChange({ ...draft, mode: mode as TabMode })}
+          <div className={styles.control}><ModelSelect
+            mode="single"
+            value={selectedValue(draft)}
+            label={t("TAB 选择")}
+            disabled={saving}
+            options={options}
+            onChange={(value) => onDraftChange(value === "direct" || value === "custom"
+              ? { ...draft, mode: value, model_id: null }
+              : { ...draft, mode: "builtin", model_id: value })}
           /></div>
         </div>
         {draft.mode === "custom" && <div className={styles.row}>
@@ -76,7 +80,7 @@ export function TabSettingsCard({
       </> : <>
         <div className={styles.row}>
           <strong>{t("TAB 选择")}</strong>
-          <span className={styles.value}>{settings ? modeLabel(settings.mode) : t("加载中…")}</span>
+          <span className={styles.value}>{settings ? selectedLabel(settings) : t("加载中…")}</span>
         </div>
         {settings?.mode === "custom" && <div className={styles.row}>
           <strong>{t("TAB 服务地址")}</strong>

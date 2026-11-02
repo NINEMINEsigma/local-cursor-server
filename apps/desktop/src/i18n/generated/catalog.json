@@ -143,7 +143,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 161,
+          "line": 129,
           "column": 82
         },
         {
@@ -153,7 +153,7 @@
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 39,
+          "line": 42,
           "column": 98
         }
       ]
@@ -841,17 +841,17 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 65,
+          "line": 57,
           "column": 42
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 166,
+          "line": 134,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 193,
+          "line": 161,
           "column": 58
         }
       ]
@@ -967,7 +967,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 234,
+          "line": 202,
           "column": 43
         }
       ]
@@ -991,7 +991,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 107,
+          "line": 99,
           "column": 15
         }
       ]
@@ -1163,7 +1163,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 157,
+          "line": 125,
           "column": 81
         },
         {
@@ -1188,7 +1188,7 @@
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 35,
+          "line": 38,
           "column": 66
         },
         {
@@ -1278,8 +1278,8 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 131,
+          "file": "features/settings/TabSettings.tsx",
+          "line": 68,
           "column": 15
         }
       ]
@@ -1429,7 +1429,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 219,
+          "line": 187,
           "column": 27
         }
       ]
@@ -1591,7 +1591,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 219,
+          "line": 187,
           "column": 39
         }
       ]
@@ -1658,12 +1658,12 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 226,
+          "line": 194,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 232,
+          "line": 200,
           "column": 26
         }
       ]
@@ -1675,7 +1675,7 @@
       "refs": [
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 66,
+          "line": 70,
           "column": 21
         }
       ]
@@ -1745,7 +1745,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 252,
+          "line": 220,
           "column": 52
         }
       ]
@@ -1951,8 +1951,8 @@
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 79,
-          "column": 81
+          "line": 83,
+          "column": 80
         }
       ]
     },
@@ -2137,16 +2137,6 @@
           "file": "features/settings/ProxySettingsCard.tsx",
           "line": 46,
           "column": 166
-        },
-        {
-          "file": "features/settings/TabSettingsCard.tsx",
-          "line": 31,
-          "column": 12
-        },
-        {
-          "file": "features/settings/TabSettingsCard.tsx",
-          "line": 58,
-          "column": 41
         }
       ]
     },
@@ -2212,7 +2202,7 @@
       "refs": [
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 43,
+          "line": 46,
           "column": 90
         }
       ]
@@ -2224,7 +2214,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 155,
+          "line": 123,
           "column": 26
         }
       ]
@@ -2335,7 +2325,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 212,
+          "line": 180,
           "column": 78
         }
       ]
@@ -2359,17 +2349,17 @@
       "refs": [
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 65,
+          "line": 69,
           "column": 22
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 71,
+          "line": 75,
           "column": 25
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 82,
+          "line": 86,
           "column": 20
         }
       ]
@@ -2381,7 +2371,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 216,
+          "line": 184,
           "column": 21
         }
       ]
@@ -2677,7 +2667,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 535,
+          "line": 536,
           "column": 43
         }
       ]
@@ -2980,7 +2970,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 145,
+          "line": 113,
           "column": 16
         }
       ]
@@ -3004,7 +2994,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 244,
+          "line": 212,
           "column": 26
         }
       ]
@@ -3045,7 +3035,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 530,
+          "line": 531,
           "column": 43
         }
       ]
@@ -3133,9 +3123,9 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/settings/SettingsPage.tsx",
-          "line": 125,
-          "column": 83
+          "file": "features/settings/TabSettings.tsx",
+          "line": 59,
+          "column": 77
         }
       ]
     },
@@ -3221,7 +3211,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 474,
+          "line": 475,
           "column": 21
         }
       ]
@@ -3425,6 +3415,18 @@
         }
       ]
     },
+    "8916f51a8605ee8f": {
+      "source": "选择已配置模型即可使用内置 TAB；建议使用响应快的代码模型。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/TabSettingsCard.tsx",
+          "line": 54,
+          "column": 21
+        }
+      ]
+    },
     "89a101b809be7cfc": {
       "source": "系统会原样使用此地址，不追加或修改请求路径。",
       "kind": "text",
@@ -3490,7 +3492,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 215,
+          "line": 183,
           "column": 22
         }
       ]
@@ -3533,18 +3535,6 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 134,
           "column": 19
-        }
-      ]
-    },
-    "8f9b0d6cc477d334": {
-      "source": "控制 Cursor TAB 相关接口的连接方式。",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/settings/TabSettingsCard.tsx",
-          "line": 51,
-          "column": 21
         }
       ]
     },
@@ -3694,17 +3684,17 @@
       "refs": [
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 50,
+          "line": 53,
           "column": 22
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 55,
-          "column": 24
+          "line": 59,
+          "column": 20
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 78,
+          "line": 82,
           "column": 20
         }
       ]
@@ -3804,6 +3794,18 @@
           "file": "features/plugins/PluginResourcePanels.tsx",
           "line": 141,
           "column": 147
+        }
+      ]
+    },
+    "9bd7187a9f7dbb45": {
+      "source": "请选择可用的 TAB 模型",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/TabSettings.tsx",
+          "line": 61,
+          "column": 25
         }
       ]
     },
@@ -3939,7 +3941,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 223,
+          "line": 191,
           "column": 26
         }
       ]
@@ -3987,7 +3989,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 58,
+          "line": 50,
           "column": 34
         }
       ]
@@ -4101,7 +4103,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 158,
+          "line": 126,
           "column": 133
         },
         {
@@ -4111,7 +4113,7 @@
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 36,
+          "line": 39,
           "column": 103
         },
         {
@@ -4366,6 +4368,18 @@
         }
       ]
     },
+    "adba8fae1953d68d": {
+      "source": "自定义 TAB 服务器",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/TabSettings.tsx",
+          "line": 33,
+          "column": 33
+        }
+      ]
+    },
     "ae2d0b7f79cea4a3": {
       "source": "模型输出：{tokens} × ${price}/1M = {cost}",
       "kind": "template",
@@ -4449,16 +4463,6 @@
           "file": "features/settings/CommitSettingsCard.tsx",
           "line": 59,
           "column": 63
-        },
-        {
-          "file": "features/settings/TabSettingsCard.tsx",
-          "line": 30,
-          "column": 35
-        },
-        {
-          "file": "features/settings/TabSettingsCard.tsx",
-          "line": 57,
-          "column": 41
         }
       ]
     },
@@ -4640,6 +4644,18 @@
         }
       ]
     },
+    "b770360c5980c5e7": {
+      "source": "官方直连",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/TabSettings.tsx",
+          "line": 32,
+          "column": 33
+        }
+      ]
+    },
     "b79354009c614ae9": {
       "source": "统计数据",
       "kind": "text",
@@ -4805,7 +4821,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 252,
+          "line": 220,
           "column": 40
         }
       ]
@@ -5079,12 +5095,12 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 143,
+          "line": 111,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 149,
+          "line": 117,
           "column": 20
         }
       ]
@@ -5096,7 +5112,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 180,
+          "line": 148,
           "column": 21
         }
       ]
@@ -5500,7 +5516,7 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 260,
+          "line": 228,
           "column": 30
         },
         {
@@ -5574,6 +5590,18 @@
           "file": "features/models/CursorModelTestResult.tsx",
           "line": 34,
           "column": 7
+        }
+      ]
+    },
+    "e1035ed3a5c3a2e6": {
+      "source": "模型不可用",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/TabSettingsCard.tsx",
+          "line": 33,
+          "column": 111
         }
       ]
     },
@@ -5752,7 +5780,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 71,
+          "line": 63,
           "column": 17
         }
       ]
@@ -5870,7 +5898,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 140,
+          "line": 108,
           "column": 26
         }
       ]
@@ -5954,6 +5982,20 @@
         }
       ]
     },
+    "edc3eab61cd7a18f": {
+      "source": "内置 · {model}",
+      "kind": "template",
+      "placeholders": [
+        "model"
+      ],
+      "refs": [
+        {
+          "file": "features/settings/TabSettingsCard.tsx",
+          "line": 34,
+          "column": 39
+        }
+      ]
+    },
     "edc70de18c6da1a6": {
       "source": "安装本地 CA",
       "kind": "text",
@@ -5985,7 +6027,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 199,
+          "line": 167,
           "column": 16
         }
       ]
@@ -6158,7 +6200,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 227,
+          "line": 195,
           "column": 21
         }
       ]
@@ -6244,7 +6286,7 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 167,
+          "line": 135,
           "column": 21
         }
       ]
@@ -6469,12 +6511,12 @@
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 158,
+          "line": 126,
           "column": 121
         },
         {
           "file": "features/settings/TabSettingsCard.tsx",
-          "line": 36,
+          "line": 39,
           "column": 91
         }
       ]
@@ -6498,17 +6540,17 @@
       "refs": [
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 66,
+          "line": 58,
           "column": 46
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 179,
+          "line": 147,
           "column": 22
         },
         {
           "file": "features/settings/SettingsPage.tsx",
-          "line": 194,
+          "line": 162,
           "column": 58
         }
       ]

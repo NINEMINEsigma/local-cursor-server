@@ -69,12 +69,14 @@ pub enum TabMode {
     #[default]
     Direct,
     Custom,
+    Builtin,
 }
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 pub struct TabSettings {
     pub mode: TabMode,
     pub address: String,
+    pub model_id: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, Serialize)]
@@ -101,7 +103,7 @@ fn default_true() -> bool {
 impl TabSettings {
     pub fn service_url(&self) -> Option<&str> {
         match self.mode {
-            TabMode::Direct => None,
+            TabMode::Direct | TabMode::Builtin => None,
             TabMode::Custom => Some(&self.address),
         }
     }
@@ -349,6 +351,21 @@ impl Store {
 
     pub async fn set_tab_settings(&self, mut settings: TabSettings) -> Result<TabSettings> {
         settings.address = settings.address.trim().trim_end_matches('/').to_owned();
+        settings.model_id = settings
+            .model_id
+            .map(|id| id.trim().to_owned())
+            .filter(|id| !id.is_empty());
+        if settings.mode == TabMode::Builtin && settings.model_id.is_none() {
+            return Err(crate::Error::Config(
+                "select a configured model for built-in TAB".into(),
+            ));
+        }
+        if settings.mode != TabMode::Builtin {
+            settings.model_id = None;
+        }
+        if settings.mode != TabMode::Custom {
+            settings.address.clear();
+        }
         if settings.mode == TabMode::Custom {
             let parsed = url::Url::parse(&settings.address).map_err(|error| {
                 crate::Error::Config(format!("invalid TAB service address: {error}"))
@@ -572,6 +589,7 @@ mod tests {
         let custom = super::TabSettings {
             mode: super::TabMode::Custom,
             address: "https://tab.example.com".into(),
+            model_id: None,
         };
         assert_eq!(custom.service_url(), Some("https://tab.example.com"));
         assert!(serde_json::from_str::<super::TabMode>("\"public\"").is_err());

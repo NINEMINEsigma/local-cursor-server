@@ -96,7 +96,7 @@ let proxySettings: ProxySettings = {
   username: "",
   has_password: false,
 };
-let tabSettings: TabSettings = { mode: "direct", address: "" };
+let tabSettings: TabSettings = { mode: "direct", address: "", model_id: null };
 let storage: StatisticsStorage = {
   call_count: calls.length,
   trace_count: calls.length,

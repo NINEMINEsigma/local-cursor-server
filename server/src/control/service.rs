@@ -678,6 +678,16 @@ impl ControlService {
     }
 
     pub async fn set_tab_settings(&self, settings: TabSettings) -> Result<TabSettings> {
+        if settings.mode == crate::store::TabMode::Builtin {
+            let id = settings.model_id.as_deref().unwrap_or_default().trim();
+            if id.starts_with(crate::plugin::ADAPTER_ID_PREFIX) {
+                self.plugins.model_descriptor(id).await?;
+            } else if self.store.model(id).await?.is_none() {
+                return Err(Error::Config(
+                    "select a configured model for built-in TAB".into(),
+                ));
+            }
+        }
         self.cursor_harness.set_tab_settings(settings).await
     }
 

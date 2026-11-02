@@ -156,11 +156,12 @@ export interface ProxySettingsInput {
   password?: string;
 }
 
-export type TabMode = "direct" | "custom";
+export type TabMode = "direct" | "custom" | "builtin";
 
 export interface TabSettings {
   mode: TabMode;
   address: string;
+  model_id: string | null;
 }
 
 export interface DesktopSettings {

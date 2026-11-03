@@ -12,6 +12,26 @@ const V0049_CONFIG_FILE_NAME: &str = "config.yaml";
 const DEFAULT_PROVIDER_REQUEST_TIMEOUT: Duration = Duration::from_secs(60 * 60);
 const DEFAULT_PROVIDER_STREAM_IDLE_TIMEOUT: Duration = Duration::from_secs(30 * 60);
 
+pub fn compaction_prompt_path() -> Result<PathBuf> {
+    Ok(managed_data_dir()?.join("prompts/compaction.md"))
+}
+
+pub fn compaction_prompt_override() -> Result<Option<String>> {
+    compaction_prompt_override_at(&compaction_prompt_path()?)
+}
+
+pub(crate) fn compaction_prompt_override_at(path: &std::path::Path) -> Result<Option<String>> {
+    match std::fs::read_to_string(path) {
+        Ok(prompt) if prompt.trim().is_empty() => Ok(None),
+        Ok(prompt) => Ok(Some(prompt)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(Error::Config(format!(
+            "cannot read compaction prompt at {}: {error}",
+            path.display()
+        ))),
+    }
+}
+
 pub fn v0049_config_path() -> Result<PathBuf> {
     let home_dir = dirs::home_dir()
         .ok_or_else(|| Error::Config("cannot resolve user home directory".into()))?;
@@ -149,6 +169,27 @@ fn database_url_for_dir(data_dir: &std::path::Path) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn compaction_prompt_override_is_optional_reloaded_and_validated() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("compaction.md");
+        assert_eq!(compaction_prompt_override_at(&path).unwrap(), None);
+        std::fs::write(&path, " \n").unwrap();
+        assert_eq!(compaction_prompt_override_at(&path).unwrap(), None);
+        for prompt in ["Preserve goals.\n", "保留未完成的工作。"] {
+            std::fs::write(&path, prompt).unwrap();
+            assert_eq!(
+                compaction_prompt_override_at(&path).unwrap().as_deref(),
+                Some(prompt)
+            );
+        }
+        std::fs::write(&path, [0xff]).unwrap();
+        assert!(compaction_prompt_override_at(&path).is_err());
+        assert!(compaction_prompt_override_at(directory.path()).is_err());
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(compaction_prompt_override_at(&path).unwrap(), None);
+    }
 
     #[test]
     fn database_url_preserves_special_characters_in_custom_directories() {

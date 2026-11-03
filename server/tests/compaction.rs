@@ -22,6 +22,15 @@ use prost::Message;
 
 #[tokio::test]
 async fn summarize_replaces_model_history_and_preserves_cursor_history() {
+    check_manual_compaction(None).await;
+}
+
+#[tokio::test]
+async fn summarize_uses_custom_prompt_without_changing_normal_turns() {
+    check_manual_compaction(Some("保留目标、约束与待办事项。只输出摘要。")).await;
+}
+
+async fn check_manual_compaction(custom_prompt: Option<&str>) {
     let (_directory, store) = fixtures::temp_store().await;
     let model = store
         .create_model(&ModelConfigInput {
@@ -76,10 +85,15 @@ async fn summarize_replaces_model_history_and_preserves_cursor_history() {
             .as_path(),
     )
     .unwrap();
+    let prompt_directory = tempfile::tempdir().unwrap();
+    let prompt_path = prompt_directory.path().join("compaction.md");
+    if let Some(prompt) = custom_prompt {
+        std::fs::write(&prompt_path, prompt).unwrap();
+    }
     let registry = TransportRegistry::new(
         store.clone(),
         Arc::new(provider.clone()),
-        PromptCompiler::new(assets),
+        PromptCompiler::with_compaction_prompt_path(assets, prompt_path),
     );
 
     let first = run(
@@ -170,10 +184,22 @@ async fn summarize_replaces_model_history_and_preserves_cursor_history() {
     let requests = provider.requests();
     assert_eq!(requests.len(), 3);
     assert!(requests[1].prompt.tools.is_empty());
-    assert!(requests[1]
-        .prompt
-        .instructions
-        .contains("compacting conversation history"));
+    if let Some(prompt) = custom_prompt {
+        assert_eq!(requests[1].prompt.instructions, prompt);
+        assert_eq!(
+            requests[1].history[2].content,
+            ProjectedContent::Parts(vec![ContentPart::Text {
+                text: prompt.into()
+            }])
+        );
+        assert!(!requests[0].prompt.instructions.contains(prompt));
+        assert_eq!(requests[0].prompt, requests[2].prompt);
+    } else {
+        assert!(requests[1]
+            .prompt
+            .instructions
+            .contains("compacting conversation history"));
+    }
     assert_eq!(requests[1].history.len(), 3);
     assert_eq!(
         requests[1].history[2].message_id, "compaction:instruction",

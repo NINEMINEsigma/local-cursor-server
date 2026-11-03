@@ -243,7 +243,7 @@ impl RunEngine {
                 super::history::user_terminated(
                     history,
                     "compaction:instruction",
-                    super::compaction::INSTRUCTIONS,
+                    &prepared.prompt.instructions,
                 )
             } else {
                 super::history::user_terminated(history, CONTINUE_MESSAGE_ID, CONTINUE_INSTRUCTION)
@@ -794,9 +794,16 @@ impl RunEngine {
             .begin_provider_call(&prepared.run_id)
             .await
             .map_err(|error| RunOutcome::Failed(error.into()))?;
+        let instructions = crate::config::compaction_prompt_override()
+            .map_err(|error| RunOutcome::Failed(error.into()))?
+            .unwrap_or_else(|| super::compaction::INSTRUCTIONS.into());
         let history = crate::model::project_messages(&compactable)
             .map(|history| {
-                super::compaction::compaction_history(history, prepared.model.context_window_tokens)
+                super::compaction::compaction_history(
+                    history,
+                    prepared.model.context_window_tokens,
+                    &instructions,
+                )
             })
             .map_err(|error| RunOutcome::Failed(error.into()))?;
         let mut model = prepared.model.clone();
@@ -810,7 +817,7 @@ impl RunEngine {
             provider_call_index,
             request: crate::model::ModelRequest {
                 prompt: crate::model::PromptSpec {
-                    instructions: super::compaction::INSTRUCTIONS.into(),
+                    instructions,
                     tools: Vec::new(),
                 },
                 model,

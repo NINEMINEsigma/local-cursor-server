@@ -69,11 +69,12 @@ pub(super) fn is_context_overflow(message: &str) -> bool {
 pub(super) fn compaction_history(
     history: Vec<ProjectedMessage>,
     context_window: Option<u64>,
+    instructions: &str,
 ) -> Vec<ProjectedMessage> {
     super::history::user_terminated(
         trim_to_context(history, context_window),
         "compaction:instruction",
-        INSTRUCTIONS,
+        instructions,
     )
 }
 
@@ -336,11 +337,23 @@ mod tests {
     }
 
     #[test]
+    fn compaction_history_uses_custom_instruction_without_rewriting_history() {
+        let history = vec![user("u1", "question"), assistant("a1", "answer")];
+        let custom = "只保留目标和未完成事项。";
+        let prepared = compaction_history(history.clone(), Some(200_000), custom);
+        assert_eq!(prepared[..history.len()], history);
+        assert_eq!(
+            prepared.last().unwrap(),
+            &user("compaction:instruction", custom)
+        );
+    }
+
+    #[test]
     fn compaction_history_always_ends_with_a_user_message() {
         // Providers reject an assistant-terminated history as a prefill, which
         // made every automatic compaction fall back to the truncated summary.
         let history = vec![user("u1", "question"), assistant("a1", "answer")];
-        let prepared = compaction_history(history, Some(200_000));
+        let prepared = compaction_history(history, Some(200_000), INSTRUCTIONS);
         assert_eq!(prepared.last().unwrap().role, Role::User);
         assert_eq!(
             prepared.last().unwrap().message_id,
@@ -349,7 +362,7 @@ mod tests {
 
         // An already user-terminated history is left alone.
         let history = vec![assistant("a1", "answer"), user("u2", "next")];
-        let prepared = compaction_history(history.clone(), Some(200_000));
+        let prepared = compaction_history(history.clone(), Some(200_000), INSTRUCTIONS);
         assert_eq!(prepared, history);
     }
 
@@ -365,7 +378,7 @@ mod tests {
             assistant("a2", "recent answer"),
         ];
         let window = 200_000;
-        let prepared = compaction_history(history, Some(window));
+        let prepared = compaction_history(history, Some(window), INSTRUCTIONS);
 
         let budget = context_budget(window) - OUTPUT_TOKENS;
         assert!(estimate_projected_messages_tokens(&prepared) <= budget);
@@ -387,7 +400,7 @@ mod tests {
             user("u2", &"x".repeat(400_000)),
             assistant("a2", "answer"),
         ];
-        let prepared = compaction_history(history, Some(50_000));
+        let prepared = compaction_history(history, Some(50_000), INSTRUCTIONS);
         assert_eq!(prepared[0].message_id, "u2");
         assert_eq!(prepared.last().unwrap().role, Role::User);
     }
@@ -395,7 +408,7 @@ mod tests {
     #[test]
     fn compaction_history_without_a_context_window_is_untouched_apart_from_termination() {
         let history = vec![user("u1", "question"), assistant("a1", "answer")];
-        let prepared = compaction_history(history.clone(), None);
+        let prepared = compaction_history(history.clone(), None, INSTRUCTIONS);
         assert_eq!(prepared[..2], history[..]);
         assert_eq!(prepared.last().unwrap().role, Role::User);
     }

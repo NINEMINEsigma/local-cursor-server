@@ -1,5 +1,5 @@
 //! Compiles stable Prompt specifications for Cursor modes.
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, path::PathBuf};
 
 use crate::{
     model::{ModelSpec, PromptSpec, ToolDefinition},
@@ -11,11 +11,22 @@ use super::{assets::runtime_expression, Mode, PromptAssets};
 #[derive(Clone)]
 pub struct PromptCompiler {
     assets: PromptAssets,
+    compaction_prompt_path: Option<PathBuf>,
 }
 
 impl PromptCompiler {
     pub fn new(assets: PromptAssets) -> Self {
-        Self { assets }
+        Self {
+            assets,
+            compaction_prompt_path: None,
+        }
+    }
+
+    pub fn with_compaction_prompt_path(assets: PromptAssets, path: PathBuf) -> Self {
+        Self {
+            assets,
+            compaction_prompt_path: Some(path),
+        }
     }
 
     pub fn runtime_message(&self, mode: Mode, values: &BTreeMap<&str, String>) -> Result<String> {
@@ -40,12 +51,13 @@ impl PromptCompiler {
             .display_name
             .as_deref()
             .unwrap_or(model.model_id.as_str());
+        let prompt = match (mode, &self.compaction_prompt_path) {
+            (Mode::Compaction, Some(path)) => crate::config::compaction_prompt_override_at(path)?
+                .unwrap_or_else(|| self.assets.mode(mode).prompt.clone()),
+            _ => self.assets.mode(mode).prompt.clone(),
+        };
         Ok(PromptSpec {
-            instructions: self
-                .assets
-                .mode(mode)
-                .prompt
-                .replace("{{FAKE_MODEL_NAME}}", fake_model_name),
+            instructions: prompt.replace("{{FAKE_MODEL_NAME}}", fake_model_name),
             tools,
         })
     }
@@ -91,4 +103,40 @@ fn append_dynamic_tools(
         tools.push(tool);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compaction_override_reloads_without_changing_agent_prompt() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("compaction.md");
+        let assets = PromptAssets::embedded().unwrap();
+        let compiler = PromptCompiler::with_compaction_prompt_path(assets.clone(), path.clone());
+        let model = ModelSpec::new("test-model");
+        let baseline = PromptCompiler::new(assets);
+        let prompt = |mode| compiler.prompt_spec(mode, &model, &[], false).unwrap();
+        let agent = prompt(Mode::Agent);
+        assert_eq!(
+            prompt(Mode::Compaction),
+            baseline
+                .prompt_spec(Mode::Compaction, &model, &[], false)
+                .unwrap()
+        );
+        for text in ["Summarize {{FAKE_MODEL_NAME}}", "保留目标和约束。"] {
+            std::fs::write(&path, text).unwrap();
+            assert_eq!(
+                prompt(Mode::Compaction).instructions,
+                text.replace("{{FAKE_MODEL_NAME}}", "test-model")
+            );
+            assert_eq!(prompt(Mode::Agent), agent);
+        }
+        std::fs::write(&path, [0xff]).unwrap();
+        assert!(compiler
+            .prompt_spec(Mode::Compaction, &model, &[], false)
+            .is_err());
+        assert_eq!(prompt(Mode::Agent), agent);
+    }
 }

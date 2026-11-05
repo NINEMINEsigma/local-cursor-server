@@ -176,12 +176,14 @@ server/
 ├── src/plugin/         # 插件运行时
 └── src/search/         # 搜索接入
 crates/semble-core/     # 本地代码索引和搜索
-protocols/cursor/       # Cursor 协议定义
+protocols/cursor/       # Cursor 协议定义、兼容说明和版本证据
 support/                # 协议提取、抓取及基准测试工具
 build.ps1               # Windows 构建入口
 Makefile                # 跨平台开发和检查入口
 FORK-MAINTENANCE.md     # fork 定制与持续同步流程
 ```
+
+Cursor 更新后的协议差异、BidiAppend/RunSSE 数据格式、兼容边界及重复探查命令见 [Cursor 协议文档](protocols/cursor/README.md)。
 
 ## 许可证
 

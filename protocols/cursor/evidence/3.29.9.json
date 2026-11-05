@@ -1,0 +1,271 @@
+{
+  "cursor": {
+    "version": "3.29.9",
+    "distro": "d5c0e77a0214208f36b56d42e8e787de88d02ea4",
+    "commit": "306d153d51d714882ab7b1bc49649cab624e8a30",
+    "vscodeVersion": "1.128.0"
+  },
+  "evidenceKind": "installed-client-static-analysis",
+  "offsetUnit": "UTF-16 code units in UTF-8 decoded JavaScript",
+  "sources": [
+    {
+      "path": "extensions/cursor-agent-host/dist/main.js",
+      "bytes": 5976925,
+      "sha256": "819cd89e7f3a609c18a0e0f304695c24af285706efb17320c1c50e343622fb5d"
+    },
+    {
+      "path": "extensions/cursor-always-local/dist/main.js",
+      "bytes": 4317063,
+      "sha256": "d1c174d4ec5df58a7f2ac6e7670b6405e341fed1f9d20e0294e7a43bd96e2090"
+    },
+    {
+      "path": "out/vs/workbench/workbench.desktop.main.js",
+      "bytes": 38850917,
+      "sha256": "5aec61924cced4345b0a5c67c741bf56aa6358f6b791cb71129be0de08e2800f"
+    }
+  ],
+  "extensions": [
+    {
+      "path": "extensions/cursor-agent-host/dist/main.js",
+      "descriptors": {
+        "ConversationAction": {
+          "offset": 2347199,
+          "descriptor": "ConversationAction|1 user_message_action #0 action|2 resume_action #1 action|3 cancel_action #2 action|4 summarize_action #3 action|5 shell_command_action #4 action|6 start_plan_action #5 action|7 execute_plan_action #6 action|8 async_ask_question_completion_action #7 action|10 cancel_subagent_action #8 action|12 background_task_completion_action #9 action|13 background_shell_action #10 action|14 background_subagent_action #11 action|16 subscription_notification_action #12 action|18 goal_continuation_action #13 action|19 inject_context_action #14 action|11 triggering_auth_id 9?|15 triggering_user_info #15?|17 request_context_parts #16?"
+        },
+        "AgentRunRequest": {
+          "offset": 2395346,
+          "descriptor": "AgentRunRequest|1 conversation_state #0|2 action #1|3 model_details #2|9 requested_model #3?|4 mcp_tools #4|5 conversation_id 9?|6 mcp_file_system_options #5?|7 skill_options #6?|8 custom_system_prompt 9?|11 subagent_type_name 9?|12 exclude_workspace_context 8?|13 harness 9?|14 selected_subagent_models #3*|15 selected_subagent_model_details #2*|16 conversation_group_id 9?|17 pre_fetched_blobs #7*|18 dev_raw_model_slug 9?|19 client_supports_inline_images 8?|20 subagent_model_overrides #8*|21 can_create_cloud_subagents 8?|22 suppress_subagent_progress_update_tool 8?|23 client_supports_send_to_user 8?|24 computer_use_coordinate_mode 9?|25 run_id 9?|26 agent_session_id 9?|28 client_supports_routed_model_update 8?|29 system_prompt_spec #9?|30 client_llm_gateway_credential #10?|31 client_supports_preview_card 8?|32 started_as_new_project 8?|33 first_project_onboarding 8?|34 next_interaction_query_id 13?|35 voice_call_notes #11?|36 transcript_parent_conversation_id 9?|37 emit_model_call_usage 8?"
+        },
+        "InteractionUpdate": {
+          "offset": 2409876,
+          "descriptor": "InteractionUpdate|1 text_delta #0 message|7 partial_tool_call #1 message|15 tool_call_delta #2 message|2 tool_call_started #3 message|3 tool_call_completed #4 message|4 thinking_delta #5 message|5 thinking_completed #6 message|6 user_message_appended #7 message|8 token_delta #8 message|9 summary #9 message|10 summary_started #10 message|11 summary_completed #11 message|12 shell_output_delta #12 message|13 heartbeat #13 message|14 turn_ended #14 message|16 step_started #15 message|17 step_completed #16 message|27 tool_requests_listed #17 message|19 post_request_prompt #18 message|20 active_branch_change #19 message|21 feedback_request #20 message|22 response_comparison #21 message|23 context_injection_state #22 message|24 routed_model #23 message|26 grok_bot_nudge #24 message|28 thinking_note #25 message|30 voice_call_utterance #26 message|31 model_call_completed #27 message|25 message_started_at_ms 4?"
+        },
+        "ClientHeartbeat": {
+          "offset": 2421414,
+          "descriptor": "ClientHeartbeat"
+        },
+        "PrewarmRequest": {
+          "offset": 2421867,
+          "descriptor": "PrewarmRequest|1 model_details #0|9 requested_model #1?|2 conversation_id 9?|3 conversation_state #2|4 mcp_tools #3|5 mcp_file_system_options #4?|6 best_of_n_group_id 9?|7 try_use_best_of_n_promotion 8?|8 custom_system_prompt 9?|11 subagent_type_name 9?|12 exclude_workspace_context 8?|13 harness 9?|14 selected_subagent_models #1*|15 selected_subagent_model_details #0*|16 conversation_group_id 9?|17 pre_fetched_blobs #5*|18 client_supports_inline_images 8?|19 subagent_model_overrides #6*|20 can_create_cloud_subagents 8?|21 suppress_subagent_progress_update_tool 8?|22 client_supports_send_to_user 8?|23 computer_use_coordinate_mode 9?|24 agent_session_id 9?|26 client_supports_routed_model_update 8?|27 client_llm_gateway_credential #7?|28 client_supports_preview_card 8?|29 started_as_new_project 8?|30 first_project_onboarding 8?"
+        },
+        "AgentClientMessage": {
+          "offset": 2423090,
+          "descriptor": "AgentClientMessage|1 run_request #0 message|2 exec_client_message #1 message|5 exec_client_control_message #2 message|3 kv_client_message #3 message|4 conversation_action #4 message|6 interaction_response #5 message|7 client_heartbeat #6 message|8 prewarm_request #7 message"
+        },
+        "AgentServerMessage": {
+          "offset": 2424368,
+          "descriptor": "AgentServerMessage|1 interaction_update #0 message|2 exec_server_message #1 message|5 exec_server_control_message #2 message|3 conversation_checkpoint_update #3 message|4 kv_server_message #4 message|7 interaction_query #5 message|8 ttft_breakdown #6"
+        },
+        "ExecServerMessage": {
+          "offset": 2565869,
+          "descriptor": "ExecServerMessage|1 id 13|15 exec_id 9|57 machine_id 9?|2 shell_args #0 message|3 write_args #1 message|4 delete_args #2 message|5 grep_args #3 message|7 read_args #4 message|29 redacted_read_args #4 message|8 ls_args #5 message|9 diagnostics_args #6 message|10 request_context_args #7 message|11 mcp_args #8 message|14 shell_stream_args #0 message|16 background_shell_spawn_args #9 message|17 list_mcp_resources_exec_args #10 message|18 read_mcp_resource_exec_args #11 message|36 mcp_state_exec_args #12 message|20 fetch_args #13 message|21 record_screen_args #14 message|22 computer_use_args #15 message|23 write_shell_stdin_args #16 message|27 execute_hook_args #17 message|28 subagent_args #18 message|30 force_background_shell_args #19 message|31 force_background_subagent_args #20 message|37 subagent_await_args #21 message|38 smart_mode_classifier_args #22 message|40 canvas_diagnostics_args #23 message|41 shell_allowlist_precheck_args #24 message|42 mcp_allowlist_precheck_args #25 message|43 web_fetch_allowlist_precheck_args #26 message|44 git_diff_request #27 message|52 mini_swe_agent_bash_args #0 message|53 conversation_search_args #28 message|54 agent_store_conflict_args #29 message|19 span_context #30?|55 accept_hook_additional_contexts 8?"
+        },
+        "ExecClientMessage": {
+          "offset": 2567670,
+          "descriptor": "ExecClientMessage|1 id 13|15 exec_id 9|39 local_execution_time_ms 5?|45 hook_additional_contexts #0*|2 shell_result #1 message|3 write_result #2 message|4 delete_result #3 message|5 grep_result #4 message|7 read_result #5 message|29 redacted_read_result #5 message|8 ls_result #6 message|9 diagnostics_result #7 message|10 request_context_result #8 message|11 mcp_result #9 message|14 shell_stream #10 message|16 background_shell_spawn_result #11 message|17 list_mcp_resources_exec_result #12 message|18 read_mcp_resource_exec_result #13 message|36 mcp_state_exec_result #14 message|20 fetch_result #15 message|21 record_screen_result #16 message|22 computer_use_result #17 message|23 write_shell_stdin_result #18 message|27 execute_hook_result #19 message|28 subagent_result #20 message|30 force_background_shell_result #21 message|31 force_background_subagent_result #22 message|37 subagent_await_result #23 message|38 smart_mode_classifier_result #24 message|40 canvas_diagnostics_result #25 message|41 shell_allowlist_precheck_result #26 message|42 mcp_allowlist_precheck_result #27 message|43 web_fetch_allowlist_precheck_result #28 message|44 git_diff_response #29 message|53 conversation_search_result #30 message|54 agent_store_conflict_result #31 message|55 mini_swe_agent_bash_result #1 message"
+        },
+        "GetBlobArgs": {
+          "offset": 2612094,
+          "descriptor": "GetBlobArgs|1 blob_id 12"
+        },
+        "GetBlobResult": {
+          "offset": 2612433,
+          "descriptor": "GetBlobResult|1 blob_data 12?|2 error #0?"
+        },
+        "SetBlobArgs": {
+          "offset": 2612853,
+          "descriptor": "SetBlobArgs|1 blob_id 12|2 blob_data 12"
+        },
+        "SetBlobResult": {
+          "offset": 2613207,
+          "descriptor": "SetBlobResult|1 error #0?"
+        },
+        "KvServerMessage": {
+          "offset": 2613586,
+          "descriptor": "KvServerMessage|1 id 13|2 get_blob_args #0 message|3 set_blob_args #1 message|4 span_context #2?"
+        },
+        "KvClientMessage": {
+          "offset": 2614043,
+          "descriptor": "KvClientMessage|1 id 13|2 get_blob_result #0 message|3 set_blob_result #1 message"
+        },
+        "RequestedModel": {
+          "offset": 2700456,
+          "descriptor": "RequestedModel|1 model_id 9|2 max_mode 8|3 parameters #0*|4 api_key_credentials #1 credentials|5 azure_credentials #2 credentials|6 bedrock_credentials #3 credentials|7 built_in_model 8"
+        },
+        "BidiRequestId": {
+          "offset": 3577312,
+          "descriptor": "BidiRequestId|1 request_id 9"
+        },
+        "BidiAppendRequest": {
+          "offset": 3577737,
+          "descriptor": "BidiAppendRequest|1 data 9|2 request_id #0|3 append_seqno 3|4 data_binary 12"
+        },
+        "BidiAppendResponse": {
+          "offset": 3578130,
+          "descriptor": "BidiAppendResponse"
+        },
+        "BidiPollRequest": {
+          "offset": 3578463,
+          "descriptor": "BidiPollRequest|1 request_id #0|2 start_request 8?"
+        },
+        "BidiPollResponse": {
+          "offset": 3578872,
+          "descriptor": "BidiPollResponse|1 seqno 3|2 data 9|3 eof 8?"
+        }
+      },
+      "evidence": [
+        {
+          "token": "dataBinary:",
+          "offset": 1919729,
+          "excerpt": "seqno ${J} waited for the append window, breaking loop`);break}l++;const b=new _e.$r({requestId:i}),k=v.value.toBinary(),I=m?{requestId:b,appendSeqno:BigInt(J),dataBinary:k}:{requestId:b,appendSeqno:BigInt(J),data:Buffer.from(k).toString(\"hex\")},P=async()=>{await this.bidiClient.bidiAppend(I,{headers:s})},q=a?(async()=>{let e=0;for(;!n?.aborted&&!d;"
+        },
+        {
+          "token": "bidi_append_binary_encoding_disabled",
+          "offset": 2001178,
+          "excerpt": "lection?.drain(),this.ownedRunInferenceWebSocketSelection?.drain())}))),this.bidiAppendBinaryEncodingDisabled=new So(t,\"bidi_append_binary_encoding_disabled\"),this.disposables.push(this.bidiAppendBinaryEncodingDisabled),this.setupHttp1KeepaliveDisabledRefresh(),this.setupColdPoolDialGateRefresh()}setupColdPoolDialGateRefresh(){let t=0;const e=()=>{const e=++t;Promise.resolv"
+        },
+        {
+          "token": "bidi_append_binary_encoding_disabled:{",
+          "offset": 5783942,
+          "excerpt": "sabled:{client:!0,default:!1},bidi_append_binary_encoding_disabled:{client:!0,default:!1},http2_refused_stream_retry_disabled:{client:!0,default:!1}"
+        },
+        {
+          "token": "bidiAppendBinaryEncodingDisabled.isOn",
+          "offset": 2015030,
+          "excerpt": "nst s=()=>this.http1KeepaliveDisabled,o=()=>!this.bidiAppendBinaryEncodingDisabled.isOn,i=(await async function(t){try{const e=await t.getDynamicConfigValue(\"http1_keepalive_config\");retu"
+        },
+        {
+          "token": "methods.runSSE",
+          "offset": 1993815,
+          "excerpt": "otAgenticSSE,[pe.E.methods.streamUiBestOfNJudge.name]:pe.E.methods.streamUiBestOfNJudgeSSE,[fe.N.methods.run.name]:fe.N.methods.runSSE,[xe.h.methods.runInference.name]:xe.h.methods.runInferenceSSE},aa={[ye.methods.streamUnifiedChatWithTools.name]:{...ye.methods.streamUnifiedChatWithToolsPoll,O:ye.methods.streamUnifiedChatWithTools.O},[ye.methods.stream"
+        },
+        {
+          "token": "text/event-stream",
+          "offset": 638616,
+          "excerpt": ");const n=/^application\\/(connect\\+)?(?:(json)(?:; ?charset=utf-?8)?|(proto))$|^text\\/event-stream$/i;function s(t){if(\"text/event-stream\"===t)return{stream:!0,binary:!0};const e=null==t?void 0:t.match(n);if(!e)return;return{stream:!!e[1],binary:!!e[3]}}function o(t){switch(t){case\"proto\":return{stream:!1,binary:!0};case\"json\":return{stream:!1,binary:!1};"
+        }
+      ]
+    },
+    {
+      "path": "extensions/cursor-always-local/dist/main.js",
+      "descriptors": {
+        "RequestedModel": {
+          "offset": 905416,
+          "descriptor": "RequestedModel|1 model_id 9|2 max_mode 8|3 parameters #0*|4 api_key_credentials #1 credentials|5 azure_credentials #2 credentials|6 bedrock_credentials #3 credentials|7 built_in_model 8"
+        },
+        "ConversationAction": {
+          "offset": 922208,
+          "descriptor": "ConversationAction|1 user_message_action #0 action|2 resume_action #1 action|3 cancel_action #2 action|4 summarize_action #3 action|5 shell_command_action #4 action|6 start_plan_action #5 action|7 execute_plan_action #6 action|8 async_ask_question_completion_action #7 action|10 cancel_subagent_action #8 action|12 background_task_completion_action #9 action|13 background_shell_action #10 action|14 background_subagent_action #11 action|16 subscription_notification_action #12 action|18 goal_continuation_action #13 action|19 inject_context_action #14 action|11 triggering_auth_id 9?|15 triggering_user_info #15?|17 request_context_parts #16?"
+        },
+        "AgentRunRequest": {
+          "offset": 963889,
+          "descriptor": "AgentRunRequest|1 conversation_state #0|2 action #1|3 model_details #2|9 requested_model #3?|4 mcp_tools #4|5 conversation_id 9?|6 mcp_file_system_options #5?|7 skill_options #6?|8 custom_system_prompt 9?|11 subagent_type_name 9?|12 exclude_workspace_context 8?|13 harness 9?|14 selected_subagent_models #3*|15 selected_subagent_model_details #2*|16 conversation_group_id 9?|17 pre_fetched_blobs #7*|18 dev_raw_model_slug 9?|19 client_supports_inline_images 8?|20 subagent_model_overrides #8*|21 can_create_cloud_subagents 8?|22 suppress_subagent_progress_update_tool 8?|23 client_supports_send_to_user 8?|24 computer_use_coordinate_mode 9?|25 run_id 9?|26 agent_session_id 9?|28 client_supports_routed_model_update 8?|29 system_prompt_spec #9?|30 client_llm_gateway_credential #10?|31 client_supports_preview_card 8?|32 started_as_new_project 8?|33 first_project_onboarding 8?|34 next_interaction_query_id 13?|35 voice_call_notes #11?|36 transcript_parent_conversation_id 9?|37 emit_model_call_usage 8?"
+        },
+        "InteractionUpdate": {
+          "offset": 978391,
+          "descriptor": "InteractionUpdate|1 text_delta #0 message|7 partial_tool_call #1 message|15 tool_call_delta #2 message|2 tool_call_started #3 message|3 tool_call_completed #4 message|4 thinking_delta #5 message|5 thinking_completed #6 message|6 user_message_appended #7 message|8 token_delta #8 message|9 summary #9 message|10 summary_started #10 message|11 summary_completed #11 message|12 shell_output_delta #12 message|13 heartbeat #13 message|14 turn_ended #14 message|16 step_started #15 message|17 step_completed #16 message|27 tool_requests_listed #17 message|19 post_request_prompt #18 message|20 active_branch_change #19 message|21 feedback_request #20 message|22 response_comparison #21 message|23 context_injection_state #22 message|24 routed_model #23 message|26 grok_bot_nudge #24 message|28 thinking_note #25 message|30 voice_call_utterance #26 message|31 model_call_completed #27 message|25 message_started_at_ms 4?"
+        },
+        "ExecServerMessage": {
+          "offset": 1022284,
+          "descriptor": "ExecServerMessage|1 id 13|15 exec_id 9|57 machine_id 9?|2 shell_args #0 message|3 write_args #1 message|4 delete_args #2 message|5 grep_args #3 message|7 read_args #4 message|29 redacted_read_args #4 message|8 ls_args #5 message|9 diagnostics_args #6 message|10 request_context_args #7 message|11 mcp_args #8 message|14 shell_stream_args #0 message|16 background_shell_spawn_args #9 message|17 list_mcp_resources_exec_args #10 message|18 read_mcp_resource_exec_args #11 message|36 mcp_state_exec_args #12 message|20 fetch_args #13 message|21 record_screen_args #14 message|22 computer_use_args #15 message|23 write_shell_stdin_args #16 message|27 execute_hook_args #17 message|28 subagent_args #18 message|30 force_background_shell_args #19 message|31 force_background_subagent_args #20 message|37 subagent_await_args #21 message|38 smart_mode_classifier_args #22 message|40 canvas_diagnostics_args #23 message|41 shell_allowlist_precheck_args #24 message|42 mcp_allowlist_precheck_args #25 message|43 web_fetch_allowlist_precheck_args #26 message|44 git_diff_request #27 message|52 mini_swe_agent_bash_args #0 message|53 conversation_search_args #28 message|54 agent_store_conflict_args #29 message|19 span_context #30?|55 accept_hook_additional_contexts 8?"
+        },
+        "ExecClientMessage": {
+          "offset": 1024039,
+          "descriptor": "ExecClientMessage|1 id 13|15 exec_id 9|39 local_execution_time_ms 5?|45 hook_additional_contexts #0*|2 shell_result #1 message|3 write_result #2 message|4 delete_result #3 message|5 grep_result #4 message|7 read_result #5 message|29 redacted_read_result #5 message|8 ls_result #6 message|9 diagnostics_result #7 message|10 request_context_result #8 message|11 mcp_result #9 message|14 shell_stream #10 message|16 background_shell_spawn_result #11 message|17 list_mcp_resources_exec_result #12 message|18 read_mcp_resource_exec_result #13 message|36 mcp_state_exec_result #14 message|20 fetch_result #15 message|21 record_screen_result #16 message|22 computer_use_result #17 message|23 write_shell_stdin_result #18 message|27 execute_hook_result #19 message|28 subagent_result #20 message|30 force_background_shell_result #21 message|31 force_background_subagent_result #22 message|37 subagent_await_result #23 message|38 smart_mode_classifier_result #24 message|40 canvas_diagnostics_result #25 message|41 shell_allowlist_precheck_result #26 message|42 mcp_allowlist_precheck_result #27 message|43 web_fetch_allowlist_precheck_result #28 message|44 git_diff_response #29 message|53 conversation_search_result #30 message|54 agent_store_conflict_result #31 message|55 mini_swe_agent_bash_result #1 message"
+        },
+        "GetBlobArgs": {
+          "offset": 1028345,
+          "descriptor": "GetBlobArgs|1 blob_id 12"
+        },
+        "GetBlobResult": {
+          "offset": 1028690,
+          "descriptor": "GetBlobResult|1 blob_data 12?|2 error #0?"
+        },
+        "SetBlobArgs": {
+          "offset": 1029117,
+          "descriptor": "SetBlobArgs|1 blob_id 12|2 blob_data 12"
+        },
+        "SetBlobResult": {
+          "offset": 1029477,
+          "descriptor": "SetBlobResult|1 error #0?"
+        },
+        "KvServerMessage": {
+          "offset": 1029863,
+          "descriptor": "KvServerMessage|1 id 13|2 get_blob_args #0 message|3 set_blob_args #1 message|4 span_context #2?"
+        },
+        "KvClientMessage": {
+          "offset": 1030326,
+          "descriptor": "KvClientMessage|1 id 13|2 get_blob_result #0 message|3 set_blob_result #1 message"
+        },
+        "ClientHeartbeat": {
+          "offset": 1031244,
+          "descriptor": "ClientHeartbeat"
+        },
+        "PrewarmRequest": {
+          "offset": 1031703,
+          "descriptor": "PrewarmRequest|1 model_details #0|9 requested_model #1?|2 conversation_id 9?|3 conversation_state #2|4 mcp_tools #3|5 mcp_file_system_options #4?|6 best_of_n_group_id 9?|7 try_use_best_of_n_promotion 8?|8 custom_system_prompt 9?|11 subagent_type_name 9?|12 exclude_workspace_context 8?|13 harness 9?|14 selected_subagent_models #1*|15 selected_subagent_model_details #0*|16 conversation_group_id 9?|17 pre_fetched_blobs #5*|18 client_supports_inline_images 8?|19 subagent_model_overrides #6*|20 can_create_cloud_subagents 8?|21 suppress_subagent_progress_update_tool 8?|22 client_supports_send_to_user 8?|23 computer_use_coordinate_mode 9?|24 agent_session_id 9?|26 client_supports_routed_model_update 8?|27 client_llm_gateway_credential #7?|28 client_supports_preview_card 8?|29 started_as_new_project 8?|30 first_project_onboarding 8?"
+        },
+        "AgentClientMessage": {
+          "offset": 1032911,
+          "descriptor": "AgentClientMessage|1 run_request #0 message|2 exec_client_message #1 message|5 exec_client_control_message #2 message|3 kv_client_message #3 message|4 conversation_action #4 message|6 interaction_response #5 message|7 client_heartbeat #6 message|8 prewarm_request #7 message"
+        },
+        "AgentServerMessage": {
+          "offset": 1034189,
+          "descriptor": "AgentServerMessage|1 interaction_update #0 message|2 exec_server_message #1 message|5 exec_server_control_message #2 message|3 conversation_checkpoint_update #3 message|4 kv_server_message #4 message|7 interaction_query #5 message|8 ttft_breakdown #6"
+        },
+        "BidiRequestId": {
+          "offset": 1056738,
+          "descriptor": "BidiRequestId|1 request_id 9"
+        },
+        "BidiAppendRequest": {
+          "offset": 1057169,
+          "descriptor": "BidiAppendRequest|1 data 9|2 request_id #0|3 append_seqno 3|4 data_binary 12"
+        },
+        "BidiAppendResponse": {
+          "offset": 1057569,
+          "descriptor": "BidiAppendResponse"
+        },
+        "BidiPollRequest": {
+          "offset": 1057908,
+          "descriptor": "BidiPollRequest|1 request_id #0|2 start_request 8?"
+        },
+        "BidiPollResponse": {
+          "offset": 1058324,
+          "descriptor": "BidiPollResponse|1 seqno 3|2 data 9|3 eof 8?"
+        }
+      },
+      "evidence": [
+        {
+          "token": "dataBinary:",
+          "offset": 3678179,
+          "excerpt": "le seqno ${S} waited for the append window, breaking loop`);break}u++;const J=new xT({requestId:o}),B=w.value.toBinary(),q=l?{requestId:J,appendSeqno:BigInt(S),dataBinary:B}:{requestId:J,appendSeqno:BigInt(S),data:Buffer.from(B).toString(\"hex\")},b=async()=>{await this.bidiClient.bidiAppend(q,{headers:s})},k=a?(async()=>{let r=0;for(;!n?.aborted&&!c;"
+        },
+        {
+          "token": "bidi_append_binary_encoding_disabled",
+          "offset": 3759277,
+          "excerpt": "ection?.drain(),this.ownedRunInferenceWebSocketSelection?.drain())}))),this.bidiAppendBinaryEncodingDisabled=new aar(t,\"bidi_append_binary_encoding_disabled\"),this.disposables.push(this.bidiAppendBinaryEncodingDisabled),this.setupHttp1KeepaliveDisabledRefresh(),this.setupColdPoolDialGateRefresh()}setupColdPoolDialGateRefresh(){let t=0;const r=()=>{const r=++t;Promise.resolv"
+        },
+        {
+          "token": "bidi_append_binary_encoding_disabled:{",
+          "offset": 4106778,
+          "excerpt": "sabled:{client:!0,default:!1},bidi_append_binary_encoding_disabled:{client:!0,default:!1},http2_refused_stream_retry_disabled:{client:!0,default:!1}"
+        },
+        {
+          "token": "bidiAppendBinaryEncodingDisabled.isOn",
+          "offset": 3773118,
+          "excerpt": "nst s=()=>this.http1KeepaliveDisabled,i=()=>!this.bidiAppendBinaryEncodingDisabled.isOn,o=await async function(t){try{const r=await t.getDynamicConfigValue(\"http1_keepalive_config\");retur"
+        },
+        {
+          "token": "methods.runSSE",
+          "offset": 3752071,
+          "excerpt": "reamBugBotAgenticSSE,[g1.methods.streamUiBestOfNJudge.name]:g1.methods.streamUiBestOfNJudgeSSE,[OT.methods.run.name]:OT.methods.runSSE,[Yer.methods.runInference.name]:Yer.methods.runInferenceSSE},Hur={[Z7t.methods.streamUnifiedChatWithTools.name]:{...Z7t.methods.streamUnifiedChatWithToolsPoll,O:Z7t.methods.streamUnifiedChatWithTools.O},[Z7t.methods.str"
+        },
+        {
+          "token": "text/event-stream",
+          "offset": 410242,
+          "excerpt": "ccept-Encoding\";u.set(e,i.map((t=>t.name)).join(\",\"))}return u}function nr(t,e,n,s){const i=s.get(Wt),o=function(t){if(\"text/event-stream\"===t)return{stream:!0,binary:!0};const r=null==t?void 0:t.match(rr);if(!r)return;return{stream:!!r[1],binary:!!r[3]}}(i);if(200!==n){const e=new G.T(`HTTP ${n}`,function(t){switch(t){case 400:return K.C.Internal;case 40"
+        }
+      ]
+    }
+  ]
+}

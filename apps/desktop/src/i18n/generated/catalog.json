@@ -95,6 +95,18 @@
         }
       ]
     },
+    "02c6fc38037c1e2f": {
+      "source": "暂无调用，发起一次 BYOK 请求即可看到活动",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 23,
+          "column": 59
+        }
+      ]
+    },
     "03ff62ab4b818492": {
       "source": "缓存写入：{tokens} × ${price}/1M = {cost}",
       "kind": "template",
@@ -206,6 +218,20 @@
           "file": "features/plugins/PluginManagementPage.tsx",
           "line": 314,
           "column": 21
+        }
+      ]
+    },
+    "071e55e7721053fb": {
+      "source": "峰值 {count}",
+      "kind": "template",
+      "placeholders": [
+        "count"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 40,
+          "column": 80
         }
       ]
     },
@@ -472,6 +498,18 @@
         }
       ]
     },
+    "0f1505b6ad3fafe4": {
+      "source": "退出全屏",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 37,
+          "column": 111
+        }
+      ]
+    },
     "100fad4a0b3ab781": {
       "source": "近24小时",
       "kind": "text",
@@ -677,6 +715,18 @@
         }
       ]
     },
+    "17d60fa21bcee995": {
+      "source": "近一分钟请求",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 41,
+          "column": 6
+        }
+      ]
+    },
     "1813d362a82fd437": {
       "source": "最大化窗口",
       "kind": "text",
@@ -762,6 +812,20 @@
         }
       ]
     },
+    "1a8d798db18dd93b": {
+      "source": "更新于 {time}",
+      "kind": "template",
+      "placeholders": [
+        "time"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 66,
+          "column": 131
+        }
+      ]
+    },
     "1aa65c55c6cc6163": {
       "source": "设备验证码",
       "kind": "text",
@@ -791,6 +855,18 @@
         }
       ]
     },
+    "1afa0335f8345742": {
+      "source": "每 2 秒更新",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 55,
+          "column": 140
+        }
+      ]
+    },
     "1b5932b8946d2d68": {
       "source": "删除模型",
       "kind": "text",
@@ -817,6 +893,18 @@
           "file": "features/settings/StorageSettingsCard.tsx",
           "line": 183,
           "column": 19
+        }
+      ]
+    },
+    "1c641dba5acff2d2": {
+      "source": "当前显示上次成功获取的数据",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 51,
+          "column": 84
         }
       ]
     },
@@ -1058,6 +1146,30 @@
         }
       ]
     },
+    "2606b4fc612432d9": {
+      "source": "暂停动画",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 35,
+          "column": 113
+        }
+      ]
+    },
+    "26e9fd0c9f1dfe04": {
+      "source": "调用事件流",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 31,
+          "column": 19
+        }
+      ]
+    },
     "296da37506328d89": {
       "source": "关闭接管Cursor",
       "kind": "text",
@@ -1226,6 +1338,18 @@
           "file": "features/home/metrics/HomeMetrics.tsx",
           "line": 81,
           "column": 5
+        }
+      ]
+    },
+    "2d472cc826cad07b": {
+      "source": "动画已暂停，数据继续更新",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 66,
+          "column": 60
         }
       ]
     },
@@ -1625,6 +1749,18 @@
         }
       ]
     },
+    "3b7e27cb4379da3c": {
+      "source": "正在处理",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 33,
+          "column": 81
+        }
+      ]
+    },
     "3c94b4c75940c178": {
       "source": "输入 Token",
       "kind": "text",
@@ -1738,6 +1874,18 @@
         }
       ]
     },
+    "40a31cba6d59db48": {
+      "source": "完成耗时",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 64,
+          "column": 19
+        }
+      ]
+    },
     "4125fc7ba333524c": {
       "source": "默认亮色",
       "kind": "text",
@@ -1766,6 +1914,20 @@
         }
       ]
     },
+    "42558a66068bf716": {
+      "source": "最近 {count} 条调用",
+      "kind": "template",
+      "placeholders": [
+        "count"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 28,
+          "column": 22
+        }
+      ]
+    },
     "42655ed8e4108ae2": {
       "source": "输入（非缓存）",
       "kind": "text",
@@ -1780,6 +1942,28 @@
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
           "line": 146,
           "column": 15
+        }
+      ]
+    },
+    "428fb8bfeecf7f91": {
+      "source": "异常",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 44,
+          "column": 6
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 22,
+          "column": 145
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 74,
+          "column": 121
         }
       ]
     },
@@ -1812,6 +1996,18 @@
         }
       ]
     },
+    "43584f37c1f4932f": {
+      "source": "现在",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 40,
+          "column": 163
+        }
+      ]
+    },
     "43cb41d62de2d179": {
       "source": "代理需要认证",
       "kind": "text",
@@ -1821,6 +2017,47 @@
           "file": "features/settings/ProxySettingsCard.tsx",
           "line": 55,
           "column": 59
+        }
+      ]
+    },
+    "44a293acf98ae660": {
+      "source": "实时数据驱动 · 光场为活动示意",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 59,
+          "column": 45
+        }
+      ]
+    },
+    "44ad723e004c0450": {
+      "source": "最近已结束调用 · 秒",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 64,
+          "column": 36
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 66,
+          "column": 50
+        }
+      ]
+    },
+    "45bb6b224d3ed243": {
+      "source": "每格代表一分钟，亮度表示请求量",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 49,
+          "column": 36
         }
       ]
     },
@@ -1873,6 +2110,18 @@
           "file": "features/settings/AppLifecycleSettingsCard.tsx",
           "line": 106,
           "column": 17
+        }
+      ]
+    },
+    "47d2ca1352128196": {
+      "source": "成功率",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 43,
+          "column": 6
         }
       ]
     },
@@ -2140,6 +2389,18 @@
         }
       ]
     },
+    "4f38a47021bfaa6b": {
+      "source": "光环随并发调用变化，光束随请求活跃度增强",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 66,
+          "column": 80
+        }
+      ]
+    },
     "51d04bc3d286f018": {
       "source": "近1自然日",
       "kind": "text",
@@ -2190,7 +2451,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 60,
+          "line": 61,
           "column": 51
         }
       ]
@@ -2364,6 +2625,18 @@
         }
       ]
     },
+    "597d33422bf0f53a": {
+      "source": "基于 HALOFLUX 修改",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 63,
+          "column": 14
+        }
+      ]
+    },
     "5a284a1a2be8da0e": {
       "source": "从本机旧版配置读取模型；确认前会显示新增和已存在的模型。",
       "kind": "text",
@@ -2373,6 +2646,18 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 184,
           "column": 21
+        }
+      ]
+    },
+    "5ac9957d7c5e07e1": {
+      "source": "BYOK 调用 · 近 30 分钟，含当前分钟",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 58,
+          "column": 135
         }
       ]
     },
@@ -2569,6 +2854,18 @@
         }
       ]
     },
+    "61b53b1413f5909c": {
+      "source": "调用状态矩阵",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 72,
+          "column": 19
+        }
+      ]
+    },
     "61c7d1f758b647d5": {
       "source": "调用信息",
       "kind": "text",
@@ -2609,6 +2906,20 @@
           "file": "features/calls/CallTable.tsx",
           "line": 16,
           "column": 15
+        }
+      ]
+    },
+    "6325ea78419363c7": {
+      "source": "查看 {name} 的调用详情",
+      "kind": "template",
+      "placeholders": [
+        "name"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 32,
+          "column": 144
         }
       ]
     },
@@ -2667,7 +2978,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 536,
+          "line": 557,
           "column": 43
         }
       ]
@@ -2806,8 +3117,30 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 35,
+          "line": 36,
           "column": 47
+        }
+      ]
+    },
+    "694186911ae3e4da": {
+      "source": "正在连接",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 33,
+          "column": 50
+        },
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 55,
+          "column": 155
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 23,
+          "column": 90
         }
       ]
     },
@@ -2917,6 +3250,20 @@
           "file": "features/settings/ProxySettingsCard.tsx",
           "line": 69,
           "column": 46
+        }
+      ]
+    },
+    "6f31013314254d9b": {
+      "source": "{count} 个进行中",
+      "kind": "template",
+      "placeholders": [
+        "count"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 58,
+          "column": 52
         }
       ]
     },
@@ -3035,7 +3382,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 531,
+          "line": 552,
           "column": 43
         }
       ]
@@ -3061,6 +3408,18 @@
           "file": "features/settings/StorageSettingsCard.tsx",
           "line": 247,
           "column": 21
+        }
+      ]
+    },
+    "7bc109a6259fc385": {
+      "source": "模型调度",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 57,
+          "column": 19
         }
       ]
     },
@@ -3177,6 +3536,18 @@
         }
       ]
     },
+    "7f6081c98ecc4b97": {
+      "source": "请求量",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 39,
+          "column": 92
+        }
+      ]
+    },
     "802b0faf0ceb513e": {
       "source": "{label} 剩余 {percent}%",
       "kind": "template",
@@ -3211,7 +3582,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 475,
+          "line": 495,
           "column": 21
         }
       ]
@@ -3403,6 +3774,18 @@
         }
       ]
     },
+    "88ec7d00cbd72b19": {
+      "source": "调用工作区",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 42,
+          "column": 19
+        }
+      ]
+    },
     "8911e4f1407d58cb": {
       "source": "正在下载插件运行时",
       "kind": "text",
@@ -3461,6 +3844,18 @@
         }
       ]
     },
+    "8b54e6ef605e7237": {
+      "source": "无法进入全屏模式",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 29,
+          "column": 27
+        }
+      ]
+    },
     "8b6ff498515bcc2f": {
       "source": "时间",
       "kind": "text",
@@ -3480,7 +3875,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 31,
+          "line": 32,
           "column": 29
         }
       ]
@@ -3624,7 +4019,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 60,
+          "line": 61,
           "column": 62
         }
       ]
@@ -3696,6 +4091,18 @@
           "file": "features/settings/TabSettingsCard.tsx",
           "line": 82,
           "column": 20
+        }
+      ]
+    },
+    "9695e5b7c9237986": {
+      "source": "恢复动画",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 35,
+          "column": 101
         }
       ]
     },
@@ -3806,6 +4213,18 @@
           "file": "features/settings/TabSettings.tsx",
           "line": 61,
           "column": 25
+        }
+      ]
+    },
+    "9c264bdd6aaf8886": {
+      "source": "实时调用 / 模型调度 / 请求观测",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 48,
+          "column": 81
         }
       ]
     },
@@ -3975,6 +4394,21 @@
       "kind": "text",
       "placeholders": [],
       "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 42,
+          "column": 6
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 68,
+          "column": 19
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 69,
+          "column": 130
+        },
         {
           "file": "features/home/charts/TokenTrendChart.tsx",
           "line": 17,
@@ -4149,6 +4583,18 @@
         }
       ]
     },
+    "a37778f17c5f3ee5": {
+      "source": "已取消",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 22,
+          "column": 134
+        }
+      ]
+    },
     "a3ab741ceb188e9e": {
       "source": "未记录请求内容，请开启详细记录后重试。",
       "kind": "text",
@@ -4315,6 +4761,18 @@
         }
       ]
     },
+    "aa9e366f68d3d097": {
+      "source": "低",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 55,
+          "column": 50
+        }
+      ]
+    },
     "ab9084a640fbb864": {
       "source": "全不选",
       "kind": "text",
@@ -4329,6 +4787,18 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 233,
           "column": 67
+        }
+      ]
+    },
+    "abea706bf62c6a2d": {
+      "source": "全屏大盘",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 37,
+          "column": 123
         }
       ]
     },
@@ -4414,6 +4884,11 @@
       "placeholders": [],
       "refs": [
         {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 36,
+          "column": 64
+        },
+        {
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
           "line": 94,
           "column": 28
@@ -4430,13 +4905,30 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 71,
-          "column": 64
+          "line": 72,
+          "column": 101
         },
         {
           "file": "shell/AppLayout.tsx",
+          "line": 72,
+          "column": 162
+        }
+      ]
+    },
+    "afefadd24ac24fa5": {
+      "source": "活跃大盘",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
           "line": 71,
-          "column": 125
+          "column": 50
+        },
+        {
+          "file": "shell/AppLayout.tsx",
+          "line": 30,
+          "column": 47
         }
       ]
     },
@@ -4466,6 +4958,18 @@
         }
       ]
     },
+    "b1107a952a1d1f59": {
+      "source": "仅限非商业用途 · 许可证",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 64,
+          "column": 67
+        }
+      ]
+    },
     "b16c3b2ecedd6fe1": {
       "source": "Cursor 接管已生效；添加模型配置后即可使用 BYOK 模型。",
       "kind": "text",
@@ -4487,6 +4991,18 @@
           "file": "features/settings/ExternalApiSettingsCard.tsx",
           "line": 57,
           "column": 18
+        }
+      ]
+    },
+    "b1c27820fec23edb": {
+      "source": "高",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 55,
+          "column": 110
         }
       ]
     },
@@ -4524,6 +5040,18 @@
         }
       ]
     },
+    "b42693de5ec96e2e": {
+      "source": "活跃模型 · 前 6",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 57,
+          "column": 36
+        }
+      ]
+    },
     "b4411558b932266f": {
       "source": "上游类型",
       "kind": "text",
@@ -4550,6 +5078,18 @@
           "file": "features/settings/StorageSettingsCard.tsx",
           "line": 288,
           "column": 20
+        }
+      ]
+    },
+    "b4a1d50390d84976": {
+      "source": "近 30 分钟合计",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 70,
+          "column": 50
         }
       ]
     },
@@ -4907,6 +5447,18 @@
         }
       ]
     },
+    "c306f7fafb4f05f8": {
+      "source": "连接中断",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 33,
+          "column": 26
+        }
+      ]
+    },
     "c3760858cdb6d9f4": {
       "source": "请求体",
       "kind": "text",
@@ -4995,6 +5547,11 @@
       "placeholders": [],
       "refs": [
         {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 74,
+          "column": 53
+        },
+        {
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
           "line": 123,
           "column": 77
@@ -5071,6 +5628,18 @@
         }
       ]
     },
+    "cc4a8e88fe326d67": {
+      "source": "调用 ID / 模型 / 已用秒数",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 42,
+          "column": 37
+        }
+      ]
+    },
     "cea1aafe9416de7b": {
       "source": "请求头",
       "kind": "text",
@@ -5117,6 +5686,18 @@
         }
       ]
     },
+    "cfe899c728196443": {
+      "source": "等待调用",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 33,
+          "column": 93
+        }
+      ]
+    },
     "d0bfccc77315d887": {
       "source": "近一个月",
       "kind": "text",
@@ -5126,6 +5707,18 @@
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
           "line": 38,
           "column": 30
+        }
+      ]
+    },
+    "d103447e706461ba": {
+      "source": "进行中调用",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 40,
+          "column": 6
         }
       ]
     },
@@ -5213,6 +5806,18 @@
           "file": "shared/ui/Modal.tsx",
           "line": 100,
           "column": 153
+        }
+      ]
+    },
+    "d4809e0ce06b7348": {
+      "source": "请求密度",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 49,
+          "column": 19
         }
       ]
     },
@@ -5345,7 +5950,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 40,
+          "line": 41,
           "column": 54
         }
       ]
@@ -5359,6 +5964,18 @@
           "file": "features/settings/CommitSettingsCard.tsx",
           "line": 149,
           "column": 15
+        }
+      ]
+    },
+    "d9d722167628e99a": {
+      "source": "BYOK 活跃控制台",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 48,
+          "column": 49
         }
       ]
     },
@@ -5444,6 +6061,23 @@
         }
       ]
     },
+    "dc9591e56d502b43": {
+      "source": "进行中",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 22,
+          "column": 64
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 74,
+          "column": 75
+        }
+      ]
+    },
     "ddde16f8839da3ce": {
       "source": "总请求",
       "kind": "text",
@@ -5521,7 +6155,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 33,
+          "line": 34,
           "column": 29
         }
       ]
@@ -5653,6 +6287,18 @@
         }
       ]
     },
+    "e1dc6e3a1feedd20": {
+      "source": "连接中断 · 自动重试中",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPage.tsx",
+          "line": 55,
+          "column": 109
+        }
+      ]
+    },
     "e231f1f3428d1c93": {
       "source": "正在申请授权码…",
       "kind": "text",
@@ -5698,7 +6344,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 30,
+          "line": 31,
           "column": 44
         }
       ]
@@ -5827,6 +6473,11 @@
       "placeholders": [],
       "refs": [
         {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 65,
+          "column": 123
+        },
+        {
           "file": "features/calls/CallDetails.tsx",
           "line": 33,
           "column": 6
@@ -5835,6 +6486,18 @@
           "file": "features/calls/CallTable.tsx",
           "line": 82,
           "column": 15
+        }
+      ]
+    },
+    "e81cfab66aab6c69": {
+      "source": "暂无模型活动",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 62,
+          "column": 48
         }
       ]
     },
@@ -5900,6 +6563,18 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 108,
           "column": 26
+        }
+      ]
+    },
+    "eb10a7fde29f22b0": {
+      "source": "近 30 分钟 · 每分钟请求量",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 38,
+          "column": 36
         }
       ]
     },
@@ -6063,6 +6738,23 @@
         }
       ]
     },
+    "f28461bb49c85647": {
+      "source": "已完成",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 22,
+          "column": 99
+        },
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 74,
+          "column": 98
+        }
+      ]
+    },
     "f4694c46b1e19602": {
       "source": "最终请求类型",
       "kind": "text",
@@ -6186,7 +6878,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 34,
+          "line": 35,
           "column": 46
         }
       ]
@@ -6433,6 +7125,18 @@
           "file": "shared/ui/ModelSelect.tsx",
           "line": 194,
           "column": 49
+        }
+      ]
+    },
+    "fe1fcb9bbb97a58a": {
+      "source": "请求脉冲",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 38,
+          "column": 19
         }
       ]
     },

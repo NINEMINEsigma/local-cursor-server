@@ -1,4 +1,5 @@
 import type {
+  ActivitySnapshot,
   CallDetail,
   CursorHarnessStatus,
   ExternalApiSettings,
@@ -142,6 +143,7 @@ export function installDemoApi() {
       return method === "DELETE" ? empty() : json(models[0]);
     }
     if (path === "/overview") return json(createOverview(url.searchParams));
+    if (path === "/activity") return json(createActivity());
     if (path === "/llm-calls") return json(calls);
     if (path.startsWith("/llm-calls/")) return json(createCallDetail(path.slice("/llm-calls/".length)));
     if (path === "/harness/cursor/status") return json(harnessStatus);
@@ -282,6 +284,23 @@ function createOverview(params: URLSearchParams): Overview {
     },
     token_usage_granularity: granularity,
     token_usage_series: series,
+  };
+}
+
+function createActivity(): ActivitySnapshot {
+  const now = Date.now();
+  const start = Math.floor(now / 60_000) * 60_000 - 29 * 60_000;
+  const recent = calls.slice(0, 8);
+  return {
+    sampled_at_ms: now, window_start_ms: start,
+    running: 4, requests_last_minute: 18, completed: 382, failed: 3, output_tokens: 284_610,
+    buckets: Array.from({ length: 30 }, (_, index) => ({ start_ms: start + index * 60_000, requests: 4 + (index * 7) % 23 })),
+    models: models.slice(0, 4).map((model, index) => ({ name: model.display_name, running: 1, requests: 160 - index * 35 })),
+    recent_calls: recent.map((call, index) => ({
+      call_id: call.call_id, name: call.display_name, status: index < 4 ? "running" : call.status,
+      created_at_ms: now - (index + 1) * 3_100, duration_ms: index < 4 ? null : call.duration_ms,
+      output_tokens: call.output_tokens,
+    })),
   };
 }
 

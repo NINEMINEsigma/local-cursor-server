@@ -528,6 +528,10 @@ impl ControlService {
         })
     }
 
+    pub async fn activity(&self) -> Result<crate::model::ActivitySnapshot> {
+        self.store.activity(crate::store::now_ms()).await
+    }
+
     pub async fn calls(&self, limit: i64) -> Result<Vec<CallSummary>> {
         let mut calls = self
             .store

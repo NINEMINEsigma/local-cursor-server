@@ -389,6 +389,26 @@ export interface Overview {
   token_usage_series: OverviewTokenUsageBucket[];
 }
 
+export interface ActivitySnapshot {
+  sampled_at_ms: number;
+  window_start_ms: number;
+  running: number;
+  requests_last_minute: number;
+  completed: number;
+  failed: number;
+  output_tokens: number;
+  buckets: Array<{ start_ms: number; requests: number }>;
+  models: Array<{ name: string; running: number; requests: number }>;
+  recent_calls: Array<{
+    call_id: string;
+    name: string;
+    status: string;
+    created_at_ms: number;
+    duration_ms: number | null;
+    output_tokens: number | null;
+  }>;
+}
+
 export interface LlmCall {
   call_kind: "provider_llm" | "cursor_official";
   route: "local_byok" | "cursor_official";
@@ -490,6 +510,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  activity: (signal?: AbortSignal) => request<ActivitySnapshot>("/activity", { signal }),
   models: () => request<Model[]>("/models"),
   createModels: (models: ModelInput[]) => request<Model[]>("/models", { method: "POST", body: JSON.stringify({ models }) }),
   reorderModels: (modelHashes: string[]) => request<Model[]>("/models/order", { method: "PUT", body: JSON.stringify({ model_hashes: modelHashes }) }),

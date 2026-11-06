@@ -1,4 +1,5 @@
 //! Exposes the local control API.
+mod activity;
 mod calls;
 mod harness;
 mod models;
@@ -122,6 +123,7 @@ pub fn api_router(service: ControlService) -> Router {
         )
         .route("/__byok-api__/api/models/order", put(models::reorder))
         .route("/__byok-api__/api/overview", get(overview::get))
+        .route("/__byok-api__/api/activity", get(activity::get))
         .route(
             "/__byok-api__/api/models/{model_hash}",
             put(models::update).delete(models::remove),

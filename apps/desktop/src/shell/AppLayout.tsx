@@ -25,6 +25,7 @@ export function AppLayout() {
   const location = useLocation();
   const [leftActionTarget, setLeftActionTarget] = useState<HTMLDivElement | null>(null);
   const [rightActionTarget, setRightActionTarget] = useState<HTMLDivElement | null>(null);
+  const [secondaryActionTarget, setSecondaryActionTarget] = useState<HTMLDivElement | null>(null);
   const menuItems: MenuItem[] = [
     { kind: "page", path: "/", label: t("数据概览"), icon: flatColorAreaChartIcon },
     { kind: "page", path: "/activity", label: t("活跃大盘"), icon: flatColorCrystalOscillatorIcon },
@@ -74,8 +75,11 @@ export function AppLayout() {
           </button></TooltipTrigger>}
           <div ref={setRightActionTarget} className={styles.pageActions} />
         </Card>
+        <Card className={`${styles.actions} ${styles.secondaryActions}`}>
+          <div ref={setSecondaryActionTarget} className={styles.pageActions} />
+        </Card>
       </div>
-      <PageActionsTarget.Provider value={{ left: leftActionTarget, right: rightActionTarget }}>
+      <PageActionsTarget.Provider value={{ left: leftActionTarget, right: rightActionTarget, secondary: secondaryActionTarget }}>
         <KeepAliveRouteOutlet
           activeCacheKey={location.pathname}
           include={keptAlivePages}

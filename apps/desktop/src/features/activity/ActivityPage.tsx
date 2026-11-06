@@ -5,6 +5,8 @@ import { Button } from "../../shared/ui/Button";
 import { useMessage } from "../../shared/ui/message";
 import { appStore } from "../../shared/store/appStore";
 import { formatCompactInteger } from "../../shared/utils/numberFormat";
+import { UsageGrouping } from "../../shared/ui/UsageGrouping";
+import type { UsageGrouping as Grouping } from "../../shared/utils/usageGroups";
 import { ActivityHalo } from "./ActivityHalo";
 import { ActivityPanels } from "./ActivityPanels";
 import { useActivity } from "./useActivity";
@@ -14,6 +16,7 @@ import styles from "./ActivityPage.module.scss";
 export function ActivityPage() {
   const { snapshot, error, loading, active, refresh } = useActivity();
   const [paused, setPaused] = useState(false);
+  const [grouping, setGrouping] = useState<Grouping>("model");
   const [fullscreen, setFullscreen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const showMessage = useMessage();
@@ -32,6 +35,7 @@ export function ActivityPage() {
   const number = (value: number | undefined) => value === undefined ? "—" : formatCompactInteger(value);
   const status = error ? t("连接中断") : !snapshot ? t("正在连接") : snapshot.running ? t("正在处理") : t("等待调用");
   const controls = <>
+    <UsageGrouping value={grouping} onChange={setGrouping} />
     <Button size="small" onClick={() => setPaused(value => !value)} aria-pressed={paused}>{paused ? t("恢复动画") : t("暂停动画")}</Button>
     <Button size="small" onClick={refresh} disabled={loading}>{t("刷新")}</Button>
     {document.fullscreenEnabled && <Button size="small" onClick={() => void toggleFullscreen()}>{fullscreen ? t("退出全屏") : t("全屏大盘")}</Button>}
@@ -58,7 +62,7 @@ export function ActivityPage() {
       <div className={styles.sceneStatus}><strong>{t("{count} 个进行中", { count: number(snapshot?.running) })} / {status}</strong><span>{t("BYOK 调用 · 近 30 分钟，含当前分钟")}</span></div>
       <div className={styles.sceneCaption}>{t("实时数据驱动 · 光场为活动示意")}</div>
     </div>
-    <ActivityPanels snapshot={snapshot} onCall={id => void appStore.openCallDetails(id)} />
+    <ActivityPanels snapshot={snapshot} grouping={grouping === "provider" ? "provider" : "model"} onCall={id => void appStore.openCallDetails(id)} />
     <div className={styles.attribution}>
       <span>{t("基于 HALOFLUX 修改")} · <a href="https://github.com/Ryder191/haloflux" target="_blank" rel="noreferrer">HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT)</a></span>
       <a href={halofluxLicense} target="_blank" rel="noreferrer">{t("仅限非商业用途 · 许可证")}</a>

@@ -7,6 +7,7 @@
   --app-page-padding: 18px;
   --app-content-left: calc(var(--app-edge) + var(--app-menu-width) );
   --app-content-top: calc(var(--window-safe-top) + var(--app-toolbar-height) + 10px );
+  --app-title-top: var(--app-content-top);
   background: var(--vscode-editor-background);
 }
 
@@ -109,6 +110,10 @@
   min-height: 0;
   margin-left: var(--app-content-left);
   overflow: hidden;
+
+  &:has(.secondaryActions > .pageActions:not(:empty)) {
+    --app-content-top: calc(var(--window-safe-top) + var(--app-toolbar-height) * 2 + 16px);
+  }
 }
 
 .keepAliveContainer,
@@ -122,11 +127,12 @@
 .actionRegion {
   position: absolute;
   z-index: 12500;
-  top: var(--window-safe-top);
+  top: calc(var(--window-safe-top) + 5px);
   right: max(var(--app-page-padding), calc((100% - var(--app-page-max-width)) / 2));
-  height: calc(var(--app-content-top) - var(--window-safe-top));
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -161,3 +167,5 @@
     display: none;
   }
 }
+
+.secondaryActions:has(> .pageActions:empty) { display: none; }

@@ -3,5 +3,39 @@
 .root {
   --daily-token-tooltip-font-size: #{type.$font-size-2xs};
   width: 100%;
-  height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
+
+.chart { width: 100%; height: 200px; }
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px 20px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  color: var(--vscode-descriptionForeground);
+  background: transparent;
+  font: inherit;
+  font-size: type.$font-size-xs;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+
+  &[aria-pressed="false"] { opacity: 0.4; }
+  &:hover { color: var(--vscode-foreground); }
+  &:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 3px; }
+}
+
+.swatch { flex: 0 0 14px; height: 10px; margin-top: 4px; border-radius: 2px; }
+.label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.share { flex: 0 0 auto; font-variant-numeric: tabular-nums; }

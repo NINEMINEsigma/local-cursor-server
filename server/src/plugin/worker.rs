@@ -742,6 +742,7 @@ mod tests {
                 conversation_id: "conversation".into(),
                 provider_call_index: 0,
                 model_hash: "plugin:test/provider/model".into(),
+                provider_name: "Test Provider".into(),
                 provider_type: ProviderType::Plugin,
                 provider_url: "plugin://test/provider".into(),
                 request_type: ProviderType::Plugin,

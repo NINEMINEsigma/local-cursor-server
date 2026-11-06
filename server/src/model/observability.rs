@@ -1,6 +1,16 @@
 //! Defines provider call and usage observability records.
 use super::ProviderType;
 
+/// Provider and model identity captured by a historical call.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
+pub struct CallModel {
+    pub model_hash: Option<String>,
+    pub model_id: String,
+    pub display_name: String,
+    pub provider_name: Option<String>,
+    pub provider_url: String,
+}
+
 mod usage {
     use std::ops::AddAssign;
 
@@ -111,6 +121,7 @@ mod llm_call {
         pub conversation_id: String,
         pub provider_call_index: i64,
         pub model_hash: String,
+        pub provider_name: String,
         pub provider_type: ProviderType,
         pub provider_url: String,
         pub request_type: ProviderType,
@@ -131,6 +142,7 @@ mod llm_call {
         pub conversation_id: String,
         pub provider_call_index: i64,
         pub model_hash: Option<String>,
+        pub provider_name: Option<String>,
         pub provider_type: String,
         pub provider_url: String,
         pub request_type: String,
@@ -223,6 +235,7 @@ pub use cursor_trace::*;
 mod overview {
     //! Read-only usage aggregates rendered by the desktop overview page.
 
+    use super::CallModel;
     use serde::Serialize;
 
     #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
@@ -254,6 +267,14 @@ mod overview {
         pub cache_read_tokens: i64,
         pub cache_write_tokens: i64,
         pub output_tokens: i64,
+        pub models: Vec<ModelTokenUsage>,
+    }
+
+    #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+    pub struct ModelTokenUsage {
+        #[serde(flatten)]
+        pub model: CallModel,
+        pub total_tokens: i64,
     }
 
     impl TokenUsageBucket {

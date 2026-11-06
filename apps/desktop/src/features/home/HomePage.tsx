@@ -12,6 +12,8 @@ import { formatTimeInput, parseTimeInput } from "../../shared/utils/parseTimeInp
 import { modelProviderName } from "../../shared/utils/modelProvider";
 import { claudeIcon, flatColorOrganizationIcon, openAiIcon } from "../../shared/ui/icons";
 import { useI18n } from "../../i18n/store";
+import { UsageGrouping } from "../../shared/ui/UsageGrouping";
+import type { UsageGrouping as Grouping } from "../../shared/utils/usageGroups";
 
 type TimeRange = { startMs: number; endMs: number };
 
@@ -56,6 +58,7 @@ export function HomePage() {
   const { overview, busy, models, plugins } = useAppStore();
   const { locale } = useI18n();
   const [preset, setPreset] = useState<OverviewRangePreset>("month");
+  const [grouping, setGrouping] = useState<Grouping>("model");
   const [quick, setQuick] = useState<QuickPreset | null>(null);
   const [customRange, setCustomRange] = useState<TimeRange | null>(null);
   const [customOpen, setCustomOpen] = useState(false);
@@ -84,13 +87,6 @@ export function HomePage() {
   }, [preset, customRange, overview, refreshVersion, appliedModels]);
 
   const filteredOverview = rangeOverview ?? overview;
-  const dailyTokenUsage = filteredOverview.token_usage_series.map((bucket) => ({
-    bucketStartMs: bucket.bucket_start_ms,
-    inputTokens: bucket.input_tokens,
-    cacheReadTokens: bucket.cache_read_tokens,
-    cacheWriteTokens: bucket.cache_write_tokens,
-    outputTokens: bucket.output_tokens,
-  }));
   const contribution = contributionCalendarData(filteredOverview, selectedRange?.endMs ?? Date.now());
   const metrics = {
     llmCalls: filteredOverview.metrics.llm_calls,
@@ -162,8 +158,9 @@ export function HomePage() {
       key: "daily-token-usage",
       estimatedHeight: 240,
       content: <DailyTokenUsageChart
-        data={dailyTokenUsage}
+        data={filteredOverview.token_usage_series}
         granularity={filteredOverview.token_usage_granularity}
+        grouping={grouping}
       />,
     },
     {
@@ -180,6 +177,7 @@ export function HomePage() {
   ];
 
   return <>
+    <PageActions position="secondary"><UsageGrouping value={grouping} onChange={setGrouping} tokenTypes /></PageActions>
     <PageActions><OverviewTimeRangeFilter
       value={preset}
       quick={quick}

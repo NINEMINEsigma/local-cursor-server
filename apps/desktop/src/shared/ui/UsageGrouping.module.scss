@@ -1,0 +1,23 @@
+@use "../../styles/typography" as type;
+
+.root {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+
+  button {
+    height: 25px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--vscode-descriptionForeground);
+    background: transparent;
+    font-size: type.$font-size-xs;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover { background: var(--vscode-list-hoverBackground); }
+    &:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+    &[aria-pressed="true"] { color: var(--vscode-list-activeSelectionForeground); background: var(--vscode-list-activeSelectionBackground); }
+  }
+}

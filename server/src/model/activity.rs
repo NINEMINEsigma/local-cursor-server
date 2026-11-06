@@ -1,4 +1,5 @@
 //! Read-only snapshots for the live BYOK activity dashboard.
+use super::CallModel;
 use serde::Serialize;
 
 #[derive(Debug, Serialize)]
@@ -23,7 +24,8 @@ pub struct ActivityBucket {
 
 #[derive(Debug, Serialize)]
 pub struct ActivityModel {
-    pub name: String,
+    #[serde(flatten)]
+    pub model: CallModel,
     pub running: i64,
     pub requests: i64,
 }
@@ -31,7 +33,8 @@ pub struct ActivityModel {
 #[derive(Debug, Serialize)]
 pub struct ActivityCall {
     pub call_id: String,
-    pub name: String,
+    #[serde(flatten)]
+    pub model: CallModel,
     pub status: String,
     pub created_at_ms: i64,
     pub duration_ms: Option<i64>,

@@ -64,7 +64,8 @@ impl Provider for ProviderRouter {
                     // 插件模型与内置模型走完全相同的流程:资源选择与将来的
                     // 负载均衡都在插件 Provider 内部。
                     let plan = plugins.plan_model(&selected).await?;
-                    let recorder = start_recorder(&store, &invocation, &selected, &plan.model.display_name, ProviderType::Plugin, &plan.request_url, &plan.model.model_id).await?;
+                    let provider_name = format!("{} / {}", plan.model.plugin_name, plan.model.provider_id);
+                    let recorder = start_recorder(&store, &invocation, &selected, &plan.model.display_name, &provider_name, ProviderType::Plugin, &plan.request_url, &plan.model.model_id).await?;
                     let guard = recorder.cancel_on_drop();
                     let mut routed = invocation.clone();
                     routed.request.model.display_name = Some(plan.model.display_name.clone());
@@ -88,7 +89,7 @@ impl Provider for ProviderRouter {
                             &invocation.conversation_id,
                         );
                     routed.request.model.model_id = model.model_id.clone();
-                    let recorder = start_recorder(&store, &invocation, &model.model_hash, &model.display_name, provider_type, &request_url, &model.model_id).await?;
+                    let recorder = start_recorder(&store, &invocation, &model.model_hash, &model.display_name, &model.provider_name(), provider_type, &request_url, &model.model_id).await?;
                     let guard = recorder.cancel_on_drop();
                     let config = ProviderConfig {
                         kind: provider_kind(provider_type),
@@ -198,6 +199,7 @@ async fn start_recorder(
     invocation: &ModelInvocation,
     model_hash: &str,
     display_name: &str,
+    provider_name: &str,
     provider_type: ProviderType,
     request_url: &str,
     model_id: &str,
@@ -210,6 +212,7 @@ async fn start_recorder(
             conversation_id: invocation.conversation_id.clone(),
             provider_call_index: invocation.provider_call_index.min(i64::MAX as u64) as i64,
             model_hash: model_hash.into(),
+            provider_name: provider_name.into(),
             provider_type,
             provider_url: request_url.into(),
             request_type: provider_type,

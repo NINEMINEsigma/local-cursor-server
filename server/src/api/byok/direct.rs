@@ -61,6 +61,7 @@ impl NativeForwarder {
             conversation_id: call_id.clone(),
             provider_call_index: 0,
             model_hash: model.model_hash.clone(),
+            provider_name: model.provider_name(),
             provider_type: model.provider_type(),
             provider_url: request_url.clone(),
             request_type: model.provider_type(),

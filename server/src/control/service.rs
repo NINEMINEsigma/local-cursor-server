@@ -750,6 +750,7 @@ fn official_call(trace: CursorRunTraceSummary) -> CallSummary {
                 .unwrap_or_else(|| trace.request_id.clone()),
             provider_call_index: 0,
             model_hash: None,
+            provider_name: Some("Cursor".into()),
             provider_type: "cursor-official".into(),
             provider_url: "https://api2.cursor.sh".into(),
             request_type: "cursor-run-sse".into(),

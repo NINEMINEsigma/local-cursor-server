@@ -26,21 +26,30 @@ export function CallTable({ calls, onDetails }: { calls: LlmCall[]; onDetails: (
     },
 
     {
+      key: "provider_name",
+      header: t("服务商"),
+      render: (call) => <div className={styles.provider}>
+        <span>{call.provider_name ?? t("未知服务商")}</span>
+        <span className={styles.providerUrl}>{call.provider_url}</span>
+      </div>,
+      title: (call) => `${call.provider_name ?? t("未知服务商")}\n${call.provider_url}`,
+    },
+    {
       key: "display_name",
-      header: t("显示名称"),
+      header: t("模型"),
       render: (call) => call.display_name,
       title: (call) => call.display_name,
+    },
+    {
+      key: "model_id",
+      header: "Model ID",
+      render: (call) => call.model_id,
+      title: (call) => call.model_id,
     },
     {
       key: "created_at",
       header: t("时间"),
       render: (call) => new Date(call.created_at_ms).toLocaleString(),
-    },
-    {
-      key: "model_id",
-      header: t("模型名称"),
-      render: (call) => call.model_id,
-      title: (call) => call.model_id,
     },
     {
       key: "reasoning_effort",
@@ -66,11 +75,6 @@ export function CallTable({ calls, onDetails }: { calls: LlmCall[]; onDetails: (
         call.route === "cursor_official" ? t("Cursor 官方") : "BYOK",
     },
 
-    // { key: "model_hash", header: "Model Hash", render: (call) => value(call.model_hash), title: (call) => call.model_hash ?? undefined },
-    // { key: "provider_type", header: t("供应商类型"), render: (call) => call.provider_type },
-    // { key: "provider_url", header: t("供应商地址"), render: (call) => call.provider_url, title: (call) => call.provider_url },
-    // { key: "request_type", header: t("最终请求类型"), render: (call) => call.request_type },
-    // { key: "request_url", header: t("最终请求地址"), render: (call) => call.request_url, title: (call) => call.request_url },
     {
       key: "finish_reason",
       header: "Finish Reason",
@@ -195,5 +199,5 @@ export function CallTable({ calls, onDetails }: { calls: LlmCall[]; onDetails: (
       ),
     },
   ];
-  return <DataTable rows={calls} columns={columns} rowKey={(call) => call.call_id} minWidth={4180} />;
+  return <DataTable rows={calls} columns={columns} rowKey={(call) => call.call_id} minWidth={4400} />;
 }

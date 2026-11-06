@@ -18,6 +18,7 @@ export function CallDetails({ detail }: { detail: CallDetail }) {
     ["Conversation ID", call.conversation_id],
     [t("上游调用序号"), call.provider_call_index],
     ["Model Hash", show(call.model_hash)],
+    [t("服务商"), call.provider_name ?? t("未知服务商")],
     [t("上游类型"), call.provider_type],
     [t("上游地址"), call.provider_url],
     [t("最终请求类型"), call.request_type],

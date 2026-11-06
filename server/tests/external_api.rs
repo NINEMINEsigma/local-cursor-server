@@ -884,7 +884,11 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
         model.openai_endpoint = endpoint.into();
         model.base_url = format!("http://127.0.0.1:{port}/byok/v1");
         model.model_id = "native-model".into();
-        store.create_model(&model).await.unwrap();
+        let saved_model = store.create_model(&model).await.unwrap();
+        assert_eq!(saved_model.provider_name(), group);
+        let mut unnamed_model = saved_model.clone();
+        unnamed_model.group_name = None;
+        assert_eq!(unnamed_model.provider_name(), "127.0.0.1");
         for stream in [false, true] {
             let mut request = request.clone();
             request["model"] = json!(format!("{group}/native-model"));
@@ -917,6 +921,13 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
                 );
             }
             let (upstream_headers, forwarded) = receiver.recv().await.unwrap();
+            let calls = store.llm_calls(100).await.unwrap();
+            let call = calls
+                .iter()
+                .find(|call| call.model_hash.as_deref() == Some(&saved_model.model_hash))
+                .unwrap();
+            assert_eq!(call.provider_name.as_deref(), Some(group));
+            assert_eq!(call.model_id, "native-model");
             request["model"] = json!("native-model");
             assert_eq!(forwarded, request);
             if model_type == ModelType::Anthropic {

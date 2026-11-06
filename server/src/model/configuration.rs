@@ -153,6 +153,23 @@ pub struct ModelConfig {
 }
 
 impl ModelConfig {
+    /// Same provider label used by the desktop model groups, captured at call time.
+    pub fn provider_name(&self) -> String {
+        if let Some(name) = self
+            .group_name
+            .as_deref()
+            .map(str::trim)
+            .filter(|name| !name.is_empty())
+        {
+            return name.to_owned();
+        }
+        let base_url = self.base_url.trim();
+        Url::parse(base_url)
+            .ok()
+            .and_then(|url| url.host_str().map(str::to_owned))
+            .unwrap_or_else(|| base_url.to_owned())
+    }
+
     pub fn provider_type(&self) -> ProviderType {
         match self.model_type {
             ModelType::Anthropic => ProviderType::Anthropic,

@@ -3,7 +3,7 @@ use sqlx::Row;
 
 use super::Store;
 use crate::{
-    model::{ActivityBucket, ActivityCall, ActivityModel, ActivitySnapshot},
+    model::{ActivityBucket, ActivityCall, ActivityModel, ActivitySnapshot, CallModel},
     Result,
 };
 
@@ -44,11 +44,12 @@ impl Store {
             }
         }
         let models = sqlx::query(
-            "SELECT MAX(display_name) AS name, SUM(status = 'running') AS running,
+            "SELECT model_hash, model_id, MAX(display_name) AS display_name, provider_name, provider_url,
+                SUM(status = 'running') AS running,
                 SUM(created_at_ms >= ?) AS requests
              FROM llm_calls WHERE created_at_ms <= ? AND (created_at_ms >= ? OR status = 'running')
-             GROUP BY model_hash, model_id, provider_type, provider_url
-             ORDER BY running DESC, requests DESC, name ASC LIMIT 6",
+             GROUP BY model_hash, model_id, provider_name, provider_url
+             ORDER BY running DESC, requests DESC, display_name ASC, provider_url ASC",
         )
         .bind(start)
         .bind(now)
@@ -58,14 +59,21 @@ impl Store {
         .into_iter()
         .map(|row| {
             Ok(ActivityModel {
-                name: row.try_get("name")?,
+                model: CallModel {
+                    model_hash: row.try_get("model_hash")?,
+                    model_id: row.try_get("model_id")?,
+                    display_name: row.try_get("display_name")?,
+                    provider_name: row.try_get("provider_name")?,
+                    provider_url: row.try_get("provider_url")?,
+                },
                 running: row.try_get("running")?,
                 requests: row.try_get("requests")?,
             })
         })
         .collect::<Result<Vec<_>>>()?;
         let recent_calls = sqlx::query(
-            "SELECT call_id, display_name, status, created_at_ms, duration_ms, output_tokens
+            "SELECT call_id, model_hash, model_id, display_name, provider_name, provider_url,
+                status, created_at_ms, duration_ms, output_tokens
              FROM llm_calls WHERE created_at_ms <= ? AND (created_at_ms >= ? OR status = 'running')
              ORDER BY (status = 'running') DESC, created_at_ms DESC, call_id DESC LIMIT 8",
         )
@@ -77,7 +85,13 @@ impl Store {
         .map(|row| {
             Ok(ActivityCall {
                 call_id: row.try_get("call_id")?,
-                name: row.try_get("display_name")?,
+                model: CallModel {
+                    model_hash: row.try_get("model_hash")?,
+                    model_id: row.try_get("model_id")?,
+                    display_name: row.try_get("display_name")?,
+                    provider_name: row.try_get("provider_name")?,
+                    provider_url: row.try_get("provider_url")?,
+                },
                 status: row.try_get("status")?,
                 created_at_ms: row.try_get("created_at_ms")?,
                 duration_ms: row.try_get("duration_ms")?,
@@ -181,5 +195,49 @@ mod tests {
             .recent_calls
             .iter()
             .all(|call| call.status == "running"));
+
+        // Same model name at seven other providers must retain all identities;
+        // provider shares cannot be calculated from a truncated top-six result.
+        for index in 0..7 {
+            let id = format!("provider-{index}");
+            insert(&store, &id, now, "running", Some(1)).await;
+            sqlx::query(
+                "UPDATE llm_calls SET provider_name = ?, provider_url = ? WHERE call_id = ?",
+            )
+            .bind(format!("Provider {index}"))
+            .bind(format!("https://provider-{index}.example/v1/responses"))
+            .bind(id)
+            .execute(&store.pool)
+            .await
+            .unwrap();
+        }
+        let snapshot = store.activity(now).await.unwrap();
+        assert_eq!(snapshot.models.len(), 8);
+        assert_eq!(
+            snapshot
+                .models
+                .iter()
+                .map(|model| model.requests)
+                .sum::<i64>(),
+            11
+        );
+        let provider = snapshot
+            .models
+            .iter()
+            .find(|model| model.model.provider_name.as_deref() == Some("Provider 6"))
+            .unwrap();
+        assert_eq!(provider.requests, 1);
+        assert_eq!(provider.running, 1);
+        assert_eq!(provider.model.model_id, "test-model");
+        let call = snapshot
+            .recent_calls
+            .iter()
+            .find(|call| call.call_id == "provider-6")
+            .unwrap();
+        assert_eq!(call.model.provider_name.as_deref(), Some("Provider 6"));
+        assert_eq!(
+            call.model.provider_url,
+            "https://provider-6.example/v1/responses"
+        );
     }
 }

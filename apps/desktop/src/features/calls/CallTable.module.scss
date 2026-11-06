@@ -10,3 +10,20 @@
 
 .completed { color: #56b870; }
 .failed { color: var(--vscode-errorForeground, #f48771); }
+
+.provider {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 260px;
+
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.providerUrl {
+  color: var(--vscode-descriptionForeground);
+  font-size: type.$font-size-xs;
+}

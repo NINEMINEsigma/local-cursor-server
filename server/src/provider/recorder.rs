@@ -424,6 +424,7 @@ mod tests {
                 conversation_id: "conversation".into(),
                 provider_call_index: 0,
                 model_hash: model.model_hash,
+                provider_name: "Test Provider".into(),
                 provider_type: ProviderType::OpenAiChat,
                 provider_url: "https://example.com".into(),
                 request_type: ProviderType::OpenAiChat,

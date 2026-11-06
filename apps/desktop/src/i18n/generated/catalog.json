@@ -102,7 +102,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 23,
+          "line": 35,
           "column": 59
         }
       ]
@@ -204,7 +204,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 71,
+          "line": 72,
           "column": 54
         }
       ]
@@ -230,7 +230,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 40,
+          "line": 52,
           "column": 80
         }
       ]
@@ -371,22 +371,22 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 28,
+          "line": 29,
           "column": 61
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 45,
+          "line": 46,
           "column": 42
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 53,
+          "line": 62,
           "column": 72
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 143,
+          "line": 147,
           "column": 51
         }
       ]
@@ -398,13 +398,8 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 109,
-          "column": 47
-        },
-        {
-          "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 173,
-          "column": 15
+          "line": 81,
+          "column": 31
         }
       ]
     },
@@ -427,12 +422,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 43,
+          "line": 44,
           "column": 6
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 132,
+          "line": 136,
           "column": 15
         }
       ]
@@ -505,7 +500,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 37,
+          "line": 41,
           "column": 111
         }
       ]
@@ -722,7 +717,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 41,
+          "line": 45,
           "column": 6
         }
       ]
@@ -765,6 +760,18 @@
           "file": "features/settings/CommitSettingsCard.tsx",
           "line": 207,
           "column": 16
+        }
+      ]
+    },
+    "19e7c0223eb5a57b": {
+      "source": "按模型",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/UsageGrouping.tsx",
+          "line": 10,
+          "column": 30
         }
       ]
     },
@@ -821,7 +828,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 66,
+          "line": 70,
           "column": 131
         }
       ]
@@ -862,7 +869,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 55,
+          "line": 59,
           "column": 140
         }
       ]
@@ -903,7 +910,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 51,
+          "line": 55,
           "column": 84
         }
       ]
@@ -982,6 +989,18 @@
           "file": "features/settings/StorageSettingsCard.tsx",
           "line": 207,
           "column": 20
+        }
+      ]
+    },
+    "1f93b10fedc0458e": {
+      "source": "按 Token 类型",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/UsageGrouping.tsx",
+          "line": 12,
+          "column": 58
         }
       ]
     },
@@ -1153,7 +1172,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 35,
+          "line": 39,
           "column": 113
         }
       ]
@@ -1165,7 +1184,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 31,
+          "line": 43,
           "column": 19
         }
       ]
@@ -1348,7 +1367,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 66,
+          "line": 70,
           "column": 60
         }
       ]
@@ -1360,12 +1379,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 45,
+          "line": 46,
           "column": 6
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 142,
+          "line": 146,
           "column": 15
         }
       ]
@@ -1427,7 +1446,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 24,
+          "line": 25,
           "column": 6
         }
       ]
@@ -1645,7 +1664,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 54,
+          "line": 55,
           "column": 32
         }
       ]
@@ -1657,13 +1676,8 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 107,
-          "column": 50
-        },
-        {
-          "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 155,
-          "column": 15
+          "line": 79,
+          "column": 35
         }
       ]
     },
@@ -1674,7 +1688,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 63,
+          "line": 64,
           "column": 39
         }
       ]
@@ -1756,7 +1770,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 33,
+          "line": 36,
           "column": 81
         }
       ]
@@ -1801,6 +1815,28 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 200,
           "column": 26
+        }
+      ]
+    },
+    "3eb7083822526759": {
+      "source": "未知服务商",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/calls/CallDetails.tsx",
+          "line": 21,
+          "column": 38
+        },
+        {
+          "file": "features/calls/CallTable.tsx",
+          "line": 32,
+          "column": 38
+        },
+        {
+          "file": "features/calls/CallTable.tsx",
+          "line": 35,
+          "column": 49
         }
       ]
     },
@@ -1881,7 +1917,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 64,
+          "line": 76,
           "column": 19
         }
       ]
@@ -1923,7 +1959,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 28,
+          "line": 40,
           "column": 22
         }
       ]
@@ -1935,13 +1971,8 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 106,
-          "column": 46
-        },
-        {
-          "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 146,
-          "column": 15
+          "line": 78,
+          "column": 30
         }
       ]
     },
@@ -1952,17 +1983,17 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 44,
+          "line": 48,
           "column": 6
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 22,
+          "line": 34,
           "column": 145
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 74,
+          "line": 86,
           "column": 121
         }
       ]
@@ -1974,12 +2005,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 56,
+          "line": 57,
           "column": 39
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 63,
+          "line": 64,
           "column": 68
         }
       ]
@@ -2003,7 +2034,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 40,
+          "line": 52,
           "column": 163
         }
       ]
@@ -2027,7 +2058,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 59,
+          "line": 63,
           "column": 45
         }
       ]
@@ -2039,12 +2070,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 64,
+          "line": 76,
           "column": 36
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 66,
+          "line": 78,
           "column": 50
         }
       ]
@@ -2056,7 +2087,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 49,
+          "line": 61,
           "column": 36
         }
       ]
@@ -2120,7 +2151,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 43,
+          "line": 47,
           "column": 6
         }
       ]
@@ -2396,7 +2427,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 66,
+          "line": 70,
           "column": 80
         }
       ]
@@ -2632,7 +2663,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 63,
+          "line": 67,
           "column": 14
         }
       ]
@@ -2656,7 +2687,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 58,
+          "line": 62,
           "column": 135
         }
       ]
@@ -2806,13 +2837,8 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 108,
-          "column": 51
-        },
-        {
-          "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 164,
-          "column": 15
+          "line": 80,
+          "column": 36
         }
       ]
     },
@@ -2861,7 +2887,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 72,
+          "line": 84,
           "column": 19
         }
       ]
@@ -2873,7 +2899,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 51,
+          "line": 52,
           "column": 29
         }
       ]
@@ -2899,7 +2925,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 29,
+          "line": 30,
           "column": 6
         },
         {
@@ -2918,7 +2944,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 32,
+          "line": 44,
           "column": 144
         }
       ]
@@ -2978,7 +3004,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 557,
+          "line": 570,
           "column": 43
         }
       ]
@@ -3033,12 +3059,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 44,
+          "line": 45,
           "column": 6
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 137,
+          "line": 141,
           "column": 15
         }
       ]
@@ -3129,17 +3155,17 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 33,
+          "line": 36,
           "column": 50
         },
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 55,
+          "line": 59,
           "column": 155
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 23,
+          "line": 35,
           "column": 90
         }
       ]
@@ -3262,7 +3288,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 58,
+          "line": 62,
           "column": 52
         }
       ]
@@ -3334,6 +3360,18 @@
         }
       ]
     },
+    "7849d3a4f328dd2d": {
+      "source": "按服务商",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/UsageGrouping.tsx",
+          "line": 11,
+          "column": 33
+        }
+      ]
+    },
     "788db1cfec2a3db5": {
       "source": "主题",
       "kind": "text",
@@ -3343,6 +3381,22 @@
           "file": "features/settings/SettingsPage.tsx",
           "line": 212,
           "column": 26
+        }
+      ]
+    },
+    "794acd09e3bab457": {
+      "source": "{name} · 请求 {requests} · 进行中 {running}",
+      "kind": "template",
+      "placeholders": [
+        "name",
+        "requests",
+        "running"
+      ],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 70,
+          "column": 112
         }
       ]
     },
@@ -3382,7 +3436,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 552,
+          "line": 565,
           "column": 43
         }
       ]
@@ -3418,8 +3472,8 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 57,
-          "column": 19
+          "line": 69,
+          "column": 58
         }
       ]
     },
@@ -3543,7 +3597,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 39,
+          "line": 51,
           "column": 92
         }
       ]
@@ -3582,7 +3636,7 @@
       "refs": [
         {
           "file": "shared/api.ts",
-          "line": 495,
+          "line": 508,
           "column": 21
         }
       ]
@@ -3752,12 +3806,12 @@
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 60,
+          "line": 69,
           "column": 48
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 66,
+          "line": 75,
           "column": 44
         }
       ]
@@ -3781,7 +3835,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 42,
+          "line": 54,
           "column": 19
         }
       ]
@@ -3851,7 +3905,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 29,
+          "line": 32,
           "column": 27
         }
       ]
@@ -3863,7 +3917,7 @@
       "refs": [
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 36,
+          "line": 51,
           "column": 15
         }
       ]
@@ -3904,7 +3958,7 @@
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 58,
+          "line": 67,
           "column": 15
         }
       ]
@@ -4101,7 +4155,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 35,
+          "line": 39,
           "column": 101
         }
       ]
@@ -4223,7 +4277,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 48,
+          "line": 52,
           "column": 81
         }
       ]
@@ -4235,12 +4289,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 27,
+          "line": 28,
           "column": 6
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 47,
+          "line": 56,
           "column": 15
         },
         {
@@ -4396,18 +4450,18 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 42,
+          "line": 46,
           "column": 6
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 68,
+          "line": 80,
           "column": 19
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 69,
-          "column": 130
+          "line": 81,
+          "column": 200
         },
         {
           "file": "features/home/charts/TokenTrendChart.tsx",
@@ -4492,6 +4546,18 @@
           "file": "features/settings/AppLifecycleSettingsCard.tsx",
           "line": 111,
           "column": 16
+        }
+      ]
+    },
+    "a2a4fc351073cee7": {
+      "source": "服务商调度",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 69,
+          "column": 45
         }
       ]
     },
@@ -4590,7 +4656,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 22,
+          "line": 34,
           "column": 134
         }
       ]
@@ -4602,7 +4668,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 59,
+          "line": 60,
           "column": 44
         }
       ]
@@ -4614,8 +4680,8 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 187,
-          "column": 24
+          "line": 162,
+          "column": 76
         }
       ]
     },
@@ -4629,6 +4695,23 @@
         {
           "file": "features/models/CursorSettingsPage.tsx",
           "line": 136,
+          "column": 15
+        }
+      ]
+    },
+    "a573affa93895101": {
+      "source": "服务商",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/calls/CallDetails.tsx",
+          "line": 21,
+          "column": 6
+        },
+        {
+          "file": "features/calls/CallTable.tsx",
+          "line": 30,
           "column": 15
         }
       ]
@@ -4683,12 +4766,12 @@
       "refs": [
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 186,
+          "line": 190,
           "column": 32
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 189,
+          "line": 193,
           "column": 25
         },
         {
@@ -4734,13 +4817,8 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 26,
+          "line": 27,
           "column": 6
-        },
-        {
-          "file": "features/calls/CallTable.tsx",
-          "line": 30,
-          "column": 15
         },
         {
           "file": "features/models/CursorModelEditor.tsx",
@@ -4768,7 +4846,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 55,
+          "line": 67,
           "column": 50
         }
       ]
@@ -4797,7 +4875,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 37,
+          "line": 41,
           "column": 123
         }
       ]
@@ -4885,7 +4963,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 36,
+          "line": 40,
           "column": 64
         },
         {
@@ -4922,7 +5000,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 71,
+          "line": 75,
           "column": 50
         },
         {
@@ -4965,7 +5043,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 64,
+          "line": 68,
           "column": 67
         }
       ]
@@ -5001,7 +5079,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 55,
+          "line": 67,
           "column": 110
         }
       ]
@@ -5040,18 +5118,6 @@
         }
       ]
     },
-    "b42693de5ec96e2e": {
-      "source": "活跃模型 · 前 6",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/activity/ActivityPanels.tsx",
-          "line": 57,
-          "column": 36
-        }
-      ]
-    },
     "b4411558b932266f": {
       "source": "上游类型",
       "kind": "text",
@@ -5059,7 +5125,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 21,
+          "line": 22,
           "column": 6
         }
       ]
@@ -5088,7 +5154,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 70,
+          "line": 82,
           "column": 50
         }
       ]
@@ -5126,22 +5192,22 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 28,
+          "line": 29,
           "column": 52
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 45,
+          "line": 46,
           "column": 33
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 53,
+          "line": 62,
           "column": 63
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 143,
+          "line": 147,
           "column": 42
         }
       ]
@@ -5244,7 +5310,7 @@
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 64,
+          "line": 73,
           "column": 15
         }
       ]
@@ -5329,12 +5395,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 69,
+          "line": 70,
           "column": 62
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 74,
+          "line": 75,
           "column": 20
         }
       ]
@@ -5454,7 +5520,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 33,
+          "line": 36,
           "column": 26
         }
       ]
@@ -5466,12 +5532,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 58,
+          "line": 59,
           "column": 14
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 58,
+          "line": 59,
           "column": 51
         }
       ]
@@ -5548,8 +5614,13 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 74,
+          "line": 86,
           "column": 53
+        },
+        {
+          "file": "features/calls/CallTable.tsx",
+          "line": 39,
+          "column": 15
         },
         {
           "file": "features/home/overview/OverviewTimeRangeFilter.tsx",
@@ -5600,11 +5671,6 @@
       "placeholders": [],
       "refs": [
         {
-          "file": "features/calls/CallTable.tsx",
-          "line": 41,
-          "column": 15
-        },
-        {
           "file": "features/models/CursorModelEditor.tsx",
           "line": 159,
           "column": 25
@@ -5628,15 +5694,27 @@
         }
       ]
     },
-    "cc4a8e88fe326d67": {
-      "source": "调用 ID / 模型 / 已用秒数",
+    "cc322bfa7ee3e420": {
+      "source": "近 30 分钟请求占比 · 前 6，包含窗口外仍进行中的调用",
       "kind": "text",
       "placeholders": [],
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 42,
-          "column": 37
+          "line": 69,
+          "column": 75
+        }
+      ]
+    },
+    "cd0ee8195bdf5d07": {
+      "source": "统计分组",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "shared/ui/UsageGrouping.tsx",
+          "line": 14,
+          "column": 64
         }
       ]
     },
@@ -5647,12 +5725,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 57,
+          "line": 58,
           "column": 14
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 57,
+          "line": 58,
           "column": 51
         }
       ]
@@ -5693,7 +5771,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 33,
+          "line": 36,
           "column": 93
         }
       ]
@@ -5717,7 +5795,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 40,
+          "line": 44,
           "column": 6
         }
       ]
@@ -5816,7 +5894,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 49,
+          "line": 61,
           "column": 19
         }
       ]
@@ -5974,7 +6052,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 48,
+          "line": 52,
           "column": 49
         }
       ]
@@ -6068,12 +6146,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 22,
+          "line": 34,
           "column": 64
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 74,
+          "line": 86,
           "column": 75
         }
       ]
@@ -6085,7 +6163,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 105,
+          "line": 126,
           "column": 14
         }
       ]
@@ -6167,12 +6245,12 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 61,
+          "line": 62,
           "column": 33
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 64,
+          "line": 65,
           "column": 32
         }
       ]
@@ -6263,6 +6341,18 @@
         }
       ]
     },
+    "e1596e0c06de0546": {
+      "source": "调用 ID / 模型与服务商 / 已用秒数",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/activity/ActivityPanels.tsx",
+          "line": 54,
+          "column": 37
+        }
+      ]
+    },
     "e17a5b9c90cda6ab": {
       "source": "模型已复制",
       "kind": "text",
@@ -6282,7 +6372,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 135,
+          "line": 148,
           "column": 15
         }
       ]
@@ -6294,7 +6384,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPage.tsx",
-          "line": 55,
+          "line": 59,
           "column": 109
         }
       ]
@@ -6474,17 +6564,17 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 65,
-          "column": 123
+          "line": 77,
+          "column": 114
         },
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 33,
+          "line": 34,
           "column": 6
         },
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 82,
+          "line": 86,
           "column": 15
         }
       ]
@@ -6496,7 +6586,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 62,
+          "line": 74,
           "column": 48
         }
       ]
@@ -6573,7 +6663,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 38,
+          "line": 50,
           "column": 36
         }
       ]
@@ -6585,7 +6675,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 22,
+          "line": 23,
           "column": 6
         }
       ]
@@ -6647,7 +6737,7 @@
       "refs": [
         {
           "file": "features/calls/CallTable.tsx",
-          "line": 183,
+          "line": 187,
           "column": 15
         },
         {
@@ -6690,7 +6780,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 54,
+          "line": 43,
           "column": 25
         }
       ]
@@ -6745,12 +6835,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 22,
+          "line": 34,
           "column": 99
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 74,
+          "line": 86,
           "column": 98
         }
       ]
@@ -6762,7 +6852,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 23,
+          "line": 24,
           "column": 6
         }
       ]
@@ -6954,7 +7044,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 53,
+          "line": 42,
           "column": 25
         }
       ]
@@ -6966,7 +7056,7 @@
       "refs": [
         {
           "file": "features/calls/CallDetails.tsx",
-          "line": 65,
+          "line": 66,
           "column": 44
         }
       ]
@@ -7135,7 +7225,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 38,
+          "line": 50,
           "column": 19
         }
       ]
@@ -7171,7 +7261,7 @@
       "refs": [
         {
           "file": "features/home/HomePage.tsx",
-          "line": 201,
+          "line": 198,
           "column": 25
         }
       ]

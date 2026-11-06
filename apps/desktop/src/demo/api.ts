@@ -46,6 +46,7 @@ const calls: LlmCall[] = Array.from({ length: 24 }, (_, index) => {
     conversation_id: `mock-conversation-${Math.floor(index / 4) + 1}`,
     provider_call_index: index + 1,
     model_hash: model.model_hash,
+    provider_name: new URL(model.base_url).hostname,
     provider_type: model.type,
     provider_url: model.base_url,
     request_type: model.type === "anthropic" ? "messages" : "responses",
@@ -295,9 +296,10 @@ function createActivity(): ActivitySnapshot {
     sampled_at_ms: now, window_start_ms: start,
     running: 4, requests_last_minute: 18, completed: 382, failed: 3, output_tokens: 284_610,
     buckets: Array.from({ length: 30 }, (_, index) => ({ start_ms: start + index * 60_000, requests: 4 + (index * 7) % 23 })),
-    models: models.slice(0, 4).map((model, index) => ({ name: model.display_name, running: 1, requests: 160 - index * 35 })),
+    models: models.slice(0, 8).map((model, index) => ({ ...callModel(model), running: index < 4 ? 1 : 0, requests: 160 - index * 15 })),
     recent_calls: recent.map((call, index) => ({
-      call_id: call.call_id, name: call.display_name, status: index < 4 ? "running" : call.status,
+      call_id: call.call_id, model_hash: call.model_hash, model_id: call.model_id, display_name: call.display_name,
+      provider_name: call.provider_name, provider_url: call.provider_url, status: index < 4 ? "running" : call.status,
       created_at_ms: now - (index + 1) * 3_100, duration_ms: index < 4 ? null : call.duration_ms,
       output_tokens: call.output_tokens,
     })),
@@ -314,8 +316,22 @@ function createSeries(count: number, step: number, end: number): OverviewTokenUs
       cache_read_tokens: Math.round(79_200 * wave),
       cache_write_tokens: Math.round(7_500 * wave),
       output_tokens: Math.round(12_500 * wave),
+      models: models.slice(0, 6).map((model, modelIndex) => {
+        const weights = [3, 5, 2, 4, 1, 3];
+        const total = Math.round(800 * wave) + Math.round(79_200 * wave) + Math.round(7_500 * wave) + Math.round(12_500 * wave);
+        const before = weights.slice(0, modelIndex).reduce((sum, weight) => sum + weight, 0);
+        const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+        return { ...callModel(model), total_tokens: Math.floor(total * (before + weights[modelIndex]) / weightTotal) - Math.floor(total * before / weightTotal) };
+      }),
     };
   });
+}
+
+function callModel(model: Model) {
+  return {
+    model_hash: model.model_hash, model_id: model.model_id, display_name: model.display_name,
+    provider_name: new URL(model.base_url).hostname, provider_url: model.base_url,
+  };
 }
 
 function createCallDetail(id: string): CallDetail {

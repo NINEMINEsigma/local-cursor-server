@@ -11,6 +11,8 @@ mod messages;
 mod migrations;
 mod models;
 mod overview;
+#[cfg(test)]
+mod overview_tests;
 mod runs;
 mod settings;
 mod sqlite;

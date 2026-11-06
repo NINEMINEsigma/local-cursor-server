@@ -45,7 +45,6 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const CALENDAR_CONFIG = {
   cellAspectRatio: 0.9,
   cellGap: 3,
-  resizeTransitionMs: 180,
   rowCount: 7,
   axisLabelGap: 8,
   axisLabelWidth: 28,
@@ -110,7 +109,6 @@ export function ContributionCalendarChart({ data }: ContributionCalendarChartPro
       renderer: "canvas",
       width: 1,
       height: 1,
-      useDirtyRect: true,
     });
 
     const handleMouseOver = (event: ElementEvent) => {
@@ -202,11 +200,7 @@ export function ContributionCalendarChart({ data }: ContributionCalendarChartPro
 
         if (current) {
           current.extra = extra;
-          current.stopAnimation();
-          current.animateTo(
-            { shape, style: { fill: levelColors[cell.level] } },
-            { duration: CALENDAR_CONFIG.resizeTransitionMs, easing: "cubicOut" },
-          );
+          current.attr({ shape, style: { fill: levelColors[cell.level] } });
           continue;
         }
 
@@ -223,6 +217,7 @@ export function ContributionCalendarChart({ data }: ContributionCalendarChartPro
         cellRects.set(cell.date, rect);
         chart.add(rect);
       }
+      chart.refreshImmediately();
       hideTooltip();
     };
     const scheduleDraw = () => {

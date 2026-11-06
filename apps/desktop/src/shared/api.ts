@@ -375,12 +375,25 @@ export interface OverviewMetrics {
 
 export type TokenUsageGranularity = "minute" | "hour" | "day";
 
+export interface CallModel {
+  model_hash: string | null;
+  model_id: string;
+  display_name: string;
+  provider_name: string | null;
+  provider_url: string;
+}
+
+export interface ModelTokenUsage extends CallModel {
+  total_tokens: number;
+}
+
 export interface OverviewTokenUsageBucket {
   bucket_start_ms: number;
   input_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
   output_tokens: number;
+  models: ModelTokenUsage[];
 }
 
 export interface Overview {
@@ -398,10 +411,9 @@ export interface ActivitySnapshot {
   failed: number;
   output_tokens: number;
   buckets: Array<{ start_ms: number; requests: number }>;
-  models: Array<{ name: string; running: number; requests: number }>;
-  recent_calls: Array<{
+  models: Array<CallModel & { running: number; requests: number }>;
+  recent_calls: Array<CallModel & {
     call_id: string;
-    name: string;
     status: string;
     created_at_ms: number;
     duration_ms: number | null;
@@ -417,6 +429,7 @@ export interface LlmCall {
   conversation_id: string;
   provider_call_index: number;
   model_hash: string | null;
+  provider_name: string | null;
   provider_type: string;
   provider_url: string;
   request_type: string;

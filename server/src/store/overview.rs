@@ -7,7 +7,10 @@ use chrono::Utc;
 use sqlx::Row;
 
 use crate::{
-    model::{Overview, OverviewMetrics, TokenUsageBucket, TokenUsageGranularity},
+    model::{
+        CallModel, ModelTokenUsage, Overview, OverviewMetrics, TokenUsageBucket,
+        TokenUsageGranularity,
+    },
     Result,
 };
 
@@ -90,6 +93,7 @@ impl Store {
         let rows = sqlx::query(&format!(
             "SELECT
                 (created_at_ms / {bucket_ms}) * {bucket_ms} AS bucket_start_ms,
+                model_hash, model_id, MAX(display_name) AS display_name, provider_name, provider_url,
                 COALESCE(SUM({fresh_input}), 0) AS input_tokens,
                 COALESCE(SUM(COALESCE(cache_read_tokens, 0)), 0) AS cache_read_tokens,
                 COALESCE(SUM(COALESCE(cache_write_tokens, 0)), 0) AS cache_write_tokens,
@@ -98,8 +102,8 @@ impl Store {
              WHERE created_at_ms >= ?
                AND (? IS NULL OR created_at_ms < ?)
                AND (? IS NULL OR model_hash IN (SELECT value FROM json_each(?)))
-             GROUP BY bucket_start_ms
-             ORDER BY bucket_start_ms",
+             GROUP BY bucket_start_ms, model_hash, model_id, provider_name, provider_url
+             ORDER BY bucket_start_ms, provider_url, model_id, model_hash, provider_name",
             fresh_input = fresh_input_sql(),
         ))
         .bind(start_ms.unwrap_or(series_start_ms).max(series_start_ms))
@@ -109,22 +113,34 @@ impl Store {
         .bind(model_hashes)
         .fetch_all(&self.pool)
         .await?;
-        let mut recorded = rows
-            .into_iter()
-            .map(|row| {
-                let bucket_start_ms: i64 = row.try_get("bucket_start_ms")?;
-                Ok((
+        let mut recorded = BTreeMap::<i64, TokenUsageBucket>::new();
+        for row in rows {
+            let bucket_start_ms = row.try_get("bucket_start_ms")?;
+            let input = non_negative(row.try_get("input_tokens")?);
+            let cache_read = non_negative(row.try_get("cache_read_tokens")?);
+            let cache_write = non_negative(row.try_get("cache_write_tokens")?);
+            let output = non_negative(row.try_get("output_tokens")?);
+            let bucket = recorded
+                .entry(bucket_start_ms)
+                .or_insert_with(|| TokenUsageBucket {
                     bucket_start_ms,
-                    TokenUsageBucket {
-                        bucket_start_ms,
-                        input_tokens: non_negative(row.try_get("input_tokens")?),
-                        cache_read_tokens: non_negative(row.try_get("cache_read_tokens")?),
-                        cache_write_tokens: non_negative(row.try_get("cache_write_tokens")?),
-                        output_tokens: non_negative(row.try_get("output_tokens")?),
-                    },
-                ))
-            })
-            .collect::<Result<BTreeMap<_, _>>>()?;
+                    ..Default::default()
+                });
+            bucket.input_tokens = bucket.input_tokens.saturating_add(input);
+            bucket.cache_read_tokens = bucket.cache_read_tokens.saturating_add(cache_read);
+            bucket.cache_write_tokens = bucket.cache_write_tokens.saturating_add(cache_write);
+            bucket.output_tokens = bucket.output_tokens.saturating_add(output);
+            bucket.models.push(ModelTokenUsage {
+                model: CallModel {
+                    model_hash: row.try_get("model_hash")?,
+                    model_id: row.try_get("model_id")?,
+                    display_name: row.try_get("display_name")?,
+                    provider_name: row.try_get("provider_name")?,
+                    provider_url: row.try_get("provider_url")?,
+                },
+                total_tokens: saturating_sum(&[input, cache_read, cache_write, output]),
+            });
+        }
         let token_usage_series = (0..bucket_count)
             .map(|offset| series_start_ms.saturating_add(offset.saturating_mul(bucket_ms)))
             .map(|bucket_start_ms| {

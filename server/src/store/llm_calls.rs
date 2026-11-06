@@ -8,6 +8,16 @@ use crate::{
 
 use super::{now_ms, Store};
 
+const SUMMARY_COLUMNS: &str = "call_id, run_id, conversation_id, provider_call_index,
+    model_hash, provider_name, provider_type, provider_url, request_type, request_url,
+    model_id, display_name, reasoning_effort, fast, status, finish_reason, created_at_ms,
+    request_started_at_ms, response_headers_at_ms, first_event_at_ms, first_text_at_ms,
+    first_valid_response_at_ms, finished_at_ms, queue_ms, ttfb_ms, ttft_ms, ttfr_ms,
+    duration_ms, input_tokens, output_tokens, total_tokens, cache_read_tokens,
+    cache_write_tokens, reasoning_tokens, usage_json, message_count, tool_count,
+    request_bytes, response_bytes, stream_event_count, http_status, error_kind,
+    error_message, detailed";
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct ContextUsageAnchor {
     pub(crate) context_input_tokens: u64,
@@ -70,16 +80,17 @@ impl Store {
         sqlx::query(
             r#"INSERT INTO llm_calls(
                 call_id, run_id, conversation_id, provider_call_index, model_hash,
-                provider_type, provider_url, request_type, request_url, model_id, display_name,
+                provider_name, provider_type, provider_url, request_type, request_url, model_id, display_name,
                 reasoning_effort, fast, status,
                 created_at_ms, request_started_at_ms, queue_ms, message_count, tool_count, detailed
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'running', ?, ?, 0, ?, ?, ?)"#,
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'running', ?, ?, 0, ?, ?, ?)"#,
         )
         .bind(&call.call_id)
         .bind(&call.run_id)
         .bind(&call.conversation_id)
         .bind(call.provider_call_index)
         .bind(&call.model_hash)
+        .bind(&call.provider_name)
         .bind(call.provider_type.as_str())
         .bind(&call.provider_url)
         .bind(call.request_type.as_str())
@@ -304,20 +315,24 @@ impl Store {
     }
 
     pub async fn llm_calls(&self, limit: i64) -> Result<Vec<LlmCallSummary>> {
-        let rows = sqlx::query("SELECT * FROM llm_calls ORDER BY created_at_ms DESC LIMIT ?")
-            .bind(limit.clamp(1, 500))
-            .fetch_all(&self.pool)
-            .await?;
+        let rows = sqlx::query(&format!(
+            "SELECT {SUMMARY_COLUMNS} FROM llm_calls ORDER BY created_at_ms DESC LIMIT ?"
+        ))
+        .bind(limit.clamp(1, 500))
+        .fetch_all(&self.pool)
+        .await?;
         rows.into_iter().map(summary_from_row).collect()
     }
 
     pub async fn llm_call(&self, call_id: &str) -> Result<Option<LlmCallSummary>> {
-        sqlx::query("SELECT * FROM llm_calls WHERE call_id = ?")
-            .bind(call_id)
-            .fetch_optional(&self.pool)
-            .await?
-            .map(summary_from_row)
-            .transpose()
+        sqlx::query(&format!(
+            "SELECT {SUMMARY_COLUMNS} FROM llm_calls WHERE call_id = ?"
+        ))
+        .bind(call_id)
+        .fetch_optional(&self.pool)
+        .await?
+        .map(summary_from_row)
+        .transpose()
     }
 
     pub async fn llm_call_request(&self, call_id: &str) -> Result<Option<LlmCallRequest>> {
@@ -367,6 +382,7 @@ fn summary_from_row(row: sqlx::sqlite::SqliteRow) -> Result<LlmCallSummary> {
         conversation_id: row.try_get("conversation_id")?,
         provider_call_index: row.try_get("provider_call_index")?,
         model_hash: row.try_get("model_hash")?,
+        provider_name: row.try_get("provider_name")?,
         provider_type: row.try_get("provider_type")?,
         provider_url: row.try_get("provider_url")?,
         request_type: row.try_get("request_type")?,
@@ -426,27 +442,26 @@ mod tests {
         .await
         .unwrap();
         let plugin_model = "plugin:dev.example/codex/gpt-test";
-        store
-            .start_llm_call(&NewLlmCall {
-                call_id: "plugin-call".into(),
-                run_id: "run".into(),
-                conversation_id: "conversation".into(),
-                provider_call_index: 0,
-                model_hash: plugin_model.into(),
-                provider_type: ProviderType::Plugin,
-                provider_url: "plugin://dev.example/codex".into(),
-                request_type: ProviderType::Plugin,
-                request_url: "plugin://dev.example/codex".into(),
-                model_id: "gpt-test".into(),
-                display_name: "GPT Test".into(),
-                reasoning_effort: None,
-                fast: false,
-                message_count: 1,
-                tool_count: 0,
-                detailed: false,
-            })
-            .await
-            .unwrap();
+        let call = NewLlmCall {
+            call_id: "plugin-call".into(),
+            run_id: "run".into(),
+            conversation_id: "conversation".into(),
+            provider_call_index: 0,
+            model_hash: plugin_model.into(),
+            provider_name: "Provider A".into(),
+            provider_type: ProviderType::Plugin,
+            provider_url: "plugin://dev.example/codex".into(),
+            request_type: ProviderType::Plugin,
+            request_url: "plugin://dev.example/codex".into(),
+            model_id: "gpt-test".into(),
+            display_name: "GPT Test".into(),
+            reasoning_effort: None,
+            fast: false,
+            message_count: 1,
+            tool_count: 0,
+            detailed: false,
+        };
+        store.start_llm_call(&call).await.unwrap();
         store
             .finish_llm_call("plugin-call", "completed", None, 10, None, None)
             .await
@@ -457,6 +472,123 @@ mod tests {
             .unwrap();
         assert_eq!(overview.metrics.llm_calls, 1);
         assert_eq!(overview.metrics.successful_calls, 1);
+
+        let mut other_provider = call.clone();
+        other_provider.call_id = "other-provider".into();
+        other_provider.model_hash = "plugin:other/provider/gpt-test".into();
+        other_provider.provider_name = "Provider B".into();
+        other_provider.provider_url = "plugin://other/provider".into();
+        other_provider.request_url = other_provider.provider_url.clone();
+        store.start_llm_call(&other_provider).await.unwrap();
+
+        // Identical model IDs retain independent provider identities and usage.
+        store
+            .record_llm_usage(
+                &call.call_id,
+                Usage {
+                    input_tokens: Some(10),
+                    output_tokens: Some(2),
+                    total_tokens: Some(12),
+                    ..Default::default()
+                },
+            )
+            .await
+            .unwrap();
+        store
+            .record_llm_usage(
+                &other_provider.call_id,
+                Usage {
+                    input_tokens: Some(20),
+                    output_tokens: Some(3),
+                    total_tokens: Some(23),
+                    ..Default::default()
+                },
+            )
+            .await
+            .unwrap();
+        let calls = store.llm_calls(10).await.unwrap();
+        assert_eq!(calls.len(), 2);
+        for (id, provider, tokens) in [
+            ("plugin-call", "Provider A", 12),
+            ("other-provider", "Provider B", 23),
+        ] {
+            let listed = calls.iter().find(|call| call.call_id == id).unwrap();
+            let detail = store.llm_call(id).await.unwrap().unwrap();
+            assert_eq!(listed.provider_name.as_deref(), Some(provider));
+            assert_eq!(detail.provider_name, listed.provider_name);
+            assert_eq!(detail.model_id, "gpt-test");
+            assert_eq!(detail.total_tokens, Some(tokens));
+            assert_eq!(
+                serde_json::to_value(detail).unwrap()["provider_name"],
+                provider
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn provider_name_upgrade_preserves_historical_call_data() {
+        use sqlx::{
+            migrate::Migrator,
+            sqlite::{SqliteConnectOptions, SqlitePoolOptions},
+        };
+        use std::borrow::Cow;
+
+        static MIGRATIONS: Migrator = sqlx::migrate!("./migrations");
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("upgrade.db");
+        let pool = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(
+                SqliteConnectOptions::new()
+                    .filename(&path)
+                    .create_if_missing(true)
+                    .foreign_keys(true),
+            )
+            .await
+            .unwrap();
+        Migrator {
+            migrations: Cow::Owned(
+                MIGRATIONS
+                    .iter()
+                    .filter(|migration| migration.version < 10)
+                    .cloned()
+                    .collect(),
+            ),
+            ..Migrator::DEFAULT
+        }
+        .run(&pool)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO llm_calls (
+            call_id, run_id, conversation_id, provider_call_index, model_hash,
+            provider_type, provider_url, request_type, request_url, model_id,
+            display_name, status, created_at_ms, message_count, tool_count, detailed,
+            input_tokens, output_tokens, total_tokens
+        ) VALUES ('historical', 'run', 'conversation', 0, 'deleted-model',
+            'openai-chat', 'https://provider.example/v1/chat/completions', 'openai-chat',
+            'https://provider.example/v1/chat/completions', 'same-model', 'Original Model',
+            'completed', 1234, 1, 0, 0, 10, 2, 12)",
+        )
+        .execute(&pool)
+        .await
+        .unwrap();
+        pool.close().await;
+
+        let store = Store::connect(&format!("sqlite://{}", path.display()))
+            .await
+            .unwrap();
+        let call = store.llm_call("historical").await.unwrap().unwrap();
+        assert_eq!(call.provider_name, None);
+        assert_eq!(
+            call.provider_url,
+            "https://provider.example/v1/chat/completions"
+        );
+        assert_eq!(call.model_hash.as_deref(), Some("deleted-model"));
+        assert_eq!(call.model_id, "same-model");
+        assert_eq!(call.display_name, "Original Model");
+        assert_eq!(call.created_at_ms, 1234);
+        assert_eq!(call.total_tokens, Some(12));
     }
 
     #[tokio::test]
@@ -481,6 +613,7 @@ mod tests {
                     conversation_id: "conversation".into(),
                     provider_call_index: 0,
                     model_hash: model_id.into(),
+                    provider_name: "Test Provider".into(),
                     provider_type: ProviderType::Plugin,
                     provider_url: "plugin://test".into(),
                     request_type: ProviderType::Plugin,

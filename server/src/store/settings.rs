@@ -27,6 +27,7 @@ pub struct PortSettings {
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Eq, Serialize)]
 pub struct ExternalApiSettings {
     pub enabled: bool,
+    #[serde(default)]
     pub api_key: String,
 }
 
@@ -233,11 +234,6 @@ impl Store {
         mut settings: ExternalApiSettings,
     ) -> Result<ExternalApiSettings> {
         settings.api_key = settings.api_key.trim().to_owned();
-        if settings.enabled && settings.api_key.is_empty() {
-            return Err(crate::Error::Config(
-                "external API key is required when enabled".into(),
-            ));
-        }
         let value_json = serde_json::to_string(&settings)?;
         let _write = self.writes.lock().await;
         sqlx::query("INSERT INTO service_settings(setting_key, value_json, updated_at_ms) VALUES (?, ?, ?) ON CONFLICT(setting_key) DO UPDATE SET value_json = excluded.value_json, updated_at_ms = excluded.updated_at_ms")
@@ -678,7 +674,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn external_api_requires_a_key_and_persists_its_switch() {
+    async fn external_api_persists_its_switch_with_an_optional_key() {
         let directory = tempfile::tempdir().unwrap();
         let url = format!("sqlite://{}", directory.path().join("test.db").display());
         let store = Store::connect(&url).await.unwrap();
@@ -687,32 +683,30 @@ mod tests {
             store.external_api_settings().await.unwrap(),
             ExternalApiSettings::default()
         );
-        assert!(store
-            .set_external_api_settings(ExternalApiSettings {
+        for key in ["  ", " local-test-key "] {
+            let settings = ExternalApiSettings {
                 enabled: true,
-                api_key: String::new(),
-            })
-            .await
-            .is_err());
-        let settings = ExternalApiSettings {
-            enabled: true,
-            api_key: "local-test-key".into(),
-        };
-        assert_eq!(
-            store
-                .set_external_api_settings(settings.clone())
-                .await
-                .unwrap(),
-            settings
-        );
-        assert_eq!(
-            Store::connect(&url)
-                .await
-                .unwrap()
-                .external_api_settings()
-                .await
-                .unwrap(),
-            settings
-        );
+                api_key: key.trim().into(),
+            };
+            assert_eq!(
+                store
+                    .set_external_api_settings(ExternalApiSettings {
+                        enabled: true,
+                        api_key: key.into(),
+                    })
+                    .await
+                    .unwrap(),
+                settings
+            );
+            assert_eq!(
+                Store::connect(&url)
+                    .await
+                    .unwrap()
+                    .external_api_settings()
+                    .await
+                    .unwrap(),
+                settings
+            );
+        }
     }
 }

@@ -102,7 +102,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 35,
+          "line": 38,
           "column": 59
         }
       ]
@@ -230,7 +230,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 52,
+          "line": 55,
           "column": 80
         }
       ]
@@ -398,7 +398,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 81,
+          "line": 84,
           "column": 31
         }
       ]
@@ -1184,7 +1184,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 43,
+          "line": 46,
           "column": 19
         }
       ]
@@ -1531,6 +1531,18 @@
         }
       ]
     },
+    "30c48e17ca3dfb9f": {
+      "source": "允许本机应用调用已配置的模型，包括插件模型。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/ExternalApiSettingsCard.tsx",
+          "line": 47,
+          "column": 19
+        }
+      ]
+    },
     "3260348163d03b8e": {
       "source": "留空保持不变",
       "kind": "text",
@@ -1676,7 +1688,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 79,
+          "line": 82,
           "column": 35
         }
       ]
@@ -1796,7 +1808,7 @@
       "refs": [
         {
           "file": "features/home/charts/ContributionCalendarChart.tsx",
-          "line": 128,
+          "line": 126,
           "column": 16
         }
       ]
@@ -1917,7 +1929,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 76,
+          "line": 79,
           "column": 19
         }
       ]
@@ -1959,7 +1971,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 40,
+          "line": 43,
           "column": 22
         }
       ]
@@ -1971,7 +1983,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 78,
+          "line": 81,
           "column": 30
         }
       ]
@@ -1988,12 +2000,12 @@
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 34,
+          "line": 37,
           "column": 145
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 86,
+          "line": 89,
           "column": 121
         }
       ]
@@ -2034,7 +2046,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 52,
+          "line": 55,
           "column": 163
         }
       ]
@@ -2070,12 +2082,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 76,
+          "line": 79,
           "column": 36
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 78,
+          "line": 81,
           "column": 50
         }
       ]
@@ -2087,7 +2099,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 61,
+          "line": 64,
           "column": 36
         }
       ]
@@ -2482,7 +2494,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 61,
+          "line": 62,
           "column": 51
         }
       ]
@@ -2837,7 +2849,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 80,
+          "line": 83,
           "column": 36
         }
       ]
@@ -2887,7 +2899,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 84,
+          "line": 87,
           "column": 19
         }
       ]
@@ -2944,7 +2956,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 44,
+          "line": 47,
           "column": 144
         }
       ]
@@ -3143,7 +3155,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 36,
+          "line": 37,
           "column": 47
         }
       ]
@@ -3165,7 +3177,7 @@
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 35,
+          "line": 38,
           "column": 90
         }
       ]
@@ -3395,7 +3407,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 70,
+          "line": 73,
           "column": 112
         }
       ]
@@ -3472,7 +3484,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 69,
+          "line": 72,
           "column": 58
         }
       ]
@@ -3486,18 +3498,6 @@
           "file": "features/plugins/PluginManagementPage.tsx",
           "line": 313,
           "column": 31
-        }
-      ]
-    },
-    "7cc1cf151d967bda": {
-      "source": "允许本机应用使用密钥调用已配置的模型，包括插件模型。",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/settings/ExternalApiSettingsCard.tsx",
-          "line": 47,
-          "column": 19
         }
       ]
     },
@@ -3597,7 +3597,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 51,
+          "line": 54,
           "column": 92
         }
       ]
@@ -3835,8 +3835,20 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 54,
+          "line": 57,
           "column": 19
+        }
+      ]
+    },
+    "88fea086f8f28c22": {
+      "source": "留空时无需密钥；填写后，所有外部请求都必须提供此密钥。",
+      "kind": "text",
+      "placeholders": [],
+      "refs": [
+        {
+          "file": "features/settings/ExternalApiSettingsCard.tsx",
+          "line": 52,
+          "column": 44
         }
       ]
     },
@@ -3929,7 +3941,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 32,
+          "line": 33,
           "column": 29
         }
       ]
@@ -4020,7 +4032,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 29,
+          "line": 30,
           "column": 39
         }
       ]
@@ -4073,7 +4085,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 61,
+          "line": 62,
           "column": 62
         }
       ]
@@ -4219,18 +4231,6 @@
           "file": "features/models/CursorGates.tsx",
           "line": 22,
           "column": 188
-        }
-      ]
-    },
-    "99ac861433209a53": {
-      "source": "开启后，所有外部请求都必须提供此密钥。",
-      "kind": "text",
-      "placeholders": [],
-      "refs": [
-        {
-          "file": "features/settings/ExternalApiSettingsCard.tsx",
-          "line": 52,
-          "column": 44
         }
       ]
     },
@@ -4455,12 +4455,12 @@
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 80,
+          "line": 83,
           "column": 19
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 81,
+          "line": 84,
           "column": 200
         },
         {
@@ -4556,7 +4556,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 69,
+          "line": 72,
           "column": 45
         }
       ]
@@ -4656,7 +4656,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 34,
+          "line": 37,
           "column": 134
         }
       ]
@@ -4680,7 +4680,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 162,
+          "line": 159,
           "column": 76
         }
       ]
@@ -4846,7 +4846,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 67,
+          "line": 70,
           "column": 50
         }
       ]
@@ -4983,12 +4983,12 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 72,
+          "line": 73,
           "column": 101
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 72,
+          "line": 73,
           "column": 162
         }
       ]
@@ -5005,7 +5005,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 30,
+          "line": 31,
           "column": 47
         }
       ]
@@ -5079,7 +5079,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 67,
+          "line": 70,
           "column": 110
         }
       ]
@@ -5154,7 +5154,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 82,
+          "line": 85,
           "column": 50
         }
       ]
@@ -5614,7 +5614,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 86,
+          "line": 89,
           "column": 53
         },
         {
@@ -5701,7 +5701,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 69,
+          "line": 72,
           "column": 75
         }
       ]
@@ -5894,7 +5894,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 61,
+          "line": 64,
           "column": 19
         }
       ]
@@ -6028,7 +6028,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 41,
+          "line": 42,
           "column": 54
         }
       ]
@@ -6146,12 +6146,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 34,
+          "line": 37,
           "column": 64
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 86,
+          "line": 89,
           "column": 75
         }
       ]
@@ -6163,7 +6163,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 126,
+          "line": 123,
           "column": 14
         }
       ]
@@ -6233,7 +6233,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 34,
+          "line": 35,
           "column": 29
         }
       ]
@@ -6324,7 +6324,7 @@
       "refs": [
         {
           "file": "features/home/charts/ContributionCalendarChart.tsx",
-          "line": 252,
+          "line": 247,
           "column": 50
         }
       ]
@@ -6348,7 +6348,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 54,
+          "line": 57,
           "column": 37
         }
       ]
@@ -6372,7 +6372,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 148,
+          "line": 145,
           "column": 15
         }
       ]
@@ -6434,7 +6434,7 @@
       "refs": [
         {
           "file": "shell/AppLayout.tsx",
-          "line": 31,
+          "line": 32,
           "column": 44
         }
       ]
@@ -6564,7 +6564,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 77,
+          "line": 80,
           "column": 114
         },
         {
@@ -6586,7 +6586,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 74,
+          "line": 77,
           "column": 48
         }
       ]
@@ -6663,7 +6663,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 50,
+          "line": 53,
           "column": 36
         }
       ]
@@ -6780,7 +6780,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 43,
+          "line": 44,
           "column": 25
         }
       ]
@@ -6835,12 +6835,12 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 34,
+          "line": 37,
           "column": 99
         },
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 86,
+          "line": 89,
           "column": 98
         }
       ]
@@ -6903,7 +6903,7 @@
       "refs": [
         {
           "file": "features/home/charts/ContributionCalendarChart.tsx",
-          "line": 258,
+          "line": 253,
           "column": 23
         }
       ]
@@ -6968,7 +6968,7 @@
         },
         {
           "file": "shell/AppLayout.tsx",
-          "line": 35,
+          "line": 36,
           "column": 46
         }
       ]
@@ -7044,7 +7044,7 @@
       "refs": [
         {
           "file": "features/home/charts/DailyTokenUsageChart.tsx",
-          "line": 42,
+          "line": 43,
           "column": 25
         }
       ]
@@ -7225,7 +7225,7 @@
       "refs": [
         {
           "file": "features/activity/ActivityPanels.tsx",
-          "line": 50,
+          "line": 53,
           "column": 19
         }
       ]
@@ -7261,7 +7261,7 @@
       "refs": [
         {
           "file": "features/home/HomePage.tsx",
-          "line": 198,
+          "line": 199,
           "column": 25
         }
       ]

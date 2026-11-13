@@ -34,7 +34,7 @@ export function ExternalApiSettingsCard({ servicePort }: { servicePort: number }
     }
   };
 
-  const address = `http://127.0.0.1:${servicePort}/byok/v1`;
+  const address = `http://127.0.0.1:${servicePort}/v1`;
   const changed = saved && (saved.enabled !== draft.enabled || saved.api_key !== draft.api_key);
 
   return <TitledCard title={t("外部 API")} action={<Button size="small" variant="primary" disabled={!changed || saving} onClick={() => void save()}>
@@ -44,12 +44,12 @@ export function ExternalApiSettingsCard({ servicePort }: { servicePort: number }
       <div className={styles.row}>
         <div className={styles.description}>
           <strong>{t("开启外部 API")}</strong>
-          <small>{t("允许本机应用使用密钥调用已配置的模型，包括插件模型。")}</small>
+          <small>{t("允许本机应用调用已配置的模型，包括插件模型。")}</small>
         </div>
         <Switch label={t("开启外部 API")} checked={draft.enabled} disabled={!saved || saving}
           onChange={(enabled) => setDraft((current) => ({ ...current, enabled }))} />
       </div>
-      <FormField label={t("API 密钥")} hint={t("开启后，所有外部请求都必须提供此密钥。")}>
+      <FormField label={t("API 密钥")} hint={t("留空时无需密钥；填写后，所有外部请求都必须提供此密钥。")}>
         <SecretTextInput value={draft.api_key} autoComplete="off" disabled={!saved || saving}
           onChange={(event) => setDraft((current) => ({ ...current, api_key: event.target.value }))} />
       </FormField>

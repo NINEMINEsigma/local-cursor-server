@@ -165,6 +165,10 @@ export function DailyTokenUsageChart({
     ],
   }), [averageLevel, axisMaximum, data, emptyBarHeight, granularity, grouping, groups, hiddenGroups, hovered, locale]);
 
+  const legendGroups = groups
+    .map(group => ({ ...group, total: group.values.reduce((sum, value) => sum + value, 0) }))
+    .filter(group => group.total > 0);
+
   return <div className={styles.root}>
     <EChart
       option={option}
@@ -172,11 +176,11 @@ export function DailyTokenUsageChart({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     />
-    <div className={styles.legend}>
-      {groups.map(group => {
+    {legendGroups.length > 0 && <div className={styles.legend}>
+      {legendGroups.map(group => {
         const key = `${grouping}:${group.key}`;
         const selected = !hiddenGroups.has(key);
-        const total = group.values.reduce((sum, value) => sum + value, 0);
+        const share = usagePercent(group.total, rangeTotal);
         return <button type="button" key={key} className={styles.legendItem} aria-pressed={selected} onClick={() => setHiddenGroups(current => {
           const next = new Set(current);
           if (next.has(key)) next.delete(key); else next.add(key);
@@ -184,9 +188,9 @@ export function DailyTokenUsageChart({
         })}>
           <span className={styles.swatch} style={{ backgroundColor: group.color }} />
           <span className={styles.label}>{group.label}</span>
-          <span className={styles.share}>{usagePercent(total, rangeTotal)}</span>
+          <span className={styles.share}>{share === "0.0%" ? "<0.1%" : share}</span>
         </button>;
       })}
-    </div>
+    </div>}
   </div>;
 }

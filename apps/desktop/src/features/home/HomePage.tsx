@@ -155,6 +155,16 @@ export function HomePage() {
   ];
   const sections: VirtualPageSection[] = [
     {
+      key: "metrics",
+      estimatedHeight: 130,
+      content: <HomeMetrics data={metrics} refreshVersion={refreshVersion} />,
+    },
+    {
+      key: "activity",
+      estimatedHeight: 106,
+      content: <ContributionCalendarChart data={contribution} />,
+    },
+    {
       key: "daily-token-usage",
       estimatedHeight: 240,
       content: <DailyTokenUsageChart
@@ -162,17 +172,6 @@ export function HomePage() {
         granularity={filteredOverview.token_usage_granularity}
         grouping={grouping}
       />,
-    },
-    {
-      key: "metrics",
-      estimatedHeight: 130,
-      content: <HomeMetrics data={metrics} refreshVersion={refreshVersion} />,
-    },
-
-    {
-      key: "activity",
-      estimatedHeight: 106,
-      content: <ContributionCalendarChart data={contribution} />,
     },
   ];
 

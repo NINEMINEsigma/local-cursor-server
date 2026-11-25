@@ -19,7 +19,8 @@ export function usageGroup(model: CallModel, grouping: Exclude<UsageGrouping, "t
 }
 
 export function usageColor(index: number) {
-  return colors[index] ?? `hsl(${((index - colors.length) * 137.508 + 15) % 360} 65% 60%)`;
+  // zrender requires comma-separated HSL when deriving the hover color.
+  return colors[index] ?? `hsl(${((index - colors.length) * 137.508 + 15) % 360}, 65%, 60%)`;
 }
 
 export function usagePercent(value: number, total: number) {

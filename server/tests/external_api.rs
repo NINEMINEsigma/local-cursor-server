@@ -106,9 +106,9 @@ async fn management_settings_enable_the_external_route_without_restart() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(
         send(
-            router,
+            router.clone(),
             "GET",
-            "/byok/v1/models",
+            "/v1/models",
             Some("changed-key"),
             json!({})
         )
@@ -116,6 +116,29 @@ async fn management_settings_enable_the_external_route_without_restart() {
         .0,
         StatusCode::OK
     );
+    for (settings, expected) in [
+        (json!({"enabled":true}), StatusCode::OK),
+        (
+            json!({"enabled":true,"api_key":"changed-key"}),
+            StatusCode::UNAUTHORIZED,
+        ),
+        (json!({"enabled":true,"api_key":"  "}), StatusCode::OK),
+        (json!({"enabled":false,"api_key":""}), StatusCode::FORBIDDEN),
+    ] {
+        let (status, body) = send(
+            router.clone(),
+            "PUT",
+            "/__byok-api__/api/settings/external-api",
+            None,
+            settings,
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        for key in [None, Some("placeholder")] {
+            let (status, body) = send(router.clone(), "GET", "/v1/models", key, json!({})).await;
+            assert_eq!(status, expected, "{body}");
+        }
+    }
 }
 
 #[tokio::test]
@@ -206,7 +229,7 @@ async fn disabled_and_unauthorized_requests_cannot_list_models() {
         send(
             router.clone(),
             "GET",
-            "/byok/v1/models",
+            "/v1/models",
             Some("secret"),
             json!({})
         )
@@ -222,7 +245,7 @@ async fn disabled_and_unauthorized_requests_cannot_list_models() {
         .await
         .unwrap();
     assert_eq!(
-        send(router.clone(), "GET", "/byok/v1/models", None, json!({}))
+        send(router.clone(), "GET", "/v1/models", None, json!({}))
             .await
             .0,
         StatusCode::UNAUTHORIZED
@@ -231,7 +254,7 @@ async fn disabled_and_unauthorized_requests_cannot_list_models() {
         send(
             router.clone(),
             "GET",
-            "/byok/v1/models",
+            "/v1/models",
             Some("wrong"),
             json!({})
         )
@@ -239,7 +262,7 @@ async fn disabled_and_unauthorized_requests_cannot_list_models() {
         .0,
         StatusCode::UNAUTHORIZED
     );
-    let (status, body) = send(router, "GET", "/byok/v1/models", Some("secret"), json!({})).await;
+    let (status, body) = send(router, "GET", "/v1/models", Some("secret"), json!({})).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(
         serde_json::from_str::<Value>(&body).unwrap()["data"][0]["id"],
@@ -271,7 +294,7 @@ async fn duplicate_public_model_ids_use_the_first_configured_model() {
     let (status, body) = send(
         router.clone(),
         "GET",
-        "/byok/v1/models",
+        "/v1/models",
         Some("secret"),
         json!({}),
     )
@@ -293,7 +316,7 @@ async fn duplicate_public_model_ids_use_the_first_configured_model() {
     let (status, body) = send(
         router,
         "POST",
-        "/byok/v1/chat/completions",
+        "/v1/chat/completions",
         Some("secret"),
         json!({"model":"work/qwen/model","messages":[{"role":"user","content":"hello"}]}),
     )
@@ -305,38 +328,40 @@ async fn duplicate_public_model_ids_use_the_first_configured_model() {
 #[tokio::test]
 async fn all_three_protocols_use_the_public_model_id() {
     let (router, provider, store, _directory) = setup().await;
-    store
-        .set_external_api_settings(ExternalApiSettings {
-            enabled: true,
-            api_key: "secret".into(),
-        })
-        .await
-        .unwrap();
-    for (path, body) in [
-        (
-            "/byok/v1/chat/completions",
-            json!({"model":"work/qwen/model","messages":[{"role":"user","content":"hello"}]}),
-        ),
-        (
-            "/byok/v1/responses",
-            json!({"model":"work/qwen/model","input":"hello"}),
-        ),
-        (
-            "/byok/v1/messages",
-            json!({"model":"work/qwen/model","max_tokens":100,"messages":[{"role":"user","content":"hello"}]}),
-        ),
-    ] {
-        provider.push(vec![
-            ModelEvent::TextStart,
-            ModelEvent::TextDelta("world".into()),
-            ModelEvent::TextEnd,
-            ModelEvent::Done(FinishReason::Stop),
-        ]);
-        let (status, response) = send(router.clone(), "POST", path, Some("secret"), body).await;
-        assert_eq!(status, StatusCode::OK, "{path}: {response}");
-        assert!(response.contains("world"), "{path}: {response}");
+    for key in [Some("secret"), None] {
+        store
+            .set_external_api_settings(ExternalApiSettings {
+                enabled: true,
+                api_key: key.unwrap_or_default().into(),
+            })
+            .await
+            .unwrap();
+        for (path, body) in [
+            (
+                "/v1/chat/completions",
+                json!({"model":"work/qwen/model","messages":[{"role":"user","content":"hello"}]}),
+            ),
+            (
+                "/v1/responses",
+                json!({"model":"work/qwen/model","input":"hello"}),
+            ),
+            (
+                "/v1/messages",
+                json!({"model":"work/qwen/model","max_tokens":100,"messages":[{"role":"user","content":"hello"}]}),
+            ),
+        ] {
+            provider.push(vec![
+                ModelEvent::TextStart,
+                ModelEvent::TextDelta("world".into()),
+                ModelEvent::TextEnd,
+                ModelEvent::Done(FinishReason::Stop),
+            ]);
+            let (status, response) = send(router.clone(), "POST", path, key, body).await;
+            assert_eq!(status, StatusCode::OK, "{path}: {response}");
+            assert!(response.contains("world"), "{path}: {response}");
+        }
     }
-    assert_eq!(provider.requests().len(), 3);
+    assert_eq!(provider.requests().len(), 6);
     assert!(provider
         .requests()
         .iter()
@@ -369,7 +394,7 @@ async fn streaming_chat_returns_incremental_sse_and_tool_calls() {
         ModelEvent::ToolCallEnd { index: 0 },
         ModelEvent::Done(FinishReason::ToolUse),
     ]);
-    let (status, body) = send(router, "POST", "/byok/v1/chat/completions", Some("secret"),
+    let (status, body) = send(router, "POST", "/v1/chat/completions", Some("secret"),
         json!({"model":"work/qwen/model","stream":true,"messages":[{"role":"user","content":"hello"}]})).await;
     assert_eq!(status, StatusCode::OK);
     assert!(body.contains("chat.completion.chunk"));
@@ -398,15 +423,9 @@ async fn chat_tool_result_keeps_the_assistant_function_name() {
         {"role":"tool","tool_call_id":"call_1","content":"found"}
     ]});
     assert_eq!(
-        send(
-            router,
-            "POST",
-            "/byok/v1/chat/completions",
-            Some("secret"),
-            body
-        )
-        .await
-        .0,
+        send(router, "POST", "/v1/chat/completions", Some("secret"), body)
+            .await
+            .0,
         StatusCode::OK
     );
     let requests = provider.requests();
@@ -428,12 +447,12 @@ async fn responses_and_messages_stream_with_protocol_end_events() {
         .unwrap();
     for (path, request, terminal) in [
         (
-            "/byok/v1/responses",
+            "/v1/responses",
             json!({"model":"work/qwen/model","input":"hello","stream":true}),
             "response.completed",
         ),
         (
-            "/byok/v1/messages",
+            "/v1/messages",
             json!({"model":"work/qwen/model","max_tokens":100,"messages":[{"role":"user","content":"hello"}],"stream":true}),
             "message_stop",
         ),
@@ -477,7 +496,7 @@ async fn responses_stream_emits_complete_text_and_tool_item_lifecycles() {
     let (status, body) = send(
         router,
         "POST",
-        "/byok/v1/responses",
+        "/v1/responses",
         Some("secret"),
         json!({"model":"work/qwen/model","input":"hello","stream":true}),
     )
@@ -534,7 +553,7 @@ async fn messages_stream_closes_each_content_block_before_stopping() {
         ModelEvent::ToolCallEnd { index: 0 },
         ModelEvent::Done(FinishReason::ToolUse),
     ]);
-    let (status, body) = send(router, "POST", "/byok/v1/messages", Some("secret"),
+    let (status, body) = send(router, "POST", "/v1/messages", Some("secret"),
         json!({"model":"work/qwen/model","max_tokens":100,"messages":[{"role":"user","content":"hello"}],"stream":true})).await;
     assert_eq!(status, StatusCode::OK);
     let events = body
@@ -579,21 +598,21 @@ async fn all_protocols_preserve_cached_usage_in_streaming_and_complete_responses
     };
     for (path, request, usage_pointer, cached_pointer, expected_input) in [
         (
-            "/byok/v1/chat/completions",
+            "/v1/chat/completions",
             json!({"model":"work/qwen/model","messages":[{"role":"user","content":"hello"}]}),
             "/usage",
             "/prompt_tokens_details/cached_tokens",
             1_000,
         ),
         (
-            "/byok/v1/responses",
+            "/v1/responses",
             json!({"model":"work/qwen/model","input":"hello"}),
             "/response/usage",
             "/input_tokens_details/cached_tokens",
             1_000,
         ),
         (
-            "/byok/v1/messages",
+            "/v1/messages",
             json!({"model":"work/qwen/model","max_tokens":100,"messages":[{"role":"user","content":"hello"}]}),
             "/usage",
             "/cache_read_input_tokens",
@@ -615,8 +634,8 @@ async fn all_protocols_preserve_cached_usage_in_streaming_and_complete_responses
                     .filter_map(|line| line.strip_prefix("data: "))
                     .filter_map(|line| serde_json::from_str::<Value>(line).ok())
                     .find(|event| match path {
-                        "/byok/v1/chat/completions" => event.get("usage").is_some(),
-                        "/byok/v1/responses" => event["type"] == "response.completed",
+                        "/v1/chat/completions" => event.get("usage").is_some(),
+                        "/v1/responses" => event["type"] == "response.completed",
                         _ => event["type"] == "message_delta",
                     })
                     .unwrap_or_else(|| panic!("missing usage event in {path}: {body}"))
@@ -631,7 +650,7 @@ async fn all_protocols_preserve_cached_usage_in_streaming_and_complete_responses
                 Some(&json!(800)),
                 "{path} stream={stream}: {body}"
             );
-            let input_field = if path == "/byok/v1/chat/completions" {
+            let input_field = if path == "/v1/chat/completions" {
                 "prompt_tokens"
             } else {
                 "input_tokens"
@@ -640,10 +659,10 @@ async fn all_protocols_preserve_cached_usage_in_streaming_and_complete_responses
                 usage[input_field], expected_input,
                 "{path} stream={stream}: {body}"
             );
-            if path == "/byok/v1/messages" {
+            if path == "/v1/messages" {
                 assert_eq!(usage["cache_creation_input_tokens"], 20, "{body}");
             }
-            if stream && path == "/byok/v1/chat/completions" {
+            if stream && path == "/v1/chat/completions" {
                 let finished = body.find("\"finish_reason\":\"stop\"").unwrap();
                 let usage_position = body.find("\"cached_tokens\":800").unwrap();
                 let done = body.find("[DONE]").unwrap();
@@ -688,7 +707,7 @@ async fn all_entry_and_upstream_protocol_pairs_preserve_cache_usage() {
         model.group_name = Some(group.into());
         model.model_type = model_type;
         model.openai_endpoint = endpoint.into();
-        model.base_url = format!("http://127.0.0.1:{port}/byok/v1");
+        model.base_url = format!("http://127.0.0.1:{port}/v1");
         model.model_id = "work/qwen/model".into();
         model.api_key = "secret".into();
         store.create_model(&model).await.unwrap();
@@ -713,17 +732,17 @@ async fn all_entry_and_upstream_protocol_pairs_preserve_cache_usage() {
     );
     for (path, request) in [
         (
-            "/byok/v1/chat/completions",
+            "/v1/chat/completions",
             json!({"messages":[{"role":"user","content":"hello"}],
                 "tools":[{"type":"function","function":{"name":"lookup","description":"Look up a value","parameters":{"type":"object","properties":{"q":{"type":"string"}}}}}]}),
         ),
         (
-            "/byok/v1/responses",
+            "/v1/responses",
             json!({"input":"hello",
             "tools":[{"type":"function","name":"lookup","description":"Look up a value","parameters":{"type":"object","properties":{"q":{"type":"string"}}}}]}),
         ),
         (
-            "/byok/v1/messages",
+            "/v1/messages",
             json!({"max_tokens":100,"messages":[{"role":"user","content":"hello"}],
                 "tools":[{"name":"lookup","description":"Look up a value","input_schema":{"type":"object","properties":{"q":{"type":"string"}}}}]}),
         ),
@@ -857,7 +876,7 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
             "chat",
             ModelType::OpenAi,
             OPENAI_CHAT_ENDPOINT,
-            "/byok/v1/chat/completions",
+            "/v1/chat/completions",
             json!({"messages":[{"role":"user","content":"hi"}],"native_extension":{"keep":1}}),
         ),
         (
@@ -865,7 +884,7 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
             "responses",
             ModelType::OpenAi,
             OPENAI_RESPONSES_ENDPOINT,
-            "/byok/v1/responses",
+            "/v1/responses",
             json!({"input":[{"type":"native_unsupported","value":1}],"native_extension":{"keep":2}}),
         ),
         (
@@ -873,7 +892,7 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
             "messages",
             ModelType::Anthropic,
             "",
-            "/byok/v1/messages",
+            "/v1/messages",
             json!({"max_tokens":100,"messages":[{"role":"user","content":[{"type":"document","source":{"type":"url","url":"https://example.com"}}]}],"native_extension":{"keep":3}}),
         ),
     ] {
@@ -882,7 +901,7 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
         model.group_name = Some(group.into());
         model.model_type = model_type;
         model.openai_endpoint = endpoint.into();
-        model.base_url = format!("http://127.0.0.1:{port}/byok/v1");
+        model.base_url = format!("http://127.0.0.1:{port}/v1");
         model.model_id = "native-model".into();
         let saved_model = store.create_model(&model).await.unwrap();
         assert_eq!(saved_model.provider_name(), group);
@@ -954,7 +973,7 @@ async fn matching_http_protocols_forward_native_requests_and_responses() {
             )),
         ),
         "POST",
-        "/byok/v1/chat/completions",
+        "/v1/chat/completions",
         Some("secret"),
         error_request.clone(),
     )

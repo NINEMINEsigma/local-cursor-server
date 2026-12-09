@@ -1,7 +1,9 @@
 # 本地 Cursor 服务器
 
-本仓库是 [cursor-byok](https://github.com/leookun/cursor-byok) 的去广告 fork，保留正式功能与补丁，移除广告、私人推广和原版软件更新机制，保留开源许可证及必要署名。
+**当前桌面版本：`3.29.9-protocol-fix`。** 基于 [cursor-byok](https://github.com/leookun/cursor-byok) 的本地模型网关。
 
-中文使用说明统一维护在 [README.md](./README.md)，包含新版架构、Windows 构建、模型配置、旧版模型导入和数据备份说明。
+中文说明统一维护在 [README.md](./README.md)，包括与原仓库的对照、当前能力、使用方式、数据存储和构建命令。
 
-上游同步基线和维护流程见 [FORK-MAINTENANCE.md](./FORK-MAINTENANCE.md)。
+本 fork 移除广告、私人推广和原版软件更新机制，提供内置 TAB、可配置数据目录、数据库空间回收、自定义压缩提示词、活跃大盘及模型 / 服务商分组统计。
+
+主项目采用 [MIT License](./LICENSE)；活跃大盘的 HALOFLUX 渲染器使用独立的 [非商业许可证](apps/desktop/src/features/activity/halo/haloflux/LICENSE.txt)。维护规则与上游合并信息见 [FORK-MAINTENANCE.md](./FORK-MAINTENANCE.md)。

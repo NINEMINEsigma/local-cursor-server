@@ -1,6 +1,6 @@
 [package]
 name = "cursor-byok-desktop"
-version = "3.29.9-protocol-fix"
+version = "3.32.25"
 edition = "2021"
 publish = false
 

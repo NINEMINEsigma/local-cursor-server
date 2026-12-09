@@ -3,7 +3,7 @@ use super::{
     context::client_id,
     edit::EditContext,
     protocol::{self as wire},
-    TabService,
+    TabService, MAX_REQUEST_BYTES,
 };
 use crate::{
     cursor::{protocol::connect, transport::TransportRegistry},
@@ -90,7 +90,7 @@ pub(super) fn complete(
     headers: HeaderMap,
     body: &[u8],
 ) -> Result<Response<Body>> {
-    let request = connect::decode_unary::<wire::CompletionRequest>(body)?;
+    let request = connect::decode_stream_request(body, &headers, MAX_REQUEST_BYTES)?;
     respond(registry, service, model, headers, request, None)
 }
 
@@ -101,7 +101,8 @@ pub(super) fn predict(
     headers: HeaderMap,
     body: &[u8],
 ) -> Result<Response<Body>> {
-    let request = connect::decode_unary::<wire::PredictionRequest>(body)?;
+    let request: wire::PredictionRequest =
+        connect::decode_stream_request(body, &headers, MAX_REQUEST_BYTES)?;
     let visibility = request.file_visible_ranges;
     let request = wire::CompletionRequest {
         current_file: request.current_file,

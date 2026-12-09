@@ -1,11 +1,16 @@
 //! Encodes and decodes Connect protocol frames.
+use std::io::Read;
+
+use axum::http::HeaderMap;
 use bytes::{BufMut, Bytes, BytesMut};
+use flate2::read::GzDecoder;
 use prost::Message;
 use serde::Serialize;
 
 use crate::{Error, Result};
 
 pub const END_STREAM_FLAG: u8 = 0x02;
+const COMPRESSED_FLAG: u8 = 0x01;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ConnectCode {
@@ -93,14 +98,49 @@ fn encode_end_stream_payload(payload: &[u8]) -> Bytes {
 }
 
 pub fn decode_unary<M: Message + Default>(body: &[u8]) -> Result<M> {
-    if body.len() >= 5 {
-        let flags = body[0];
-        let length = u32::from_be_bytes([body[1], body[2], body[3], body[4]]) as usize;
-        if flags & END_STREAM_FLAG == 0 && length == body.len() - 5 {
-            return Ok(M::decode(&body[5..])?);
-        }
+    if let Some((0, payload)) = single_envelope(body) {
+        return Ok(M::decode(payload)?);
     }
     Ok(M::decode(body)?)
+}
+
+pub(crate) fn decode_stream_request<M: Message + Default>(
+    body: &[u8],
+    headers: &HeaderMap,
+    max_payload_bytes: usize,
+) -> Result<M> {
+    let (flags, payload) = single_envelope(body)
+        .ok_or_else(|| Error::Protocol("expected one Connect request envelope".into()))?;
+    if flags == 0 {
+        return Ok(M::decode(payload)?);
+    }
+    if flags != COMPRESSED_FLAG {
+        return Err(Error::Protocol("invalid Connect request flags".into()));
+    }
+    if !headers
+        .get("connect-content-encoding")
+        .is_some_and(|encoding| encoding == "gzip")
+    {
+        return Err(Error::Protocol(
+            "compressed Connect request requires gzip encoding".into(),
+        ));
+    }
+
+    let mut decoded = Vec::new();
+    GzDecoder::new(payload)
+        .take(max_payload_bytes as u64 + 1)
+        .read_to_end(&mut decoded)
+        .map_err(|error| Error::Protocol(format!("invalid Connect gzip payload: {error}")))?;
+    if decoded.len() > max_payload_bytes {
+        return Err(Error::Protocol("Connect request payload too large".into()));
+    }
+    Ok(M::decode(decoded.as_slice())?)
+}
+
+fn single_envelope(body: &[u8]) -> Option<(u8, &[u8])> {
+    let (&[flags, a, b, c, d], payload) = body.split_first_chunk()?;
+    let length = u32::from_be_bytes([a, b, c, d]) as usize;
+    (length == payload.len()).then_some((flags, payload))
 }
 
 pub fn decode_frames(mut body: &[u8]) -> Result<Vec<(u8, Bytes)>> {

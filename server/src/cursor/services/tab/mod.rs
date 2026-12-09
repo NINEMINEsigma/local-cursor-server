@@ -16,6 +16,8 @@ use axum::{
     Router,
 };
 
+const MAX_REQUEST_BYTES: usize = 8 * 1024 * 1024;
+
 #[derive(Clone, Default)]
 struct TabService {
     context: context::ContextCache,
@@ -69,7 +71,7 @@ async fn handle(
                 .model_id
                 .ok_or_else(|| Error::Config("no built-in TAB model selected".into()))?;
             let (parts, body) = request.into_parts();
-            let body = to_bytes(body, 8 * 1024 * 1024)
+            let body = to_bytes(body, MAX_REQUEST_BYTES)
                 .await
                 .map_err(|error| Error::Protocol(format!("invalid TAB request body: {error}")))?;
             match parts.uri.path().rsplit('/').next().unwrap_or_default() {
